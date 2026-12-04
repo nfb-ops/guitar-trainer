@@ -1121,8 +1121,9 @@
 
   /* ===== редизайн из Figma: нижний док, колонка боя ===== */
   :root{ --green:#7cb814; }
-  .wrap{ padding-bottom:84px; }
-  .dock{ position:fixed; left:0; right:0; bottom:0; height:84px; max-width:760px; margin:0 auto; padding:20px; display:flex; align-items:center; gap:var(--s16); background:#000; z-index:20; }
+  :root{ --sab:env(safe-area-inset-bottom, 0px); --dock-extra:max(0px, calc(var(--sab) - 20px)); }
+  .wrap{ padding-bottom:calc(84px + var(--dock-extra)); }
+  .dock{ position:fixed; left:0; right:0; bottom:0; height:calc(84px + var(--dock-extra)); max-width:760px; margin:0 auto; padding:20px 20px max(20px, var(--sab)); display:flex; align-items:center; gap:var(--s16); background:#000; z-index:20; }
   .dock .seg{ width:130px; flex:0 0 auto; margin:0; }
   .dock .seg button{ height:40px; padding:0; display:flex; align-items:center; justify-content:center; }
   .dock-slot{ display:none; min-width:0; align-items:center; }
@@ -1230,7 +1231,7 @@
   .dock{ gap:20px; max-width:none; }
   .dock .seg{ width:130px; }
   .dock-scales select, .dock .dock-key{ width:200px; }
-  .wrap{ padding-bottom:84px; }
+  .wrap{ padding-bottom:calc(84px + var(--dock-extra)); }
 
   /* Аккорды по Figma */
   body.chords-mode{ padding:20px 20px 0; }
@@ -1303,7 +1304,7 @@
   .song-empty[hidden], .song-list[hidden]{ display:none !important; }
 
   /* экран песни: выезжает справа поверх всего */
-  .song-screen{ position:fixed; left:0; top:0; width:100%; height:var(--ssh,100dvh); z-index:70; background:#000; display:flex; flex-direction:column; padding:20px 20px 0; box-sizing:border-box; transform:translateX(100%); visibility:hidden; transition:transform .34s var(--ease), visibility 0s linear .34s; }
+  .song-screen{ position:fixed; left:0; top:0; width:100%; height:var(--ssh,100dvh); z-index:70; background:#000; display:flex; flex-direction:column; padding:20px 20px max(0px, calc(var(--sab) - 12px)); box-sizing:border-box; transform:translateX(100%); visibility:hidden; transition:transform .34s var(--ease), visibility 0s linear .34s; }
   .song-screen.open{ transform:none; visibility:visible; transition:transform .34s var(--ease), visibility 0s; }
   @media (prefers-reduced-motion:reduce){ .song-screen, .song-screen.open{ transition:none; } }
   .ss-top{ flex:0 0 44px; height:44px; display:flex; align-items:center; gap:var(--s8); }
