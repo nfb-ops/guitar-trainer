@@ -1411,6 +1411,7 @@
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+(function(){ var last=0; document.addEventListener('touchend',function(e){ var t=e.target; if(t.closest&&t.closest('input,textarea,select')) return; var n=Date.now(); if(n-last<350 && e.cancelable){ e.preventDefault(); try{ t.click(); }catch(_){} } last=n; },{passive:false}); })();
 </script>
 </head>
 <body>
