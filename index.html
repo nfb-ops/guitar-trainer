@@ -30,7 +30,7 @@
     background:var(--ink);
     color:var(--cream);
     font-family:var(--sf);
-    min-height:100vh;
+    min-height:100dvh;
     padding:var(--s16) var(--s16) 48px;
   }
 
@@ -478,7 +478,7 @@
   /* ---------- аккорды: всё на одном экране, без прокрутки ---------- */
   body.chords-mode{
     padding:var(--s16) var(--s16) 0;
-    height:100vh;
+    height:100dvh;
     height:100dvh;
     min-height:0;
     overflow:hidden;
@@ -1051,7 +1051,7 @@
   @media (orientation:landscape) and (max-height:520px){
     body{
       padding:var(--s8) var(--s8);
-      height:100vh;
+      height:100dvh;
       overflow:hidden;
     }
     .wrap{
@@ -1182,7 +1182,7 @@
   #sec-scales .tabs-row, #sec-ear .ear-top, #sec-chords > .chord-fit{ position:relative; padding-bottom:var(--s20,20px); margin-bottom:var(--s20,20px); }
   #sec-scales .tabs-row::after, #sec-ear .ear-top::after, #sec-chords > .chord-fit::after{ content:''; position:absolute; left:-20px; bottom:0; width:calc(100% + 40px); height:2px; background:#1c1c1e; }
   #sec-scales .board-label-row{ display:none; }
-  #sec-scales .board-card, #sec-ear .ear-card{ min-height:clamp(288px, calc(100vh - 408px - var(--dock-extra)), 436px); flex:0 0 auto; display:flex; flex-direction:column; justify-content:space-between; padding:var(--s20,20px); }
+  #sec-scales .board-card, #sec-ear .ear-card{ min-height:clamp(288px, calc(100dvh - 408px - var(--dock-extra)), 436px); flex:0 0 auto; display:flex; flex-direction:column; justify-content:space-between; padding:var(--s20,20px); }
   #sec-scales .board-card .now{ display:flex; justify-content:space-between; align-items:center; margin:0; padding:0 var(--s20,20px); }
   #sec-scales .board-card svg#board{ margin:auto 0; }
   .player .controls{ display:flex; align-items:center; justify-content:space-between; padding:0 var(--s4); margin-top:var(--s16); }
@@ -1240,7 +1240,7 @@
   #sec-chords > .chord-top{ height:24px; align-items:center; margin:0 !important; }
   #sec-chords > .chord-fit{ margin:23px 0 20px !important; height:26px !important; min-height:26px; box-sizing:content-box; padding-bottom:28px; }
   #sec-chords .chord-fit .chip{ height:26px; min-height:26px; }
-  #sec-chords > .chord-stage{ flex:0 0 auto; height:clamp(300px, calc(100vh - 450px - var(--dock-extra)), 394px); gap:8px; }
+  #sec-chords > .chord-stage{ flex:0 0 auto; height:clamp(300px, calc(100dvh - 450px - var(--dock-extra)), 394px); gap:8px; }
   .chord-boardcard{ padding:20px 0; }
   #sec-chords > #chordAlt{ margin-top:40px !important; }
   #sec-chords > #chordAlt, #sec-chords > #songSet{ height:26px; display:flex; align-items:center; gap:8px; }
@@ -1289,7 +1289,7 @@
   .songs-search input{ flex:1 1 auto; min-width:0; border:none; outline:none; background:transparent; color:#f2f2f7; font:500 16px var(--sf); -webkit-appearance:none; appearance:none; }
   .songs-search input::-webkit-search-cancel-button{ display:none; }
   #sec-songs .ear-hdr{ margin-bottom:0; }
-  .song-list{ margin-top:42px; height:clamp(200px, calc(100vh - 290px - var(--dock-extra)), 560px); overflow-y:auto; scrollbar-width:none; display:flex; flex-direction:column; gap:var(--s12); padding:0 0 var(--s8); }
+  .song-list{ margin-top:42px; height:clamp(200px, calc(100dvh - 290px - var(--dock-extra)), 560px); overflow-y:auto; scrollbar-width:none; display:flex; flex-direction:column; gap:var(--s12); padding:0 0 var(--s8); }
   .song-list::-webkit-scrollbar{ display:none; }
   .song-row{ flex:0 0 auto; display:flex; align-items:center; gap:var(--s12); padding:var(--s12) var(--s12) var(--s12) var(--s20,20px); border-radius:20px; background:var(--card); cursor:pointer; min-height:68px; box-sizing:border-box; }
   .song-row:active{ background:#232326; }
@@ -1725,7 +1725,7 @@
       <div class="bk-box">
         <div class="bk-row"><button type="button" id="bkOut">Скопировать песни</button><button type="button" id="bkInBtn">Вставить песни</button></div>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные песни" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
-        <i id="bkVer">Версия 121</i>
+        <i id="bkVer">Версия 122</i>
         <i id="bkMsg">Перенос между версиями: скопируй в одной, вставь в другой</i>
       </div>
     </div>
