@@ -1121,9 +1121,9 @@
 
   /* ===== редизайн из Figma: нижний док, колонка боя ===== */
   :root{ --green:#7cb814; }
-  :root{ --sab:env(safe-area-inset-bottom, 0px); --dock-extra:max(0px, calc(var(--sab) - 20px)); }
+  :root{ --sab:env(safe-area-inset-bottom, 0px); --ins:clamp(20px, calc(var(--sab) * 1000), 31px); --dock-extra:calc(var(--ins) - 20px); }
   .wrap{ padding-bottom:calc(84px + var(--dock-extra)); }
-  .dock{ position:fixed; left:0; right:0; bottom:0; height:calc(84px + var(--dock-extra)); max-width:760px; margin:0 auto; padding:20px 20px max(20px, var(--sab)); display:flex; align-items:center; gap:var(--s16); background:#000; z-index:20; }
+  .dock{ position:fixed; left:0; right:0; bottom:0; height:calc(84px + var(--dock-extra)); max-width:760px; margin:0 auto; padding:16px var(--ins) var(--ins); display:flex; align-items:center; gap:var(--s16); background:#000; z-index:20; }
   .dock .seg{ width:130px; flex:0 0 auto; margin:0; }
   .dock .seg button{ height:40px; padding:0; display:flex; align-items:center; justify-content:center; }
   .dock-slot{ display:none; min-width:0; align-items:center; }
@@ -1409,6 +1409,13 @@
   .song-screen.tone-open .tone-back{ opacity:1; pointer-events:auto; }
   .song-screen.tone-open .tone-sheet{ transform:none; visibility:visible; transition:transform .34s var(--ease), visibility 0s; }
   .song-screen[data-mode="edit"] .tone-sheet, .song-screen[data-mode="edit"] .tone-back{ display:none; }
+
+  /* нижняя панель: высота 48, радиус 24; при safe-area отступы 31 = радиус экрана 55 − радиус панели 24 */
+  .dock .seg{ height:48px; padding:2px; border-radius:24px; box-sizing:border-box; align-items:stretch; }
+  .dock .seg::before{ top:2px; bottom:2px; border-radius:22px; }
+  .dock .seg button{ height:44px; border-radius:22px; }
+  .dock select#patternSelect, .dock .ear-levelbtn, .dock .dock-key{ height:48px; border-radius:24px; }
+  .dock .lib-open{ width:48px; height:48px; flex:0 0 48px; border-radius:24px; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
