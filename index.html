@@ -1390,6 +1390,9 @@
   .sv-bar i{ position:absolute; right:6px; top:0; width:4px; height:40px; border-radius:2px; background:#636366; opacity:.8; transition:width .15s ease, right .15s ease, background .15s ease; }
   .sv-bar.drag i{ width:8px; right:4px; background:#aeaeb2; opacity:1; }
   .sv-bar.none{ visibility:hidden; }
+  .song-screen[data-mode="edit"] #edBar{ display:block; z-index:3; }
+  .song-screen[data-mode="edit"] #songText{ padding-right:20px; }
+  .song-screen[data-mode="edit"] #songHl{ padding-right:20px; }
   .ss-tone{ flex:0 0 44px; width:44px; margin-left:auto; border-radius:22px; background:var(--card); display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:4px 0; box-sizing:border-box; }
   .ss-tone button{ width:36px; height:36px; border:none; border-radius:50%; background:#2c2c2e; color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; font:700 14px var(--sf); }
   .ss-tone button:active{ background:var(--sel); }
@@ -1399,11 +1402,12 @@
   .sl-wrap input[type=range]{ width:100%; flex:1 1 auto; pointer-events:none; margin:0; padding:0; height:10px; }
   .song-sp b, .tone-sheet b{ min-width:52px; text-align:right; color:#8e8e93 !important; font-weight:500 !important; font-size:14px; white-space:nowrap; }
   .tone-back{ position:absolute; inset:0; z-index:5; background:rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity .25s ease; }
-  .tone-sheet{ position:absolute; left:0; right:0; bottom:0; z-index:6; background:#1c1c1e; border-radius:22px 22px 0 0; padding:var(--s8) 20px calc(var(--s20,20px) + env(safe-area-inset-bottom)); transform:translateY(105%); transition:transform .34s var(--ease); display:flex; flex-direction:column; gap:var(--s16); }
+  .tone-sheet{ position:absolute; left:0; right:0; bottom:0; z-index:6; background:#1c1c1e; border-radius:22px 22px 0 0; padding:var(--s8) 20px calc(var(--s20,20px) + env(safe-area-inset-bottom)); transform:translateY(105%); visibility:hidden; transition:transform .34s var(--ease), visibility 0s linear .34s; display:flex; flex-direction:column; gap:var(--s16); }
   .tone-sheet .hdr-tempo{ height:44px !important; margin:0 !important; }
   .tone-reset{ align-self:center; height:36px; padding:0 var(--s16); border:none; border-radius:18px; background:#2c2c2e; color:#fff; font:500 14px var(--sf); cursor:pointer; }
   .song-screen.tone-open .tone-back{ opacity:1; pointer-events:auto; }
-  .song-screen.tone-open .tone-sheet{ transform:none; }
+  .song-screen.tone-open .tone-sheet{ transform:none; visibility:visible; transition:transform .34s var(--ease), visibility 0s; }
+  .song-screen[data-mode="edit"] .tone-sheet, .song-screen[data-mode="edit"] .tone-back{ display:none; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1605,6 +1609,7 @@
         <div class="ss-card">
           <div class="song-view" id="songView"></div>
           <div class="sv-bar" id="songBar" aria-hidden="true"><i></i></div>
+          <div class="sv-bar" id="edBar" aria-hidden="true"><i></i></div>
           <div class="ss-ed"><pre id="songHl" aria-hidden="true"></pre><textarea id="songText" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Строка с аккордами&#10;и строка текста под ней" aria-label="Текст и аккорды"></textarea></div>
         </div>
       </div>
@@ -3696,6 +3701,28 @@ function songChordObj(name){
   return {root:pc, key, name};
 }
 function songToChords(name){ const c = songChordObj(name); if(!c) return; songResume = { id: songCur, mode: songMode, top: $g('songView').scrollTop + (songAuto ? songAuto.d : 0) }; songCloseScreen(); libRoot = c.root; libType = c.key; setSection('chords'); pickVoicing(0); }
+(function(){
+  const bar = $g('edBar'), t = $g('songText'), th = bar.firstElementChild; let on = false;
+  function upd(){
+    const total = t.scrollHeight - t.clientHeight, trackH = bar.clientHeight;
+    if(total <= 4 || !trackH){ bar.classList.add('none'); return; }
+    bar.classList.remove('none');
+    const h = Math.max(36, trackH * t.clientHeight / t.scrollHeight);
+    th.style.height = h + 'px'; th.style.transform = 'translateY(' + (Math.min(total, t.scrollTop) / total * (trackH - h)) + 'px)';
+  }
+  const go = e => { const r = bar.getBoundingClientRect(), h = th.offsetHeight, total = t.scrollHeight - t.clientHeight;
+    t.scrollTop = Math.max(0, Math.min(1, (e.clientY - r.top - h / 2) / Math.max(1, r.height - h))) * total; upd(); };
+  bar.addEventListener('pointerdown', e => { on = true; bar.classList.add('drag'); try{ bar.setPointerCapture(e.pointerId); }catch(_){} e.preventDefault(); go(e); });
+  bar.addEventListener('pointermove', e => { if(on) go(e); });
+  const end = () => { on = false; bar.classList.remove('drag'); };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+  t.addEventListener('scroll', upd, {passive:true}); t.addEventListener('input', upd);
+  window.addEventListener('resize', upd);
+  new MutationObserver(() => requestAnimationFrame(upd)).observe($g('songScreen'), {attributes:true, attributeFilter:['data-mode','class']});
+  window.addEventListener('visualViewport' in window ? 'resize' : 'resize', upd);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', upd);
+  setInterval(upd, 500);
+})();
 $g('songView').addEventListener('scroll', songBarUpdate, {passive:true});
 (function(){
   const bar = $g('songBar'), v = $g('songView'); let on = false;
