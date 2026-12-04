@@ -24,6 +24,7 @@
   html.sheet-lock .sheet{touch-action:pan-y;}
   *{box-sizing:border-box;}
   html{scrollbar-width:none;} html::-webkit-scrollbar{display:none;}
+  html, body{ overflow:hidden; overscroll-behavior:none; height:100dvh; }
 
   body{
     margin:0;
@@ -1725,7 +1726,7 @@
       <div class="bk-box">
         <div class="bk-row"><button type="button" id="bkOut">Скопировать песни</button><button type="button" id="bkInBtn">Вставить песни</button></div>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные песни" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
-        <i id="bkVer">Версия 122</i>
+        <i id="bkVer">Версия 123</i>
         <i id="bkMsg">Перенос между версиями: скопируй в одной, вставь в другой</i>
       </div>
     </div>
