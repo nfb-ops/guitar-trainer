@@ -1216,6 +1216,8 @@
   .ear-cap .ear-stars{ display:inline-flex; margin-left:8px; }
   .ear-cap #earTitle{ flex:0 1 auto; }
   #sec-ear .ear-card > #earBoard{ flex:0 0 auto; width:100%; height:clamp(110px, calc(100dvh - 590px - var(--dock-extra)), 207px); }
+  #sec-ear .ear-card{ justify-content:flex-start; }
+  #sec-ear .ear-card > #earBoard{ margin:auto 0; }
   .ear-slot:not(.ok):not(.given):not(.hint):not(.cur):not(.is-now){ box-shadow:none; }
   #sec-scales .board-card .now .step-desc{ font-size:14px; font-weight:700; }
 
@@ -1726,7 +1728,7 @@
       <div class="bk-box">
         <div class="bk-row"><button type="button" id="bkOut">Скопировать песни</button><button type="button" id="bkInBtn">Вставить песни</button></div>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные песни" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
-        <i id="bkVer">Версия 123</i>
+        <i id="bkVer">Версия 124</i>
         <i id="bkMsg">Перенос между версиями: скопируй в одной, вставь в другой</i>
       </div>
     </div>
@@ -3948,7 +3950,9 @@ function earOpen(){ if(!earMidi.length) earNew(); else earRender(); }
 
 function earRender(){
   const L = EAR_LEVELS[earLevel], nS = earStrings.length;
-  const W = 440, H = 300, nut = 50, fw = (W - nut - 6) / earFretMax, U = W / (earBoardEl.clientWidth || 310);
+  const bw = earBoardEl.clientWidth || 313, bh = earBoardEl.clientHeight || 207;
+  const H = 300, W = Math.max(440, Math.round(H * bw / bh)), nut = 50, fw = (W - nut - 6) / earFretMax, U = H / bh;
+  earBoardEl.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   const zoneTop = 28, zoneH = 224, rowH = nS === 1 ? 0 : Math.min(100, zoneH / (nS - 1));
   const span = (nS - 1) * rowH, y1s = zoneTop + (zoneH - span) / 2;
   const hitH = nS === 1 ? zoneH : rowH, half = nS === 1 ? zoneH / 2 : rowH / 2 + 4;
