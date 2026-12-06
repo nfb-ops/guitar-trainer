@@ -1450,6 +1450,18 @@
   #libTypes .chip{ padding:var(--s8) var(--s12); min-width:0; }
   #chordLib #libVoicings{ margin-top:var(--s16); }
   #libVoicings:empty{ display:none; }
+
+  /* анимация смены текста */
+  @keyframes txtIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  .txt-in{ animation:txtIn .22s cubic-bezier(.2,.8,.2,1) both; }
+  @media (prefers-reduced-motion:reduce){ .txt-in{ animation:none; } }
+
+  /* тостер: что сейчас случилось */
+  #uiToast{ position:fixed; left:50%; top:calc(env(safe-area-inset-top, 0px) + var(--s12)); transform:translate(-50%,-12px); max-width:min(92vw,420px);
+    background:rgba(44,44,46,.96); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:#fff; font:600 14px/20px -apple-system,system-ui,sans-serif;
+    padding:var(--s8) var(--s16); border-radius:20px; z-index:120; white-space:nowrap; opacity:0; pointer-events:none; text-align:center;
+    transition:opacity .2s ease, transform .2s cubic-bezier(.2,.8,.2,1); box-shadow:0 6px 24px rgba(0,0,0,.5); }
+  #uiToast.show{ opacity:1; transform:translate(-50%,0); }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1761,7 +1773,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 129</i>
+        <i id="bkVer">Версия 131</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4499,6 +4511,63 @@ earSheetListEl.addEventListener('click', e => {
 $e('earSheetClose').addEventListener('click', () => closeSheet());
 
 renderChords();
+</script>
+
+<script>
+/* плавная смена текста в ключевых подписях */
+(function(){
+  const IDS = ['scaleName','orientationLabel','stepDesc','stepCount','chordName','chordSub','chordAlt','sheetChord','earTitle','earR','earStatus','songTitleView','chordMeta','startLabel','patternNote','cardNote'];
+  IDS.forEach(id => {
+    const el = document.getElementById(id); if(!el) return;
+    let last = el.textContent;
+    new MutationObserver(() => {
+      const t = el.textContent;
+      if(t === last) return;
+      last = t;
+      if(!t.trim()) return;
+      el.classList.remove('txt-in'); void el.offsetWidth; el.classList.add('txt-in');
+    }).observe(el, {childList:true, characterData:true, subtree:true});
+  });
+})();
+</script>
+
+<script>
+/* тостер для кнопок, где не очевидно, что произошло */
+(function(){
+  const el = document.createElement('div'); el.id = 'uiToast'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite'); document.body.appendChild(el);
+  let t;
+  window.uiToast = function(msg){ if(!msg) return; el.textContent = msg; el.classList.add('show'); clearTimeout(t); t = setTimeout(() => el.classList.remove('show'), 2000); };
+  const on = id => document.getElementById(id) && document.getElementById(id).getAttribute('aria-pressed') === 'true';
+  const txt = id => (document.getElementById(id) || {}).textContent || '';
+  const MSG = {
+    earKey: () => 'Другие ноты' + (typeof earTonic === 'number' && typeof PC_NAMES !== 'undefined' ? ' · ' + PC_NAMES[earTonic] : ''),
+    earLoop: () => typeof earLoopMode === 'undefined' ? '' : (earLoopMode === 'off' ? 'Цикл выключен' : earLoopMode === 'chain' ? 'Части идут по кругу' : 'Мелодия зациклена'),
+    earNote: () => 'Нужная нота',
+    earHint: () => 'Подсказка показана',
+    earMark: () => on('earMark') ? 'Отмечено выполненным' : 'Отметка снята',
+    earReveal: () => on('earReveal') ? 'Все ноты показаны' : 'Ноты скрыты',
+    earAgain: () => 'Сначала',
+    earPrev: () => 'Назад',
+    earNext: () => 'Следующая мелодия',
+    earListen: () => 'Играет мелодия',
+    earTabBtn: () => on('earTabBtn') ? 'Табулатура включена' : 'Табулатура выключена',
+    flipBtn: () => 'Струны перевёрнуты',
+    chordFlip: () => 'Струны перевёрнуты',
+    chordClear: () => 'Аккорд сброшен',
+    resetBtn: () => 'Сначала',
+    startMinus: () => 'Лады ниже',
+    startPlus: () => 'Лады выше',
+    songSlow: () => 'Медленнее',
+    songFast: () => 'Быстрее',
+    songFsMinus: () => 'Шрифт мельче',
+    songFsPlus: () => 'Шрифт крупнее'
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('button[id]');
+    if(!b || !MSG[b.id] || b.disabled) return;
+    setTimeout(() => { try{ uiToast(MSG[b.id]()); }catch(_){} }, 0);
+  }, true);
+})();
 </script>
 </body>
 </html>
