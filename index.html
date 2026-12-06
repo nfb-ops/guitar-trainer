@@ -1477,6 +1477,9 @@
   #earSheet .ear-lv-t b, #earSheet .ear-lv-t span{ line-height:20px; }
   #earSheet .ear-lv-dots{ gap:var(--s8); margin-top:var(--s12); }
   #earSheet .ear-dot{ flex:1 1 0; width:auto; height:auto; aspect-ratio:1; border-radius:50%; }
+
+  /* окно ладов в аккордах: стрелки не нужны */
+  .col-step{ display:none !important; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1788,7 +1791,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 132</i>
+        <i id="bkVer">Версия 133</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
