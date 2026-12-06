@@ -1916,7 +1916,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 150 · колода</i>
+        <i id="bkVer">Версия 151 · колода</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4605,7 +4605,7 @@ const EAR_LV_ICON = (() => {
 const earLvIcon = i => { const L = EAR_LEVELS[i]; const g = L.tabs ? EAR_LV_ICON._tab : (EAR_LV_ICON[L.name] || ''); return g ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${g}</svg>` : String(i + 1); };
 const STAGE_NAMES = {one:'1 струна', two:'2 струны', three:'3 струны', four:'4 струны', five:'5 струн', neck:'Все 6 струн', tech:'Техники игры', tabs:'Мои табы'};
 /* колода уровней: скролл прокручивает карточки, в центре — раскрытая */
-const DK = {pos:0, items:[], els:[], anim:0, drag:null, Hc:152, kA:44, kB:40};
+const DK = {pos:0, items:[], els:[], anim:0, drag:null, Hc:152, kA:44, kB:40, kD:110};
 let earGroups = [], earHeroG = -1;
 function earRenderSheet(keep){
   const groups = [];
@@ -4659,7 +4659,7 @@ let earLayoutRaf = 0;
 const earDeckSchedule = () => { if(earLayoutRaf) return; earLayoutRaf = requestAnimationFrame(() => { earLayoutRaf = 0; earDeckLayout(); }); };
 function earDeckTo(k, ms){
   cancelAnimationFrame(DK.anim);
-  const from = DK.pos, to = k, t0 = performance.now(), dur = ms || Math.min(650, 260 + Math.abs(to - from) * 70);
+  const from = DK.pos, to = k, t0 = performance.now(), dur = ms || Math.min(900, 380 + Math.abs(to - from) * 120);
   const step = now => { const u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 4); DK.pos = from + (to - from) * e; earDeckLayout(); if(u < 1) DK.anim = requestAnimationFrame(step); };
   DK.anim = requestAnimationFrame(step);
 }
@@ -4732,7 +4732,7 @@ earSheetListEl.addEventListener('pointermove', e => {
   if(!d.moved && Math.abs(dy) > 6){ d.moved = true; clearTimeout(lpT); try{ earSheetListEl.setPointerCapture(d.id); }catch(_){} }
   if(!d.moved) return;
   d.hist.push([performance.now(), e.clientY]); if(d.hist.length > 6) d.hist.shift();
-  DK.pos = Math.max(0, Math.min(DK.items.length - 1, d.pos - dy / DK.kA));
+  DK.pos = Math.max(0, Math.min(DK.items.length - 1, d.pos - dy / DK.kD));
   earDeckSchedule();
 });
 const earDragEnd = () => {
@@ -4741,7 +4741,7 @@ const earDragEnd = () => {
   if(!d.moved) return;
   d.wasDrag = true; earDragFlag = true; setTimeout(() => { earDragFlag = false; }, 60);
   const h = d.hist, a = h[0], b = h[h.length - 1];
-  const v = h.length > 1 && b[0] > a[0] ? -(b[1] - a[1]) / (b[0] - a[0]) / DK.kA : 0;   // карточек в мс
+  const v = h.length > 1 && b[0] > a[0] ? -(b[1] - a[1]) / (b[0] - a[0]) / DK.kD : 0;   // карточек в мс
   const target = earNearestCard(DK.pos + v * 180, v);
   earDeckTo(target);
 };
@@ -4751,7 +4751,7 @@ earSheetListEl.addEventListener('pointerleave', () => clearTimeout(lpT));
 let earWheelT = 0;
 earSheetListEl.addEventListener('wheel', e => {
   e.preventDefault(); cancelAnimationFrame(DK.anim);
-  DK.pos = Math.max(0, Math.min(DK.items.length - 1, DK.pos + e.deltaY / 90)); earDeckSchedule();
+  DK.pos = Math.max(0, Math.min(DK.items.length - 1, DK.pos + e.deltaY / 260)); earDeckSchedule();
   clearTimeout(earWheelT); earWheelT = setTimeout(() => earDeckTo(earNearestCard(DK.pos, e.deltaY)), 120);
 }, {passive:false});
 earSheetListEl.addEventListener('click', e => {
