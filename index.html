@@ -1502,6 +1502,31 @@
   #earSheet .ear-lv-dots{ gap:var(--s8); margin-top:var(--s16); }
   #earSheet .ear-lv-t b, #earSheet .ear-lv-t span{ line-height:22px; }
   #earSheet .ear-lv-t b .star{ display:none; }
+
+  /* единый стиль кружков с цифрами: 32px, 14/600, серый на заливке; текущий — белое кольцо, готово — зелёный */
+  .ear-lv-n, .ear-dot, .ear-slot{ width:32px; height:32px; border-radius:50%; font:600 14px/32px var(--sf); color:#aeaeb2; text-align:center; }
+  .ear-lv-n{ background:#3a3a3c; color:#aeaeb2; }
+  .ear-slotsrow .ear-slots{ --ss:32px; height:32px; }
+  #earSheet .ear-lv-dots{ gap:var(--s4); }
+  #earSheet .ear-dot{ width:32px; height:32px; aspect-ratio:auto; justify-self:start; padding:0; background:#3a3a3c; color:#aeaeb2; font:600 14px/32px var(--sf); }
+  #earSheet .ear-lv-dots{ grid-template-columns:repeat(9,32px); }
+  .ear-dot.done, .ear-slot.ok, .ear-slot.given{ background:var(--green); color:#000; }
+  .ear-dot.cur, .ear-slot.cur{ box-shadow:0 0 0 2px #fff; }
+
+  /* смена аккорда: буквы выкатываются по очереди (как в iOS-счётчиках), подписи едут вверх, пальцы волной */
+  @keyframes chRoll{ 0%{ transform:translateY(105%) rotate(7deg); opacity:0; } 100%{ transform:none; opacity:1; } }
+  @keyframes chUp{ from{ transform:translateY(14px); opacity:0; } to{ transform:none; opacity:1; } }
+  @keyframes chPop{ 0%{ transform:scale(0); opacity:0; } 70%{ transform:scale(1.18); opacity:1; } 100%{ transform:scale(1); } }
+  #chordName.roll{ overflow:clip; padding-block:var(--s4); margin-block:calc(var(--s4) * -1); }
+  #chordName .ch{ display:inline-block; animation:chRoll .62s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--i) * 55ms); will-change:transform; }
+  #chordName.txt-in{ animation:none !important; }
+  #chordMeta.txt-in{ animation:chUp .5s cubic-bezier(.16,1,.3,1) .12s both !important; }
+  #chordSub.txt-in{ animation:chUp .5s cubic-bezier(.16,1,.3,1) .2s both !important; }
+  #chordBoard circle{ animation:chPop .45s cubic-bezier(.2,1.1,.3,1) both; }
+  #chordBoard circle:nth-of-type(2){ animation-delay:.05s; } #chordBoard circle:nth-of-type(3){ animation-delay:.1s; }
+  #chordBoard circle:nth-of-type(4){ animation-delay:.15s; } #chordBoard circle:nth-of-type(5){ animation-delay:.2s; }
+  #chordBoard circle:nth-of-type(6){ animation-delay:.25s; } #chordBoard circle:nth-of-type(n+7){ animation-delay:.3s; }
+  @media (prefers-reduced-motion:reduce){ #chordName .ch{ animation:txtFade .3s ease both; } #chordMeta.txt-in, #chordSub.txt-in{ animation:txtFade .3s ease both !important; } }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1813,7 +1838,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 137</i>
+        <i id="bkVer">Версия 138</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4607,6 +4632,25 @@ renderChords();
     if(!b || !MSG[b.id] || b.disabled) return;
     setTimeout(() => { try{ uiToast(MSG[b.id]()); }catch(_){} }, 0);
   }, true);
+})();
+</script>
+
+<script>
+/* буквы названия аккорда выкатываются по очереди */
+(function(){
+  const el = document.getElementById('chordName'); if(!el) return;
+  let last = el.textContent, busy = false;
+  new MutationObserver(() => {
+    if(busy) return;
+    const t = el.textContent;
+    if(t === last) return;
+    last = t;
+    busy = true;
+    el.classList.add('roll');
+    el.textContent = '';
+    [...t].forEach((c, i) => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c; el.appendChild(s); });
+    busy = false;
+  }).observe(el, {childList:true, characterData:true, subtree:true});
 })();
 </script>
 </body>
