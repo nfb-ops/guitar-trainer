@@ -1732,7 +1732,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 125</i>
+        <i id="bkVer">Версия 126</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4143,14 +4143,15 @@ function earShowFinger(ps, idx, ms){
 let earFinT = 0;
 function earStop(){ earRun++; clearTimeout(earEndT); clearTimeout(earFinT); earResume = 0; earPlaying = false; [...earSlotsEl.children].forEach(d => d.classList.remove('is-now')); if(typeof earListenBtn !== 'undefined') earSyncPlay(); }
 function earPause(from){ earRun++; clearTimeout(earEndT); earPlaying = false; earResume = from; [...earSlotsEl.children].forEach(d => d.classList.remove('is-now')); earSyncPlay(); }
-async function earPlayNotes(from, to){
+function earFrom(){ return (!earDone && earIdx > 0 && earIdx < earMidi.length) ? earIdx : 0; }
+async function earPlayNotes(from, to, full){
   const L = EAR_LEVELS[earLevel];
   const run = ++earRun;
   const ctx = await ensureAudio();
   if(run !== earRun || section !== 'ear') return;
   if(!soundEnabled){ earStatus('Звук выключен — включи в настройках.', 'bad'); return; }
   const beat = 60 / (L.bpm || EAR_MELODIES[earMel].bpm || 84);
-  clearTimeout(earEndT); earPlaying = (to - from) > 1; earResume = 0; earSyncPlay();
+  clearTimeout(earEndT); earPlaying = full || (to - from) > 1; earResume = 0; earSyncPlay();
   let t = 0;
   for(let i = from; i < to; i++){
     const idx = i, at = t;
@@ -4180,10 +4181,10 @@ async function earPlayNotes(from, to){
   }
   earEndT = setTimeout(() => {
     if(run !== earRun) return;
-    if(earLoopMode === 'one' && (to - from) > 1){ earPlayNotes(0, earMidi.length); return; }
-    if(earLoopMode === 'chain' && EAR_LEVELS[earLevel].tabs && (to - from) > 1){
+    if(earLoopMode === 'one' && (full || (to - from) > 1)){ earPlayNotes(earFrom(), earMidi.length, true); return; }
+    if(earLoopMode === 'chain' && EAR_LEVELS[earLevel].tabs && (full || (to - from) > 1)){
       const els = earEl(earLevel), at = els.indexOf(earMel);
-      if(at >= 0 && at < els.length - 1){ earMel = els[at + 1]; earSave.mel = earMel; earWrite(); earNew(); earPlayNotes(0, earMidi.length); return; }
+      if(at >= 0 && at < els.length - 1){ earMel = els[at + 1]; earSave.mel = earMel; earWrite(); earNew(); earPlayNotes(0, earMidi.length, true); return; }
     }
     earPlaying = false; earResume = 0; earSyncPlay();
   }, earLoopMode !== 'off' ? Math.max(0, t * 1000 - 6) : t * 1000 + 100);
@@ -4197,7 +4198,7 @@ function earFinish(){
   const more = earNextTarget() !== null;
   earStatus(`Готово! Ошибок: ${earMistakes}.` + (more ? ' Жми «Дальше».' : ' Всё пройдено!'), 'ok');
   [...earSlotsEl.children].forEach(d => { d.classList.remove('win'); void d.offsetWidth; d.classList.add('win'); });
-  clearTimeout(earFinT); earFinT = setTimeout(() => { if(section === 'ear') earPlayNotes(0, earMidi.length); }, 700);
+  clearTimeout(earFinT); earFinT = setTimeout(() => { if(section === 'ear') earPlayNotes(0, earMidi.length, true); }, 700);
 }
 function earAdvanceMsg(){
   const L = EAR_LEVELS[earLevel];
@@ -4249,9 +4250,9 @@ earBoardEl.addEventListener('pointercancel', () => { earDown = null; });
 earListenBtn.addEventListener('click', () => {
   const L = EAR_LEVELS[earLevel];
   if(earPlaying){ earPause(earCurIdx + 1 < earMidi.length ? earCurIdx + 1 : 0); return; }
-  if(earResume > 0){ earPlayNotes(earResume, earMidi.length); return; }
+  if(earResume > 0){ earPlayNotes(earResume, earMidi.length, true); return; }
   if(L.listens && !earDone){ if(earListens >= L.listens) return; earListens++; earRender(); }
-  earPlayNotes(!earDone && earIdx > 0 && earIdx < earMidi.length ? earIdx : 0, earMidi.length);
+  earPlayNotes(earFrom(), earMidi.length, true);
 });
 const LOOP_SVG = '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>';
 function earLoopUI(){
@@ -4273,9 +4274,9 @@ function earNavState(){
   const tabs = [...earMelodiesEl.children].filter(b => b.style.display !== 'none'), i = tabs.findIndex(b => b.classList.contains('active'));
   $e('earPrev').disabled = i <= 0 && earAtStart(); $e('earNext').disabled = i < 0 || (i >= tabs.length - 1 && earNextTarget() === null);
 }
-function earAtStart(){ return !earPlaying && !earResume && earIdx === 0 && !earDone; }
+function earAtStart(){ return !earPlaying && !earResume; }
 $e('earPrev').addEventListener('click', () => {
-  if(!earAtStart()){ const was = earPlaying; earRestart(); if(was) earPlayNotes(0, earMidi.length); return; }
+  if(!earAtStart()){ const was = earPlaying; earStop(); if(was) earPlayNotes(0, earMidi.length, true); return; }
   earStepMel(-1);
 });
 $e('earNext').addEventListener('click', () => earStepMel(1));
@@ -4284,7 +4285,7 @@ $e('earLoop').addEventListener('click', () => {
   earLoopMode = tab ? (was === 'chain' ? 'one' : 'chain') : (was === 'one' ? 'off' : 'one');
   earLoopUI();
   earStatus(earLoopMode === 'off' ? 'Цикл выключен.' : (tab && earLoopMode === 'chain' ? 'Части идут подряд по кругу.' : 'Мелодия зациклена — играет по кругу.'));
-  if(!tab && earLoopMode === 'one' && !earPlaying) earPlayNotes(earResume > 0 ? earResume : 0, earMidi.length);
+  if(!tab && earLoopMode === 'one' && !earPlaying) earPlayNotes(earResume > 0 ? earResume : earFrom(), earMidi.length, true);
 });
 $e('earNote').addEventListener('click', () => { const i = Math.min(earIdx, earMidi.length - 1); earPlayNotes(i, i + 1); });
 earHintBtn.addEventListener('click', () => {
@@ -4336,12 +4337,7 @@ earSlotsEl.addEventListener('click', e => {
     earFlashSlot(k, 'is-now', 900);
     return;
   }
-  if(L.lives && earMistakes >= L.lives) return;
-  for(let i = earIdx; i <= k; i++){ const ps = earPlan[i]; earAns[i] = {s:ps.s, f:ps.f, how:'hint'}; earHints++; }
-  earIdx = k + 1; earPop = k; earStreak = 0;
-  const ps = earPlan[k]; pluck(freqFor(ps.s, ps.f), 0.9, ps.s);
-  if(earIdx >= earMidi.length){ earFinish(); return; }
-  earRender();
+  { const ps = earPlan[k]; if(!ps) return; earStop(); pluck(freqFor(ps.s, ps.f), 0.9, ps.s); earFlashSlot(k, 'is-now', 900); }
 });
 earStarsEl.addEventListener('click', e => { if(e.target.closest('.ear-key')) earShowScale(); });
 function earShowScale(){
@@ -4356,7 +4352,10 @@ function earShowScale(){
   const tab = scaleTabsEl.querySelector('.scale-tab.active'); if(tab && tab.scrollIntoView) tab.scrollIntoView({inline:'center', block:'nearest'});
 }
 earKeyBtn.addEventListener('click', earNew);
-earAgainBtn.addEventListener('click', () => { const was = earPlaying; earRestart(); if(was) earPlayNotes(0, earMidi.length); });
+earAgainBtn.addEventListener('click', () => {
+  if(earDone || earFailed){ const was = earPlaying; earRestart(); if(was) earPlayNotes(0, earMidi.length, true); return; }
+  earStop(); earPlayNotes(0, earMidi.length, true);
+});
 earMelodiesEl.addEventListener('click', e => {
   const b = e.target.closest('.scale-tab'); if(!b) return;
   const m = +b.dataset.m, mm = EAR_MELODIES[m];
