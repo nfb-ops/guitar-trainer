@@ -1434,6 +1434,22 @@
 
   /* мягкий край у горизонтальных лент: затухание появляется только там, где есть что прокручивать */
   .edge-fade{ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%) !important; mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%) !important; }
+
+  /* шторка библиотеки: единый ритм 16/8, концентричные скругления (чип 10 + поле 16 = 26), безопасная зона */
+  .sheet{
+    height:auto; max-height:min(88dvh, 640px); border-radius:26px 26px 0 0;
+    padding:var(--s8) var(--s16) calc(var(--s16) + var(--dock-extra, 0px));
+  }
+  .sheet-head{ margin-bottom:var(--s16); }
+  #chordLib .chips{ margin-top:0; }
+  #libRoots{ margin-bottom:var(--s16); }
+  #libTypes{ display:flex; flex-direction:column; gap:var(--s16); }
+  #libTypes .lib-grp, #libTypes .lib-grp:first-child{ margin-top:0; }
+  #libTypes .lib-grp-t{ margin-bottom:var(--s8); font-size:12px; line-height:16px; }
+  #libTypes .lib-grp-c{ gap:var(--s8); }
+  #libTypes .chip{ padding:var(--s8) var(--s12); min-width:0; }
+  #chordLib #libVoicings{ margin-top:var(--s16); }
+  #libVoicings:empty{ display:none; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1745,7 +1761,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 128</i>
+        <i id="bkVer">Версия 129</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
