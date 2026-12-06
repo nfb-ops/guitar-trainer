@@ -1566,6 +1566,23 @@
   #earSheet .ear-lv.exp .ear-dot.done{ background:var(--green); }
   #earSheet .ear-lv.exp .ear-lv-n{ background:#444446; }
   @media (prefers-reduced-motion:reduce){ #earSheet .ear-lv, #earSheet .ear-lv-body{ transition:none; } }
+
+  /* редизайн: одна общая стопка. Заголовок «Уровень N» + карточки-разделители, текст разделителя «улетает» в заголовок */
+  #earSheet .ear-hero{ flex:0 0 auto; padding:0 0 var(--s16); overflow:hidden; }
+  #earSheet .ear-hero .hdr-title{ font:700 20px/28px var(--sf) !important; letter-spacing:-.03em; }
+  @keyframes heroIn{ from{ opacity:0; transform:translateY(18px); filter:blur(8px); } to{ opacity:1; transform:none; filter:blur(0); } }
+  #earSheet .ear-hero .hero-in{ animation:heroIn .5s cubic-bezier(.16,1,.3,1) both; }
+  #earSheet .ear-sheet-list{ gap:0; padding-bottom:36dvh; }
+  #earSheet .ear-div, #earSheet .ear-lv{ margin-inline:var(--m, 0px); }
+  #earSheet .ear-div{ position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; gap:var(--s4); min-height:72px; padding:var(--s12) var(--s16); border-radius:30px; margin-top:var(--s16); margin-bottom:calc(var(--s16) * -1);
+    background:color-mix(in srgb, #2c2c2e, #1c1c1e var(--sh, 0%)); box-shadow:0 -6px 14px -6px rgba(0,0,0,.55); }
+  #earSheet .ear-div:first-child{ margin-top:0; }
+  #earSheet .ear-div b, #earSheet .ear-div span{ opacity:var(--fade, 1); transition:opacity .15s linear; }
+  #earSheet .ear-div b{ font:700 20px/28px var(--sf) !important; color:#fff; letter-spacing:-.03em; }
+  #earSheet .ear-div span{ color:#aeaeb2; font-weight:400 !important; }
+  #earSheet .ear-lv:last-of-type{ margin-bottom:0; }
+  #earSheet .ear-foot{ margin:var(--s32, 32px) 0 0; color:#8e8e93; text-align:center; }
+  #earSheet .sheet-title{ color:#aeaeb2; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1849,10 +1866,10 @@
     <div class="sheet is-hidden" id="earSheet" role="dialog" aria-label="Уровни">
       <div class="sheet-grab"></div>
       <div class="sheet-head">
-        <span class="sheet-title">Уровни</span>
+        <span class="sheet-title" id="earHeroS"></span>
         <button class="sheet-close" id="earSheetClose">Готово</button>
       </div>
-      <div class="ear-sheet-hint">Удерживай кружок, чтобы отметить мелодию выполненной или снять отметку</div>
+      <div class="ear-hero"><div class="hdr-title" id="earHeroT">Уровень 1</div></div>
       <div class="ear-sheet-list" id="earSheetList"></div>
     </div>
     <div class="sheet is-hidden" id="settingsSheet" role="dialog" aria-label="Настройки звука">
@@ -1877,7 +1894,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 143 · стопка</i>
+        <i id="bkVer">Версия 144 · стопка</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4561,26 +4578,48 @@ const STAGE_NAMES = {one:'1 струна', two:'2 струны', three:'3 стр
 function earRenderSheet(){
   const groups = [];
   EAR_LEVELS.forEach((L, i) => { let g = groups.find(x => x.mode === (L.grp || L.mode)); if(!g){ g = {mode:L.grp || L.mode, items:[]}; groups.push(g); } g.items.push(i); });
-  earSheetListEl.innerHTML = groups.map(g => {
+  earGroups = groups.map((g, gi) => {
     const tot = g.items.reduce((s, i) => s + earEl(i).length, 0), got = g.items.reduce((s, i) => s + earEl(i).filter(m => earSave.done[dk(i, m)]).length, 0);
-    return `<div class="ear-grp"><h3><span>${g.mode === 'tabs' ? '<i class="star">★</i> ' : ''}${STAGE_NAMES[g.mode]}</span><span>${got}/${tot}</span></h3>` + g.items.map(i => {
-      const L = EAR_LEVELS[i], els = earEl(i), n = els.filter(m => earSave.done[dk(i, m)]).length;
-      return `<div class="ear-lv${i === earLevel ? ' cur' : ''}${i === earExp ? ' exp' : ''}" data-l="${i}"><div class="ear-lv-top"><div class="ear-lv-n">${earLvIcon(i)}</div><div class="ear-lv-t"><b>${L.name}</b></div><div class="ear-lv-c">${n}/${els.length}</div></div><div class="ear-lv-body"><div><p class="ear-lv-d">${L.d}</p><div class="ear-lv-dots">${els.map((m, k) => { const mm = EAR_MELODIES[m]; return `<button class="ear-dot${earSave.done[dk(i, m)] ? ' done' : ''}${i === earLevel && m === earMel ? ' cur' : ''}" data-l="${i}" data-m="${m}" title="${mm.name}">${k + 1}</button>`; }).join('')}</div></div></div></div>`;
-    }).join('') + '</div>';
-  }).join('');
-  earApplyStack();
-}
-let earExp = -1;
-function earApplyStack(){
-  earSheetListEl.querySelectorAll('.ear-grp').forEach(g => {
-    const cards = [...g.querySelectorAll('.ear-lv')], e = cards.findIndex(c => c.classList.contains('exp'));
-    cards.forEach((c, k) => { const d = e < 0 ? 0 : Math.min(Math.abs(k - e), 5); c.style.setProperty('--m', (d * 7) + 'px'); c.style.setProperty('--sh', (d * 16) + '%'); });
+    return {mode:g.mode, items:g.items, title:'Уровень ' + (gi + 1), sub:STAGE_NAMES[g.mode] + ' · ' + got + '/' + tot};
   });
+  earSheetListEl.innerHTML = earGroups.map((g, gi) => `<div class="ear-div" data-g="${gi}"><b>${g.title}</b><span>${g.sub}</span></div>` + g.items.map(i => {
+    const L = EAR_LEVELS[i], els = earEl(i), n = els.filter(m => earSave.done[dk(i, m)]).length;
+    return `<div class="ear-lv${i === earLevel ? ' cur' : ''}${i === earExp ? ' exp' : ''}" data-l="${i}" data-g="${gi}"><div class="ear-lv-top"><div class="ear-lv-n">${earLvIcon(i)}</div><div class="ear-lv-t"><b>${L.name}</b></div><div class="ear-lv-c">${n}/${els.length}</div></div><div class="ear-lv-body"><div><p class="ear-lv-d">${L.d}</p><div class="ear-lv-dots">${els.map((m, k) => { const mm = EAR_MELODIES[m]; return `<button class="ear-dot${earSave.done[dk(i, m)] ? ' done' : ''}${i === earLevel && m === earMel ? ' cur' : ''}" data-l="${i}" data-m="${m}" title="${mm.name}">${k + 1}</button>`; }).join('')}</div></div></div></div>`;
+  }).join('')).join('') + '<p class="ear-foot">Удерживай кружок, чтобы отметить мелодию пройденной</p>';
+  earApplyStack();
+  earHeroSync(true);
+}
+let earExp = -1, earGroups = [], earHeroG = -1;
+function earApplyStack(){
+  const cards = [...earSheetListEl.querySelectorAll('.ear-lv, .ear-div')], e = cards.findIndex(c => c.classList.contains('exp'));
+  cards.forEach((c, k) => { const d = e < 0 ? 0 : Math.min(Math.abs(k - e), 6); c.style.setProperty('--m', (d * 6) + 'px'); c.style.setProperty('--sh', (d * 12) + '%'); });
 }
 function earSetExp(i){
   earExp = i;
   earSheetListEl.querySelectorAll('.ear-lv').forEach(c => c.classList.toggle('exp', +c.dataset.l === i));
   earApplyStack();
+}
+/* заголовок «Уровень N» берёт текст у карточки-разделителя, когда она доплывает до верха */
+function earHeroSync(force){
+  const list = earSheetListEl;
+  let g = 0;
+  if(!list.offsetParent){ const c = list.querySelector('.ear-lv.exp'); g = c ? +c.dataset.g : 0; }
+  else {
+    const top = list.getBoundingClientRect().top;
+    list.querySelectorAll('.ear-div').forEach(d => {
+      const r = d.getBoundingClientRect().top - top;
+      if(r <= 56) g = +d.dataset.g;
+      d.style.setProperty('--fade', Math.max(0, Math.min(1, (r - 8) / 72)));
+    });
+  }
+  if(!force && g === earHeroG) return;
+  const t = $e('earHeroT'), sb = $e('earHeroS'), G = earGroups[g]; if(!G) return;
+  const first = earHeroG < 0 || force;
+  earHeroG = g;
+  sb.textContent = G.sub;
+  if(t.textContent === G.title) return;
+  t.textContent = G.title;
+  if(!first){ t.classList.remove('hero-in'); void t.offsetWidth; t.classList.add('hero-in'); }
 }
 const HELP_ROWS = [
   ['/','Слайд','Прижми струну, щипни и, не отпуская, скользи пальцем к следующей ноте. Звук плавно «ползёт». Отмечай оба лада.'],
@@ -4632,7 +4671,7 @@ $e('earHelpClose').addEventListener('click', () => closeSheet());
 $e('scalesHelpBtn').addEventListener('click', () => { animShow(sheetBackdropEl); animShow($e('scalesHelp')); });
 $e('scalesHelpClose').addEventListener('click', () => closeSheet());
 $e('dockKey').addEventListener('click', () => earShowScale());
-$e('earLevelBtn').addEventListener('click', () => { earExp = earLevel; earRenderSheet(); animShow(sheetBackdropEl); animShow(earSheetEl); const c = earSheetListEl.querySelector('.ear-lv.cur'); if(c) setTimeout(() => c.scrollIntoView({block:'center'}), 60); });
+$e('earLevelBtn').addEventListener('click', () => { earExp = earLevel; earHeroG = -1; earRenderSheet(); animShow(sheetBackdropEl); animShow(earSheetEl); const c = earSheetListEl.querySelector('.ear-lv.cur'); if(c) setTimeout(() => c.scrollIntoView({block:'center'}), 60); setTimeout(() => earHeroSync(true), 160); });
 let lpT = null, lpFired = false;
 earSheetListEl.addEventListener('pointerdown', e => {
   const dot = e.target.closest('.ear-dot'); lpFired = false; if(!dot) return;
@@ -4650,6 +4689,7 @@ earSheetListEl.addEventListener('click', e => {
   if(!dot && !lv.classList.contains('exp')){ earSetExp(+lv.dataset.l); return; }
   earGo(+lv.dataset.l, dot ? +dot.dataset.m : earMel); closeSheet();
 });
+earSheetListEl.addEventListener('scroll', () => requestAnimationFrame(() => earHeroSync(false)), {passive:true});
 $e('earSheetClose').addEventListener('click', () => closeSheet());
 
 renderChords();
