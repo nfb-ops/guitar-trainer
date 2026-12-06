@@ -1583,6 +1583,25 @@
   #earSheet .ear-lv:last-of-type{ margin-bottom:0; }
   #earSheet .ear-foot{ margin:var(--s32, 32px) 0 0; color:#8e8e93; text-align:center; }
   #earSheet .sheet-title{ color:#aeaeb2; }
+
+  /* колода: карточки абсолютно позиционированы, скролл крутит колоду */
+  #earSheet .ear-sheet-list{ position:relative; overflow:hidden; padding:0; touch-action:none; flex:1 1 auto; min-height:0; -webkit-user-select:none; user-select:none; }
+  #earSheet .dk{ position:absolute; left:0; right:0; top:0; height:152px; border-radius:30px; will-change:transform, opacity;
+    background:color-mix(in srgb, #323234, #1c1c1e var(--sh, 0%)); box-shadow:0 -6px 16px -6px rgba(0,0,0,.55); }
+  #earSheet .dk.cur::after{ content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 2px #fff; pointer-events:none; }
+  #earSheet .dk-row{ position:absolute; left:var(--s16); right:var(--s16); top:var(--rt, 12px); min-height:32px; display:flex; align-items:center; gap:var(--s12); }
+  #earSheet .dk-lv .ear-lv-t{ flex:1; min-width:0; }
+  #earSheet .dk-body{ position:absolute; left:var(--s16); right:var(--s16); top:56px; opacity:var(--e, 0); pointer-events:none; }
+  #earSheet .dk-body .ear-dot{ pointer-events:auto; }
+  #earSheet .dk-lv .ear-lv-n{ background:#444446; }
+  #earSheet .dk-lv .ear-dot{ background:#444446; }
+  #earSheet .dk-lv .ear-dot.done{ background:var(--green); }
+  #earSheet .dk-div{ display:block; }
+  #earSheet .dk-t{ display:flex; flex-direction:column; gap:var(--s4); opacity:var(--tx, 1); transform:translateY(var(--ty, 0px)); }
+  #earSheet .dk-t b{ font:700 20px/28px var(--sf) !important; color:#fff; letter-spacing:-.03em; }
+  #earSheet .dk-t span{ color:#aeaeb2; font-weight:400 !important; }
+  #earSheet .ear-pick{ flex:0 0 auto; height:48px; margin-top:var(--s16); border:none; border-radius:24px; background:var(--green); color:#000; font-weight:700 !important; cursor:pointer; }
+  #earSheet .ear-hero{ padding-bottom:var(--s8); }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1871,6 +1890,7 @@
       </div>
       <div class="ear-hero"><div class="hdr-title" id="earHeroT">Уровень 1</div></div>
       <div class="ear-sheet-list" id="earSheetList"></div>
+      <button class="ear-pick" id="earPick">Выбрать</button>
     </div>
     <div class="sheet is-hidden" id="settingsSheet" role="dialog" aria-label="Настройки звука">
       <div class="sheet-grab"></div>
@@ -1894,7 +1914,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 144 · стопка</i>
+        <i id="bkVer">Версия 145 · колода</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4575,51 +4595,64 @@ const EAR_LV_ICON = (() => {
 })();
 const earLvIcon = i => { const L = EAR_LEVELS[i]; const g = L.tabs ? EAR_LV_ICON._tab : (EAR_LV_ICON[L.name] || ''); return g ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${g}</svg>` : String(i + 1); };
 const STAGE_NAMES = {one:'1 струна', two:'2 струны', three:'3 струны', four:'4 струны', five:'5 струн', neck:'Все 6 струн', tech:'Техники игры', tabs:'Мои табы'};
-function earRenderSheet(){
+/* колода уровней: скролл прокручивает карточки, в центре — раскрытая */
+const DK = {pos:0, items:[], els:[], anim:0, drag:null, Hc:152, kA:44, kB:40};
+let earGroups = [], earHeroG = -1;
+function earRenderSheet(keep){
   const groups = [];
   EAR_LEVELS.forEach((L, i) => { let g = groups.find(x => x.mode === (L.grp || L.mode)); if(!g){ g = {mode:L.grp || L.mode, items:[]}; groups.push(g); } g.items.push(i); });
   earGroups = groups.map((g, gi) => {
     const tot = g.items.reduce((s, i) => s + earEl(i).length, 0), got = g.items.reduce((s, i) => s + earEl(i).filter(m => earSave.done[dk(i, m)]).length, 0);
     return {mode:g.mode, items:g.items, title:'Уровень ' + (gi + 1), sub:STAGE_NAMES[g.mode] + ' · ' + got + '/' + tot};
   });
-  earSheetListEl.innerHTML = earGroups.map((g, gi) => `<div class="ear-div" data-g="${gi}"><b>${g.title}</b><span>${g.sub}</span></div>` + g.items.map(i => {
-    const L = EAR_LEVELS[i], els = earEl(i), n = els.filter(m => earSave.done[dk(i, m)]).length;
-    return `<div class="ear-lv${i === earLevel ? ' cur' : ''}${i === earExp ? ' exp' : ''}" data-l="${i}" data-g="${gi}"><div class="ear-lv-top"><div class="ear-lv-n">${earLvIcon(i)}</div><div class="ear-lv-t"><b>${L.name}</b></div><div class="ear-lv-c">${n}/${els.length}</div></div><div class="ear-lv-body"><div><p class="ear-lv-d">${L.d}</p><div class="ear-lv-dots">${els.map((m, k) => { const mm = EAR_MELODIES[m]; return `<button class="ear-dot${earSave.done[dk(i, m)] ? ' done' : ''}${i === earLevel && m === earMel ? ' cur' : ''}" data-l="${i}" data-m="${m}" title="${mm.name}">${k + 1}</button>`; }).join('')}</div></div></div></div>`;
-  }).join('')).join('') + '<p class="ear-foot">Удерживай кружок, чтобы отметить мелодию пройденной</p>';
-  earApplyStack();
-  earHeroSync(true);
+  DK.items = [];
+  earGroups.forEach((g, gi) => { DK.items.push({div:true, g:gi}); g.items.forEach(i => DK.items.push({l:i, g:gi})); });
+  earSheetListEl.innerHTML = DK.items.map((it, k) => {
+    if(it.div){ const g = earGroups[it.g]; return `<div class="dk dk-div" data-k="${k}"><div class="dk-row"><div class="dk-t"><b>${g.title}</b><span>${g.sub}</span></div></div></div>`; }
+    const i = it.l, L = EAR_LEVELS[i], els = earEl(i), n = els.filter(m => earSave.done[dk(i, m)]).length;
+    return `<div class="dk dk-lv${i === earLevel ? ' cur' : ''}" data-k="${k}" data-l="${i}"><div class="dk-row"><div class="ear-lv-n">${earLvIcon(i)}</div><div class="ear-lv-t"><b>${L.name}</b></div><div class="ear-lv-c">${n}/${els.length}</div></div><div class="dk-body"><p class="ear-lv-d">${L.d}</p><div class="ear-lv-dots">${els.map((m, q) => { const mm = EAR_MELODIES[m]; return `<button class="ear-dot${earSave.done[dk(i, m)] ? ' done' : ''}${i === earLevel && m === earMel ? ' cur' : ''}" data-l="${i}" data-m="${m}" title="${mm.name}">${q + 1}</button>`; }).join('')}</div></div></div>`;
+  }).join('');
+  DK.els = [...earSheetListEl.children];
+  if(!keep) DK.pos = Math.max(0, DK.items.findIndex(it => it.l === earLevel));
+  earHeroG = -1;
+  earDeckLayout();
 }
-let earExp = -1, earGroups = [], earHeroG = -1;
-function earApplyStack(){
-  const cards = [...earSheetListEl.querySelectorAll('.ear-lv, .ear-div')], e = cards.findIndex(c => c.classList.contains('exp'));
-  cards.forEach((c, k) => { const d = e < 0 ? 0 : Math.min(Math.abs(k - e), 6); c.style.setProperty('--m', (d * 6) + 'px'); c.style.setProperty('--sh', (d * 12) + '%'); });
-}
-function earSetExp(i){
-  earExp = i;
-  earSheetListEl.querySelectorAll('.ear-lv').forEach(c => c.classList.toggle('exp', +c.dataset.l === i));
-  earApplyStack();
-}
-/* заголовок «Уровень N» берёт текст у карточки-разделителя, когда она доплывает до верха */
-function earHeroSync(force){
-  const list = earSheetListEl;
-  let g = 0;
-  if(!list.offsetParent){ const c = list.querySelector('.ear-lv.exp'); g = c ? +c.dataset.g : 0; }
-  else {
-    const top = list.getBoundingClientRect().top;
-    list.querySelectorAll('.ear-div').forEach(d => {
-      const r = d.getBoundingClientRect().top - top;
-      if(r <= 56) g = +d.dataset.g;
-      d.style.setProperty('--fade', Math.max(0, Math.min(1, (r - 8) / 72)));
-    });
+function earNearestCard(p, dir){
+  let k = Math.round(p); k = Math.max(0, Math.min(DK.items.length - 1, k));
+  if(!DK.items[k].div) return k;
+  for(let d = 1; d < DK.items.length; d++){
+    const order = dir >= 0 ? [k + d, k - d] : [k - d, k + d];
+    for(const j of order) if(DK.items[j] && !DK.items[j].div) return j;
   }
-  if(!force && g === earHeroG) return;
-  const t = $e('earHeroT'), sb = $e('earHeroS'), G = earGroups[g]; if(!G) return;
-  const first = earHeroG < 0 || force;
-  earHeroG = g;
-  sb.textContent = G.sub;
-  if(t.textContent === G.title) return;
-  t.textContent = G.title;
-  if(!first){ t.classList.remove('hero-in'); void t.offsetWidth; t.classList.add('hero-in'); }
+  return k;
+}
+function earDeckLayout(){
+  const H = earSheetListEl.clientHeight || 420, Hc = DK.Hc, Yc = Math.max(0, (H - Hc) / 2 - 8);
+  DK.els.forEach((el, k) => {
+    const s = k - DK.pos, a = Math.abs(s), sc = Math.max(-3.6, Math.min(3.6, s));
+    const y = Yc + (s < 0 ? DK.kA : DK.kB) * sc;
+    const op = Math.max(0, Math.min(1, 1 - (a - 2.7) / .9));
+    el.style.transform = `translate3d(0,${y.toFixed(1)}px,0) scale(${(1 - .05 * Math.min(a, 4)).toFixed(3)})`;
+    el.style.opacity = op.toFixed(2);
+    el.style.zIndex = 100 - Math.round(a * 10);
+    el.style.pointerEvents = op > .05 ? 'auto' : 'none';
+    el.style.setProperty('--sh', (Math.min(a, 4) * 14) + '%');
+    el.style.setProperty('--e', Math.max(0, 1 - a).toFixed(3));
+    el.style.setProperty('--rt', (12 + (Hc - (DK.items[k].div ? 84 : 56)) * Math.max(0, Math.min(1, s))).toFixed(1) + 'px');
+    if(DK.items[k].div){ el.style.setProperty('--tx', (s < 0 ? Math.max(0, 1 + s * 1.25) : 1).toFixed(3)); el.style.setProperty('--ty', (s < 0 ? s * 22 : 0).toFixed(1) + 'px'); }
+  });
+  const near = DK.items[Math.max(0, Math.min(DK.items.length - 1, Math.round(DK.pos)))];
+  if(near && near.g !== earHeroG){
+    const t = $e('earHeroT'), G = earGroups[near.g], first = earHeroG < 0;
+    earHeroG = near.g; $e('earHeroS').textContent = G.sub;
+    if(t.textContent !== G.title){ t.textContent = G.title; if(!first){ t.classList.remove('hero-in'); void t.offsetWidth; t.classList.add('hero-in'); } }
+  }
+}
+function earDeckTo(k, ms){
+  cancelAnimationFrame(DK.anim);
+  const from = DK.pos, to = k, t0 = performance.now(), dur = ms || Math.min(650, 260 + Math.abs(to - from) * 70);
+  const step = now => { const u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 4); DK.pos = from + (to - from) * e; earDeckLayout(); if(u < 1) DK.anim = requestAnimationFrame(step); };
+  DK.anim = requestAnimationFrame(step);
 }
 const HELP_ROWS = [
   ['/','Слайд','Прижми струну, щипни и, не отпуская, скользи пальцем к следующей ноте. Звук плавно «ползёт». Отмечай оба лада.'],
@@ -4671,25 +4704,59 @@ $e('earHelpClose').addEventListener('click', () => closeSheet());
 $e('scalesHelpBtn').addEventListener('click', () => { animShow(sheetBackdropEl); animShow($e('scalesHelp')); });
 $e('scalesHelpClose').addEventListener('click', () => closeSheet());
 $e('dockKey').addEventListener('click', () => earShowScale());
-$e('earLevelBtn').addEventListener('click', () => { earExp = earLevel; earHeroG = -1; earRenderSheet(); animShow(sheetBackdropEl); animShow(earSheetEl); const c = earSheetListEl.querySelector('.ear-lv.cur'); if(c) setTimeout(() => c.scrollIntoView({block:'center'}), 60); setTimeout(() => earHeroSync(true), 160); });
+$e('earLevelBtn').addEventListener('click', () => { earRenderSheet(false); animShow(sheetBackdropEl); animShow(earSheetEl); setTimeout(earDeckLayout, 60); });
 let lpT = null, lpFired = false;
 earSheetListEl.addEventListener('pointerdown', e => {
+  DK.drag = {x: e.clientX, y: e.clientY, pos: DK.pos, moved: false, id: e.pointerId, hist: [[performance.now(), e.clientY]]};
+  cancelAnimationFrame(DK.anim);
   const dot = e.target.closest('.ear-dot'); lpFired = false; if(!dot) return;
   lpT = setTimeout(() => {
     lpFired = true; const l = +dot.dataset.l, m = +dot.dataset.m, k = dk(l, m);
     if(earSave.done[k]) delete earSave.done[k]; else earSave.done[k] = {m:0, h:3, manual:true};
-    earWrite(); const st = earSheetListEl.scrollTop; earRenderSheet(); earSheetListEl.scrollTop = st; earRender();
+    earWrite(); earRenderSheet(true); earRender();
     try{ navigator.vibrate && navigator.vibrate(15); }catch(_){}
   }, 520);
 });
-['pointerup','pointercancel','pointerleave','scroll'].forEach(ev => earSheetListEl.addEventListener(ev, () => clearTimeout(lpT), true));
+earSheetListEl.addEventListener('pointermove', e => {
+  const d = DK.drag; if(!d) return;
+  const dy = e.clientY - d.y;
+  if(!d.moved && Math.abs(dy) > 6){ d.moved = true; clearTimeout(lpT); try{ earSheetListEl.setPointerCapture(d.id); }catch(_){} }
+  if(!d.moved) return;
+  d.hist.push([performance.now(), e.clientY]); if(d.hist.length > 6) d.hist.shift();
+  DK.pos = Math.max(0, Math.min(DK.items.length - 1, d.pos - dy / DK.kA));
+  earDeckLayout();
+});
+const earDragEnd = () => {
+  clearTimeout(lpT);
+  const d = DK.drag; DK.drag = null; if(!d) return;
+  if(!d.moved) return;
+  d.wasDrag = true; earDragFlag = true; setTimeout(() => { earDragFlag = false; }, 60);
+  const h = d.hist, a = h[0], b = h[h.length - 1];
+  const v = h.length > 1 && b[0] > a[0] ? -(b[1] - a[1]) / (b[0] - a[0]) / DK.kA : 0;   // карточек в мс
+  const target = earNearestCard(DK.pos + v * 180, v);
+  earDeckTo(target);
+};
+let earDragFlag = false;
+['pointerup','pointercancel'].forEach(ev => earSheetListEl.addEventListener(ev, earDragEnd));
+earSheetListEl.addEventListener('pointerleave', () => clearTimeout(lpT));
+let earWheelT = 0;
+earSheetListEl.addEventListener('wheel', e => {
+  e.preventDefault(); cancelAnimationFrame(DK.anim);
+  DK.pos = Math.max(0, Math.min(DK.items.length - 1, DK.pos + e.deltaY / 90)); earDeckLayout();
+  clearTimeout(earWheelT); earWheelT = setTimeout(() => earDeckTo(earNearestCard(DK.pos, e.deltaY)), 120);
+}, {passive:false});
 earSheetListEl.addEventListener('click', e => {
   if(lpFired){ lpFired = false; return; }
-  const dot = e.target.closest('.ear-dot'), lv = e.target.closest('.ear-lv'); if(!lv) return;
-  if(!dot && !lv.classList.contains('exp')){ earSetExp(+lv.dataset.l); return; }
-  earGo(+lv.dataset.l, dot ? +dot.dataset.m : earMel); closeSheet();
+  if(earDragFlag) return;
+  const card = e.target.closest('.dk'); if(!card) return;
+  const k = +card.dataset.k, dot = e.target.closest('.ear-dot');
+  if(Math.abs(k - DK.pos) > .4){ if(!DK.items[k].div) earDeckTo(k); return; }
+  if(dot){ earGo(+dot.dataset.l, +dot.dataset.m); closeSheet(); }
 });
-earSheetListEl.addEventListener('scroll', () => requestAnimationFrame(() => earHeroSync(false)), {passive:true});
+$e('earPick').addEventListener('click', () => {
+  const k = earNearestCard(DK.pos, 1), it = DK.items[k]; if(!it || it.div) return;
+  earGo(it.l, earMel); closeSheet();
+});
 $e('earSheetClose').addEventListener('click', () => closeSheet());
 
 renderChords();
