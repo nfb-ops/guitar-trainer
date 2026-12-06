@@ -1512,6 +1512,7 @@
   #earSheet .ear-lv-dots{ grid-template-columns:repeat(9,32px); }
   .ear-dot.done, .ear-slot.ok, .ear-slot.given{ background:var(--green); color:#000; }
   .ear-dot.cur, .ear-slot.cur{ box-shadow:0 0 0 2px #fff; }
+  #earSheet .ear-dot.done{ background:var(--green); color:#000; }
 
   /* смена аккорда: буквы выкатываются по очереди (как в iOS-счётчиках), подписи едут вверх, пальцы волной */
   @keyframes chRoll{ 0%{ transform:translateY(105%) rotate(7deg); opacity:0; } 100%{ transform:none; opacity:1; } }
@@ -1838,7 +1839,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 138</i>
+        <i id="bkVer">Версия 139</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
