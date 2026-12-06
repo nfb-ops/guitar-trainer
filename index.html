@@ -1584,45 +1584,26 @@
   #earSheet .ear-foot{ margin:var(--s32, 32px) 0 0; color:#8e8e93; text-align:center; }
   #earSheet .sheet-title{ color:#aeaeb2; }
 
-  /* колода: карточки абсолютно позиционированы, скролл крутит колоду */
-  #earSheet .ear-sheet-list{ position:relative; overflow:hidden; padding:0; touch-action:none; flex:1 1 auto; min-height:0; -webkit-user-select:none; user-select:none; }
-  #earSheet .dk{ position:absolute; left:0; right:0; top:0; height:152px; border-radius:30px; will-change:transform, opacity;
-    background:color-mix(in srgb, #323234, #1c1c1e var(--sh, 0%)); box-shadow:0 -6px 16px -6px rgba(0,0,0,.55); }
-  #earSheet .dk.cur::after{ content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 2px #fff; pointer-events:none; }
-  #earSheet .dk-row{ position:absolute; left:var(--s16); right:var(--s16); top:var(--rt, 12px); min-height:32px; display:flex; align-items:center; gap:var(--s12); }
-  #earSheet .dk-lv .ear-lv-t{ flex:1; min-width:0; }
-  #earSheet .dk-body{ position:absolute; left:var(--s16); right:var(--s16); top:56px; opacity:var(--e, 0); pointer-events:none; }
-  #earSheet .dk-body .ear-dot{ pointer-events:auto; }
-  #earSheet .dk-lv .ear-lv-n{ background:#444446; }
-  #earSheet .dk-lv .ear-dot{ background:#444446; }
-  #earSheet .dk-lv .ear-dot.done{ background:var(--green); }
-  #earSheet .dk-div{ display:block; }
-  #earSheet .dk-t{ display:flex; flex-direction:column; gap:var(--s4); opacity:var(--tx, 1); transform:translateY(var(--ty, 0px)); }
-  #earSheet .dk-t b{ font:700 20px/28px var(--sf) !important; color:#fff; letter-spacing:-.03em; }
-  #earSheet .dk-t span{ color:#aeaeb2; font-weight:400 !important; }
-  #earSheet .ear-pick{ flex:0 0 auto; height:48px; margin-top:var(--s16); border:none; border-radius:24px; background:var(--green); color:#000; font-weight:700 !important; cursor:pointer; }
-  #earSheet .ear-hero{ padding-bottom:var(--s8); }
-
-  /* карточка колоды = позиция (.dk) + оформление (.dk-in); карточки чужого уровня плавно гаснут, разделители зелёные с текстом */
-  #earSheet .dk{ background:none !important; box-shadow:none !important; }
-  #earSheet .dk-in{ position:absolute; inset:0; border-radius:30px; opacity:var(--win, 1); transition:opacity .3s ease;
-    background:color-mix(in srgb, #323234, #1c1c1e var(--sh, 0%)); box-shadow:0 -6px 16px -6px rgba(0,0,0,.55); }
-  #earSheet .dk.cur .dk-in::after{ content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 2px #fff; pointer-events:none; }
-  #earSheet .dk.cur::after{ content:none; }
-  #earSheet .dk-div .dk-in{ background:color-mix(in srgb, var(--green), #1c1c1e var(--sh, 0%)); }
-  #earSheet .dk-t{ opacity:1 !important; transform:none !important; }
-  #earSheet .dk-t b, #earSheet .dk-t span{ color:#000 !important; }
-  #earSheet .dk-t span{ opacity:.7; }
-
-  /* оптимизация колоды: без пересчёта стилей на каждый кадр, только transform/opacity */
+  /* колода уровней: только 3D-трансформации. Текст жёстко закреплён в карточке, прозрачность не используется */
   #earSheet{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background:#1c1c1e !important; }
-  #earSheet .dk{ contain:layout style; backface-visibility:hidden; }
-  #earSheet .dk-in{ background:#323234 !important; transition:opacity .3s ease; }
-  #earSheet .dk-div .dk-in{ background:var(--green) !important; }
-  #earSheet .dk-shade{ position:absolute; inset:0; border-radius:inherit; background:#1c1c1e; opacity:0; pointer-events:none; }
-  #earSheet .dk-row{ top:12px !important; will-change:transform; }
-  #earSheet .dk-body{ opacity:0; will-change:opacity; }
-  #earSheet .dk-div .dk-shade{ background:#1c1c1e; }
+  #earSheet .ear-hero{ padding-bottom:var(--s8); }
+  #earSheet .ear-sheet-list{ position:relative; overflow:hidden; padding:0; touch-action:none; flex:1 1 auto; min-height:0; -webkit-user-select:none; user-select:none;
+    perspective:900px; perspective-origin:50% 35%; }
+  #earSheet .dk{ position:absolute; left:0; right:0; top:0; height:152px; will-change:transform; backface-visibility:hidden; }
+  #earSheet .dk-in{ position:absolute; inset:0; border-radius:30px; background:#323234; box-shadow:0 -8px 20px -8px rgba(0,0,0,.65);
+    transition:transform .55s cubic-bezier(.16,1,.3,1); }
+  #earSheet .dk-init .dk-in, #earSheet.dk-init .dk-in, #earSheet .ear-sheet-list.dk-init .dk-in{ transition:none; }
+  #earSheet .dk.cur .dk-in::after{ content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 2px #fff; pointer-events:none; }
+  #earSheet .dk-div .dk-in{ background:var(--green); }
+  #earSheet .dk-row{ position:absolute; left:var(--s16); right:var(--s16); top:12px; min-height:32px; display:flex; align-items:center; gap:var(--s12); }
+  #earSheet .dk-lv .ear-lv-t{ flex:1; min-width:0; }
+  #earSheet .dk-body{ position:absolute; left:var(--s16); right:var(--s16); top:56px; }
+  #earSheet .dk-lv .ear-lv-n, #earSheet .dk-lv .ear-dot{ background:#444446; }
+  #earSheet .dk-lv .ear-dot.done{ background:var(--green); }
+  #earSheet .dk-t{ display:flex; flex-direction:column; gap:var(--s4); }
+  #earSheet .dk-t b{ font:700 20px/28px var(--sf) !important; color:#000; letter-spacing:-.03em; }
+  #earSheet .dk-t span{ color:rgba(0,0,0,.7); font-weight:400 !important; }
+  #earSheet .ear-pick{ flex:0 0 auto; height:48px; margin-top:var(--s16); border:none; border-radius:24px; background:var(--green); color:#000; font-weight:700 !important; cursor:pointer; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1935,7 +1916,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 147 · колода</i>
+        <i id="bkVer">Версия 149 · колода</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3904,6 +3885,7 @@ $g('songSearch').addEventListener('input', e => { songFilter = e.target.value; s
     if(!Array.isArray(songsIn) && !earIn){ msg('Это не похоже на скопированные данные'); return; }
     let ns = 0, nd = 0;
     (songsIn || []).forEach(x => { if(x && typeof x === 'object' && x.id && !songs.some(y => y.id === x.id)){ songs.push(x); ns++; } });
+    if(earIn && earIn.done && earIn.v !== 4) earIn.done = earRemapDone(earIn.done);
     if(earIn && earIn.done && typeof earIn.done === 'object'){
       const hadAny = Object.keys(earSave.done || {}).length > 0;
       earSave.done = earSave.done || {};
@@ -4103,7 +4085,6 @@ const EAR_MELODIES = [
 const EAR_LEVELS = [
   {name:'Старт',            d:'1-я струна · 4 ноты',            mode:'one',   count:4, maxFret:7,  first:false,  hint:true},
   {name:'Разгон',           d:'1-я струна · 8 нот',                           mode:'one',   count:8, maxFret:7,  first:false, hint:true},
-  {name:'Дальше по грифу',  d:'1-я струна · 8 нот · лады до 12',              mode:'one',   count:8, maxFret:12, first:false, hint:true},
   {name:'Вся мелодия',      d:'1-я струна · вся мелодия',                     mode:'one',   count:0, maxFret:12, first:false, hint:true},
   {name:'Две струны',       d:'2 струны · 8 нот',  mode:'two',   count:8, maxFret:9,  first:false,  hint:true},
   {name:'Две струны · вся', d:'2 струны · вся мелодия',                       mode:'two',   count:0, maxFret:12, first:false, hint:true},
@@ -4126,7 +4107,14 @@ const EAR_LEVELS = [
 ];
 let earSave = {done:{}, level:0, mel:2};
 try{ Object.assign(earSave, JSON.parse(localStorage.getItem('gt-ear') || '{}')); }catch(e){}
-if(earSave.v !== 3){ earSave.v = 3; earSave.done = {}; earSave.level = 0; }
+/* v4: из первого уровня убран подуровень «Дальше по грифу» (индекс 2) — старые индексы сдвигаются, прогресс сохраняется */
+function earRemapDone(done){
+  const nd = {};
+  Object.keys(done || {}).forEach(k => { const p = k.split(':'), L = +p[0]; if(L === 2) return; nd[(L > 2 ? L - 1 : L) + ':' + p[1]] = done[k]; });
+  return nd;
+}
+if(earSave.v === 3){ earSave.done = earRemapDone(earSave.done); const lv = earSave.level | 0; earSave.level = lv > 2 ? lv - 1 : lv; earSave.v = 4; }
+if(earSave.v !== 4){ earSave.v = 4; earSave.done = {}; earSave.level = 0; }
 const dk = (l, m) => (l === undefined ? earLevel : l) + ':' + (m === undefined ? earMel : m);
 const earEl = l => { const T = EAR_LEVELS[l].tabs; return EAR_MELODIES.map((m, i) => i).filter(i => T ? (EAR_MELODIES[i].fix && EAR_MELODIES[i].set === T) : !EAR_MELODIES[i].fix); };
 const earNextLv = l => { const T = !!EAR_LEVELS[l].tabs; for(let j = l + 1; j < EAR_LEVELS.length; j++) if(!!EAR_LEVELS[j].tabs === T) return j; return -1; };
@@ -4629,39 +4617,36 @@ function earRenderSheet(keep){
   DK.items = [];
   earGroups.forEach((g, gi) => { DK.items.push({div:true, g:gi}); g.items.forEach(i => DK.items.push({l:i, g:gi})); });
   earSheetListEl.innerHTML = DK.items.map((it, k) => {
-    if(it.div){ const g = earGroups[it.g]; return `<div class="dk dk-div" data-k="${k}"><div class="dk-in"><i class="dk-shade"></i><div class="dk-row"><div class="dk-t"><b>${g.title}</b><span>${g.sub}</span></div></div></div></div>`; }
+    if(it.div){ const g = earGroups[it.g]; return `<div class="dk dk-div" data-k="${k}"><div class="dk-in"><div class="dk-row"><div class="dk-t"><b>${g.title}</b><span>${g.sub}</span></div></div></div></div>`; }
     const i = it.l, L = EAR_LEVELS[i], els = earEl(i), n = els.filter(m => earSave.done[dk(i, m)]).length;
-    return `<div class="dk dk-lv${i === earLevel ? ' cur' : ''}" data-k="${k}" data-l="${i}"><div class="dk-in"><i class="dk-shade"></i><div class="dk-row"><div class="ear-lv-n">${earLvIcon(i)}</div><div class="ear-lv-t"><b>${L.name}</b></div><div class="ear-lv-c">${n}/${els.length}</div></div><div class="dk-body"><p class="ear-lv-d">${L.d}</p><div class="ear-lv-dots">${els.map((m, q) => { const mm = EAR_MELODIES[m]; return `<button class="ear-dot${earSave.done[dk(i, m)] ? ' done' : ''}${i === earLevel && m === earMel ? ' cur' : ''}" data-l="${i}" data-m="${m}" title="${mm.name}">${q + 1}</button>`; }).join('')}</div></div></div></div>`;
+    return `<div class="dk dk-lv${i === earLevel ? ' cur' : ''}" data-k="${k}" data-l="${i}"><div class="dk-in"><div class="dk-row"><div class="ear-lv-n">${earLvIcon(i)}</div><div class="ear-lv-t"><b>${L.name}</b></div><div class="ear-lv-c">${n}/${els.length}</div></div><div class="dk-body"><p class="ear-lv-d">${L.d}</p><div class="ear-lv-dots">${els.map((m, q) => { const mm = EAR_MELODIES[m]; return `<button class="ear-dot${earSave.done[dk(i, m)] ? ' done' : ''}${i === earLevel && m === earMel ? ' cur' : ''}" data-l="${i}" data-m="${m}" title="${mm.name}">${q + 1}</button>`; }).join('')}</div></div></div></div>`;
   }).join('');
-  DK.els = [...earSheetListEl.children]; DK.c = [];
-  DK.els.forEach(el => { el.shade = el.querySelector('.dk-shade'); el.row = el.querySelector('.dk-row'); el.body = el.querySelector('.dk-body'); });
+  DK.els = [...earSheetListEl.children];
+  DK.els.forEach(el => { el.inner = el.firstElementChild; el._w = undefined; el._z = -1; });
+  earSheetListEl.classList.add('dk-init');
   if(!keep) DK.pos = Math.max(0, DK.items.findIndex(it => it.l === earLevel));
   earHeroG = -1;
   earDeckLayout();
+  requestAnimationFrame(() => requestAnimationFrame(() => earSheetListEl.classList.remove('dk-init')));
 }
 function earNearestCard(p){ return Math.max(0, Math.min(DK.items.length - 1, Math.round(p))); }
 function earDeckLayout(){
-  const H = earSheetListEl.clientHeight || 420, Hc = DK.Hc, Yc = Math.max(0, (H - Hc) / 2 - 8);
+  const H = earSheetListEl.clientHeight || 420, Hc = DK.Hc, Yc = Math.round((H - Hc) / 2 - 20), kS = DK.kA;
   const nk = Math.max(0, Math.min(DK.items.length - 1, Math.round(DK.pos))), near = DK.items[nk];
   const g0 = DK.items.findIndex(it => it.div && it.g === near.g), g1 = DK.items.findIndex(it => it.div && it.g === near.g + 1);
   const w0 = g0, w1 = g1 < 0 ? DK.items.length - 1 : g1;      // окно: карточка этого уровня … карточка следующего
-  if(!DK.c) DK.c = [];
   DK.els.forEach((el, k) => {
-    const s = k - DK.pos, a = Math.abs(s), c = DK.c[k] || (DK.c[k] = {});
-    const inWin = k >= w0 && k <= w1, op = inWin ? Math.max(0, Math.min(1, 1 - (a - 2.7) / .9)) : 0;
-    if(inWin !== c.win){ c.win = inWin; el.firstElementChild.style.opacity = inWin ? 1 : 0; }
-    if(op <= .02 && c.hidden){ return; }                       // невидимые карточки не трогаем
-    const vis = op > .02;
-    if(vis !== !c.hidden){ c.hidden = !vis; el.style.visibility = vis ? 'visible' : 'hidden'; el.style.pointerEvents = (vis && inWin) ? 'auto' : 'none'; }
-    if(!vis) return;
-    const sc = Math.max(-3.6, Math.min(3.6, s)), y = Yc + (s < 0 ? DK.kA : DK.kB) * sc;
-    el.style.transform = `translate3d(0,${y.toFixed(1)}px,0) scale(${(1 - .05 * Math.min(a, 4)).toFixed(3)})`;
-    el.style.opacity = op.toFixed(2);
-    const z = 100 - Math.round(a * 10); if(z !== c.z){ c.z = z; el.style.zIndex = z; }
-    const pe = inWin ? 'auto' : 'none'; if(pe !== c.pe){ c.pe = pe; el.style.pointerEvents = pe; }
-    el.shade.style.opacity = (Math.min(a, 4) * .14).toFixed(2);
-    el.row.style.transform = `translate3d(0,${((Hc - (DK.items[k].div ? 84 : 56)) * Math.max(0, Math.min(1, s))).toFixed(1)}px,0)`;
-    if(el.body) el.body.style.opacity = Math.max(0, 1 - a).toFixed(2);
+    const s = k - DK.pos, inWin = k >= w0 && k <= w1;
+    if(inWin !== el._w){                                          // чужие карточки уезжают за край колоды, а не гаснут
+      el._w = inWin;
+      el.inner.style.transform = inWin ? 'translate3d(0,0,0)' : (k < w0 ? 'translate3d(0,-1100px,0)' : 'translate3d(0,1100px,0)');
+      el.style.pointerEvents = inWin ? 'auto' : 'none';
+    }
+    if(!inWin && Math.abs(s) > 6) return;
+    const y = s <= 0 ? Yc + kS * s : (s < 1 ? Yc + s * Hc : Yc + Hc + kS * (s - 1));   // как стопка Wallet: нижние уезжают под раскрытую
+    const c = Math.max(-3, Math.min(3, s));
+    el.style.transform = `translate3d(0,${y.toFixed(1)}px,${(-Math.abs(c) * 26).toFixed(1)}px) rotateX(${(-c * 5).toFixed(2)}deg)`;
+    if(el._z !== k){ el._z = k; el.style.zIndex = k; }
   });
   if(near && near.g !== earHeroG){
     const t = $e('earHeroT'), G = earGroups[near.g], first = earHeroG < 0;
