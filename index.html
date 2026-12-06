@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Тренажёр"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Гитарный тренажёр</title>
@@ -817,6 +818,12 @@
     cursor:pointer;
   }
   .lib-hint{font-size:14px;color:var(--muted);padding:2px;}
+  #libTypes{ display:block; }
+  #libVoicings{ margin-top:16px; }
+  .lib-grp{ margin-top:8px; }
+  .lib-grp:first-child{ margin-top:0; }
+  .lib-grp-t{ font-size:12px; font-weight:600; color:#8e8e93; margin-bottom:4px; line-height:1.2; }
+  .lib-grp-c{ display:flex; flex-wrap:wrap; gap:8px; }
 
   .chips{display:flex;flex-wrap:wrap;gap:var(--s8);margin-top:var(--s8);}
   .chip{
@@ -1216,9 +1223,11 @@
   .ear-cap .ear-r{ margin-left:auto; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
   .ear-cap .ear-stars{ display:inline-flex; margin-left:8px; }
   .ear-cap #earTitle{ flex:0 1 auto; }
-  #sec-ear .ear-card > #earBoard{ flex:0 0 auto; width:100%; height:clamp(110px, calc(100dvh - 590px - var(--dock-extra)), 207px); }
+  #sec-ear .ear-card > .ear-bw{ flex:0 0 auto; width:100%; height:clamp(110px, calc(100dvh - 590px - var(--dock-extra)), 207px); overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .ear-bw::-webkit-scrollbar{ display:none; }
+  .ear-bw > #earBoard{ height:100%; }
   #sec-ear .ear-card{ justify-content:flex-start; }
-  #sec-ear .ear-card > #earBoard{ margin:auto 0; }
+  #sec-ear .ear-card > .ear-bw{ margin:auto 0; }
   .ear-slot:not(.ok):not(.given):not(.hint):not(.cur):not(.is-now){ box-shadow:none; }
   #sec-scales .board-card .now .step-desc{ font-size:14px; font-weight:700; }
 
@@ -1257,7 +1266,8 @@
   #sec-chords .chord-sub{ font-size:14px; color:#8e8e93; font-weight:500; }
   #sec-scales .board-card .now{ padding:0; }
   #sec-scales .board-card .now .step-desc, #sec-ear .ear-cap #earTitle{ color:#fff; font-weight:700; }
-  .ear-slotsrow .ear-next.ghost{ background:#2c2c2e; height:36px; padding:0 20px; }
+  .ear-slotsrow .ear-next.ghost{ background:#2c2c2e; width:44px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
+  .ear-slotsrow .ear-next.ghost.on{ background:#3a3a3c; color:#fff; }
   #sec-ear .ear-card{ position:relative; }
   #sec-ear .ear-card > .player{ position:absolute; left:0; right:0; bottom:-30px; height:22px; margin:0 !important; display:flex; align-items:center; justify-content:center; text-align:center; }
   #sec-ear .ear-card > .player .now{ width:100%; justify-content:center; }
@@ -1546,8 +1556,8 @@
   <div id="earLevels" hidden></div>
   <div class="board-card ear-card">
     <div class="ear-cap"><span id="earTitle"></span><span class="ear-stars" id="earStars"></span><span class="ear-r" id="earR"></span></div>
-    <div class="ear-slotsrow"><button class="ear-next ghost" id="earReveal">Показать все</button><div class="ear-slots" id="earSlots"></div></div>
-    <svg id="earBoard" viewBox="0 0 440 300"></svg>
+    <div class="ear-slotsrow"><button class="ear-next ghost" id="earReveal" aria-pressed="false" title="Показать все ноты" aria-label="Показать все ноты"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><div class="ear-slots" id="earSlots"></div></div>
+    <div class="ear-bw" id="earBW"><svg id="earBoard" viewBox="0 0 440 300"></svg></div>
     <div class="ear-tools-row">
         <button class="ctrl-btn skip" id="earNote" title="Послушать нужную ноту" aria-label="Нужная нота"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="3" cy="12" r="1.3" fill="currentColor"/><circle cx="21" cy="12" r="1.3" fill="currentColor"/><path d="M3 12c1.5-7 3-7 4.5 0s3 7 4.5 0 3-7 4.5 0 3 7 4.5 0"/></svg></button>
         <button class="ctrl-btn skip" id="earLoop" title="Зациклить мелодию" aria-label="Зациклить" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
@@ -1735,7 +1745,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 127</i>
+        <i id="bkVer">Версия 128</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3002,8 +3012,12 @@ function chipLabel(t){ return t.chip || t.sfx; }
 function renderLibrary(){
   libRootsEl.innerHTML = NOTE_NAMES.map((n, i) =>
     `<button class="chip${libRoot===i?' active':''}" data-root="${i}"><b>${n}</b><i>${RU_NOTE[i]}</i></button>`).join('');
-  libTypesEl.innerHTML = CHORD_TYPES.filter(t => t.lib).map(t =>
-    `<button class="chip${libType===t.key?' active':''}" data-type="${t.key}">${chipLabel(t)}</button>`).join('');
+  const LIB_GROUPS = [['Трезвучия',['maj','m','5','dim','aug','sus2','sus4']],['Септаккорды',['7','maj7','m7','m7b5','dim7']],['Сексты и ноны',['6','m6','add9','9']]];
+  libTypesEl.innerHTML = LIB_GROUPS.map(([ttl, keys]) => {
+    const btns = keys.map(k => CHORD_TYPES.find(t => t.key === k && t.lib)).filter(Boolean).map(t =>
+      `<button class="chip${libType===t.key?' active':''}" data-type="${t.key}">${chipLabel(t)}</button>`).join('');
+    return btns ? `<div class="lib-grp"><div class="lib-grp-t">${ttl}</div><div class="lib-grp-c">${btns}</div></div>` : '';
+  }).join('');
   if(libRoot !== null && libType !== null){
     const vs = voicingsFor(libRoot, libType);
     libVoicingsEl.innerHTML = vs.map((v, i) =>
@@ -3727,7 +3741,7 @@ $g('songSearch').addEventListener('input', e => { songFilter = e.target.value; s
   $g('bkAuto').addEventListener('click', async () => { const sn = await idbGet('latest'); if(!sn){ msg('Автокопии пока нет'); return; } doImport(JSON.stringify(sn)); });
 })();
 (function(){
-  const SEL = '#earMelodies, #sec-scales .scale-tabs, #sec-scales .position-tabs, #sec-scales .tabs-row, #sec-ear .scale-tabs, #sec-ear .position-tabs, #chordAlt, #chordFit, #playMode, .ss-chips, .ss-diagrams';
+  const SEL = '#earMelodies, #sec-scales .scale-tabs, #sec-scales .position-tabs, #sec-scales .tabs-row, .ear-bw, #sec-ear .scale-tabs, #sec-ear .position-tabs, #chordAlt, #chordFit, #playMode, .ss-chips, .ss-diagrams';
   const els = [...document.querySelectorAll(SEL)], FADE = 32;
   function upd(el){
     const max = el.scrollWidth - el.clientWidth, x = el.scrollLeft;
@@ -3939,6 +3953,7 @@ let earHintStage = 0, earHintFor = -1, earGeom = null, earCurIdx = 0, earPlaying
 const ICON_PLAY = '<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
 function earSyncPlay(){ try{ earNavState(); }catch(_){}  const ic = earListenBtn.querySelector('svg'); if(ic) ic.outerHTML = earPlaying ? ICON_PAUSE : ICON_PLAY; earListenBtn.title = earPlaying ? 'Пауза' : (earResume ? 'Продолжить' : 'Послушать мелодию'); earListenBtn.setAttribute('aria-label', earListenBtn.title); }
+let earPeek = false;
 let earDone = false, earFailed = false, earLastLow = -1, earRun = 0, earStrings = [1], earFretMax = 12, earWidened = false, earPop = -1;
 
 const stars = d => d ? '<span class="ear-ok" title="Выполнено">✓</span>' : '';
@@ -4040,7 +4055,7 @@ function earRestart(fresh){
   earStop(); earSlotsEl._cur = -1;
   const L = EAR_LEVELS[earLevel];
   earHintStage = 0; earHintFor = -1;
-  earAns = earMidi.map(() => null); earIdx = 0; earMistakes = 0; earHints = 0; earListens = 0; earStreak = 0; earDone = false; earFailed = false; earPop = -1;
+  earPeek = false; earAns = earMidi.map(() => null); earIdx = 0; earMistakes = 0; earHints = 0; earListens = 0; earStreak = 0; earDone = false; earFailed = false; earPop = -1;
   if(L.first){ const ps = earPlan[0]; earAns[0] = {s:ps.s, f:ps.f, how:'given'}; earIdx = 1; }
   earRender();
   earBoardEl.classList.remove('fx-in'); void earBoardEl.getBoundingClientRect(); earBoardEl.classList.add('fx-in');
@@ -4057,8 +4072,10 @@ function earOpen(){ if(!earMidi.length) earNew(); else earRender(); }
 
 function earRender(){
   const L = EAR_LEVELS[earLevel], nS = earStrings.length;
-  const bw = earBoardEl.clientWidth || 313, bh = earBoardEl.clientHeight || 207;
-  const H = 300, W = Math.max(440, Math.round(H * bw / bh)), nut = 50, fw = (W - nut - 6) / earFretMax, U = H / bh;
+  const wrap = earBoardEl.parentElement, cw = wrap.clientWidth || 313, bh = wrap.clientHeight || 207;
+  const H = 300, U = H / bh, nut = 50;
+  const W = Math.max(Math.round(H * cw / bh), Math.round(nut + 6 + earFretMax * 30 * U)), fw = (W - nut - 6) / earFretMax;
+  earBoardEl.style.width = Math.round(W / U) + 'px';
   earBoardEl.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   const zoneTop = 28, zoneH = 224, rowH = nS === 1 ? 0 : Math.min(100, zoneH / (nS - 1));
   const span = (nS - 1) * rowH, y1s = zoneTop + (zoneH - span) / 2;
@@ -4084,10 +4101,11 @@ function earRender(){
   for(let f = 0; f <= earFretMax; f++) p.push(`<text x="${xF(f)}" y="${H - 18}" class="fret-num" style="font-size:${14*U}px;font-weight:700" text-anchor="middle">${f}</text>`);
   const r = Math.max(9, Math.min(13 * U, fw / 2));
   const spots = {};
-  earAns.forEach((a, i) => { if(a){ const k = a.s + '-' + a.f; (spots[k] = spots[k] || {a, idx:[]}).idx.push(i); } });
+  const shownAns = (earPeek && !earDone) ? earMidi.map((_, i) => earAns[i] || {s:earPlan[i].s, f:earPlan[i].f, how:'peek'}) : earAns;
+  shownAns.forEach((a, i) => { if(a){ const k = a.s + '-' + a.f; (spots[k] = spots[k] || {a, idx:[]}).idx.push(i); } });
   Object.values(spots).forEach(({a, idx}) => {
     const x = xF(a.f), y = yS(a.s), last = idx[idx.length - 1], given = idx.includes(0) && a.how === 'given';
-    p.push(`<g ${idx.includes(earPop) ? 'class="pop"' : ''}><circle cx="${x}" cy="${y}" r="${r}" fill="var(--sel)" stroke="${given ? '#fff' : '#000'}" stroke-width="${given ? 2 : 1}"/><text class="note-num" x="${x}" y="${y + 1}" style="font-size:${(idx.length > 1 ? 12 : 14) * U}px">${idx.length > 1 ? idx.map(v => v + 1).join('·') : last + 1}</text></g>`);
+    p.push(`<g ${idx.includes(earPop) ? 'class="pop"' : ''} opacity="${a.how === 'peek' ? .5 : 1}"><circle cx="${x}" cy="${y}" r="${r}" fill="var(--sel)" stroke="${given ? '#fff' : '#000'}" stroke-width="${given ? 2 : 1}"/><text class="note-num" x="${x}" y="${y + 1}" style="font-size:${(idx.length > 1 ? 12 : 14) * U}px">${idx.length > 1 ? idx.map(v => v + 1).join('·') : last + 1}</text></g>`);
   });
   earStrings.forEach(s => {
     for(let f = 0; f <= earFretMax; f++){
@@ -4133,7 +4151,7 @@ function earRender(){
   const nextLvl = earDone && earNextTarget() !== null;
   earHintBtn.innerHTML = ICON_HINT; earHintBtn.title = 'Подсказка'; earHintBtn.setAttribute('aria-label', 'Подсказка');
   earHintBtn.disabled = earDone || earFailed;
-  earCountEl.innerHTML = ''; $e('earR').textContent = `${got}/${n}`; $e('earReveal').disabled = earDone || earFailed;
+  earCountEl.innerHTML = ''; $e('earR').textContent = `${got}/${n}`; { const rb = $e('earReveal'); rb.disabled = earDone || earFailed; const pk = earPeek && !earDone; rb.classList.toggle('on', pk); rb.setAttribute('aria-pressed', pk); rb.title = rb.ariaLabel = pk ? 'Скрыть ноты' : 'Показать все ноты'; const want = pk ? 'off' : 'on'; if(rb.dataset.ic !== want){ rb.dataset.ic = want; rb.innerHTML = pk ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4"/><path d="M6.6 6.6C3.6 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'; } }
   { const mb = $e('earMark'); mb.classList.toggle('on', !!dn); mb.setAttribute('aria-pressed', !!dn); mb.title = dn ? 'Снять отметку «выполнено»' : 'Отметить выполненным'; mb.setAttribute('aria-label', mb.title); }
   earAgainBtn.classList.toggle('attn', earFailed); earNavState();
   earPop = -1;
@@ -4341,8 +4359,7 @@ $e('earMark').addEventListener('click', () => {
 });
 $e('earReveal').addEventListener('click', () => {
   if(earDone || earFailed) return;
-  for(let i = earIdx; i < earMidi.length; i++){ const ps = earPlan[i]; earAns[i] = {s:ps.s, f:ps.f, how:'hint'}; earHints++; }
-  earIdx = earMidi.length; earPop = earMidi.length - 1; earFinish();
+  earPeek = !earPeek; earRender();
 });
 earCountEl.addEventListener('click', e => {
   if(e.target.closest('#earNext')){ const nt = earNextTarget(); if(nt) earGo(nt.l, nt.m); }
