@@ -1855,7 +1855,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 142</i>
+        <i id="bkVer">Версия 143</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3824,6 +3824,7 @@ $g('songSearch').addEventListener('input', e => { songFilter = e.target.value; s
     if(!Array.isArray(songsIn) && !earIn){ msg('Это не похоже на скопированные данные'); return; }
     let ns = 0, nd = 0;
     (songsIn || []).forEach(x => { if(x && typeof x === 'object' && x.id && !songs.some(y => y.id === x.id)){ songs.push(x); ns++; } });
+    if(earIn && earIn.done && earIn.v !== 4) earIn.done = earRemapDone(earIn.done);
     if(earIn && earIn.done && typeof earIn.done === 'object'){
       const hadAny = Object.keys(earSave.done || {}).length > 0;
       earSave.done = earSave.done || {};
@@ -4023,7 +4024,6 @@ const EAR_MELODIES = [
 const EAR_LEVELS = [
   {name:'Старт',            d:'1-я струна · 4 ноты',            mode:'one',   count:4, maxFret:7,  first:false,  hint:true},
   {name:'Разгон',           d:'1-я струна · 8 нот',                           mode:'one',   count:8, maxFret:7,  first:false, hint:true},
-  {name:'Дальше по грифу',  d:'1-я струна · 8 нот · лады до 12',              mode:'one',   count:8, maxFret:12, first:false, hint:true},
   {name:'Вся мелодия',      d:'1-я струна · вся мелодия',                     mode:'one',   count:0, maxFret:12, first:false, hint:true},
   {name:'Две струны',       d:'2 струны · 8 нот',  mode:'two',   count:8, maxFret:9,  first:false,  hint:true},
   {name:'Две струны · вся', d:'2 струны · вся мелодия',                       mode:'two',   count:0, maxFret:12, first:false, hint:true},
@@ -4046,7 +4046,14 @@ const EAR_LEVELS = [
 ];
 let earSave = {done:{}, level:0, mel:2};
 try{ Object.assign(earSave, JSON.parse(localStorage.getItem('gt-ear') || '{}')); }catch(e){}
-if(earSave.v !== 3){ earSave.v = 3; earSave.done = {}; earSave.level = 0; }
+/* v4: из первого уровня убран подуровень «Дальше по грифу» (индекс 2) — старые индексы сдвигаются, прогресс сохраняется */
+function earRemapDone(done){
+  const nd = {};
+  Object.keys(done || {}).forEach(k => { const p = k.split(':'), L = +p[0]; if(L === 2) return; nd[(L > 2 ? L - 1 : L) + ':' + p[1]] = done[k]; });
+  return nd;
+}
+if(earSave.v === 3){ earSave.done = earRemapDone(earSave.done); const lv = earSave.level | 0; earSave.level = lv > 2 ? lv - 1 : lv; earSave.v = 4; }
+if(earSave.v !== 4){ earSave.v = 4; earSave.done = {}; earSave.level = 0; }
 const dk = (l, m) => (l === undefined ? earLevel : l) + ':' + (m === undefined ? earMel : m);
 const earEl = l => { const T = EAR_LEVELS[l].tabs; return EAR_MELODIES.map((m, i) => i).filter(i => T ? (EAR_MELODIES[i].fix && EAR_MELODIES[i].set === T) : !EAR_MELODIES[i].fix); };
 const earNextLv = l => { const T = !!EAR_LEVELS[l].tabs; for(let j = l + 1; j < EAR_LEVELS.length; j++) if(!!EAR_LEVELS[j].tabs === T) return j; return -1; };
