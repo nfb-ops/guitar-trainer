@@ -1462,6 +1462,21 @@
     padding:var(--s8) var(--s16); border-radius:20px; z-index:120; white-space:nowrap; opacity:0; pointer-events:none; text-align:center;
     transition:opacity .2s ease, transform .2s cubic-bezier(.2,.8,.2,1); box-shadow:0 6px 24px rgba(0,0,0,.5); }
   #uiToast.show{ opacity:1; transform:translate(-50%,0); }
+
+  /* шторка уровней: единый ритм, концентричные скругления, закреплённая шапка */
+  #earSheet{ height:min(640px, 88dvh); max-height:none; overflow:hidden; display:flex; flex-direction:column; border-radius:26px 26px 0 0;
+    padding:var(--s8) var(--s16) calc(var(--s16) + var(--dock-extra, 0px)); }
+  #earSheet .sheet-grab{ flex:0 0 auto; }
+  #earSheet .sheet-head{ flex:0 0 auto; margin-bottom:var(--s8); }
+  #earSheet .ear-sheet-hint{ flex:0 0 auto; margin:0 0 var(--s16); }
+  #earSheet .ear-sheet-list{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0; gap:var(--s16); }
+  #earSheet .ear-grp h3{ margin:0 0 var(--s8); line-height:20px; }
+  #earSheet .ear-lv{ padding:var(--s12); border-radius:26px; margin:0 0 var(--s8); }
+  #earSheet .ear-grp .ear-lv:last-child{ margin-bottom:0; }
+  #earSheet .ear-lv-top{ gap:var(--s12); align-items:center; }
+  #earSheet .ear-lv-t b, #earSheet .ear-lv-t span{ line-height:20px; }
+  #earSheet .ear-lv-dots{ gap:var(--s8); margin-top:var(--s12); }
+  #earSheet .ear-dot{ flex:1 1 0; width:auto; height:auto; aspect-ratio:1; border-radius:50%; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1773,7 +1788,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 131</i>
+        <i id="bkVer">Версия 132</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
