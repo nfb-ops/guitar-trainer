@@ -1589,9 +1589,9 @@
   #earSheet .ear-hero{ padding-bottom:var(--s8); }
   #earSheet .ear-sheet-list{ position:relative; overflow:hidden; padding:0; touch-action:none; flex:1 1 auto; min-height:0; -webkit-user-select:none; user-select:none;
     perspective:900px; perspective-origin:50% 35%; }
-  #earSheet .dk{ position:absolute; left:0; right:0; top:0; height:152px; will-change:transform; backface-visibility:hidden; }
-  #earSheet .dk-in{ position:absolute; inset:0; border-radius:30px; background:#323234; box-shadow:0 -8px 20px -8px rgba(0,0,0,.65);
-    transition:transform .55s cubic-bezier(.16,1,.3,1); }
+  #earSheet .dk{ position:absolute; left:0; right:0; top:0; height:152px; will-change:transform; }
+  #earSheet .dk-in{ position:absolute; inset:0; border-radius:30px; background:#323234; box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+    transition:transform .9s cubic-bezier(.25,.8,.25,1); contain:layout style; }
   #earSheet .dk-init .dk-in, #earSheet.dk-init .dk-in, #earSheet .ear-sheet-list.dk-init .dk-in{ transition:none; }
   #earSheet .dk.cur .dk-in::after{ content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 2px #fff; pointer-events:none; }
   #earSheet .dk-div .dk-in{ background:var(--green); }
@@ -1916,7 +1916,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 149 · колода</i>
+        <i id="bkVer">Версия 150 · колода</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4639,7 +4639,8 @@ function earDeckLayout(){
     const s = k - DK.pos, inWin = k >= w0 && k <= w1;
     if(inWin !== el._w){                                          // чужие карточки уезжают за край колоды, а не гаснут
       el._w = inWin;
-      el.inner.style.transform = inWin ? 'translate3d(0,0,0)' : (k < w0 ? 'translate3d(0,-1100px,0)' : 'translate3d(0,1100px,0)');
+      el.inner.style.transitionDelay = (Math.min(Math.abs(k - nk), 8) * 32) + 'ms';
+      el.inner.style.transform = inWin ? 'translate3d(0,0,0)' : (k < w0 ? 'translate3d(0,-800px,0)' : 'translate3d(0,800px,0)');
       el.style.pointerEvents = inWin ? 'auto' : 'none';
     }
     if(!inWin && Math.abs(s) > 6) return;
