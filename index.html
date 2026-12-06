@@ -1421,6 +1421,9 @@
   .dock .seg button{ height:44px; border-radius:22px; }
   .dock select#patternSelect, .dock .ear-levelbtn, .dock .dock-key{ height:48px; border-radius:24px; }
   .dock .lib-open{ width:48px; height:48px; flex:0 0 48px; border-radius:24px; }
+
+  /* мягкий край у горизонтальных лент: затухание появляется только там, где есть что прокручивать */
+  .edge-fade{ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%) !important; mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%) !important; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1732,7 +1735,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 126</i>
+        <i id="bkVer">Версия 127</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3722,6 +3725,24 @@ $g('songSearch').addEventListener('input', e => { songFilter = e.target.value; s
   $g('bkOpen').addEventListener('click', () => $g('bkPick').click());
   $g('bkPick').addEventListener('change', async e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if(!f) return; try{ doImport(await f.text()); }catch(x){ msg('Не удалось прочитать файл'); } });
   $g('bkAuto').addEventListener('click', async () => { const sn = await idbGet('latest'); if(!sn){ msg('Автокопии пока нет'); return; } doImport(JSON.stringify(sn)); });
+})();
+(function(){
+  const SEL = '#earMelodies, #sec-scales .scale-tabs, #sec-scales .position-tabs, #sec-scales .tabs-row, #sec-ear .scale-tabs, #sec-ear .position-tabs, #chordAlt, #chordFit, #playMode, .ss-chips, .ss-diagrams';
+  const els = [...document.querySelectorAll(SEL)], FADE = 32;
+  function upd(el){
+    const max = el.scrollWidth - el.clientWidth, x = el.scrollLeft;
+    el.style.setProperty('--fl', x > 2 ? FADE + 'px' : '0px');
+    el.style.setProperty('--fr', max - x > 2 ? FADE + 'px' : '0px');
+  }
+  els.forEach(el => {
+    el.classList.add('edge-fade');
+    el.addEventListener('scroll', () => upd(el), {passive:true});
+    try{ new ResizeObserver(() => upd(el)).observe(el); }catch(e){}
+    try{ new MutationObserver(() => requestAnimationFrame(() => upd(el))).observe(el, {childList:true, subtree:true, attributes:true, attributeFilter:['style','class','hidden']}); }catch(e){}
+    upd(el);
+  });
+  window.addEventListener('resize', () => els.forEach(upd));
+  setInterval(() => els.forEach(upd), 700);
 })();
 $g('songList').addEventListener('click', e => {
   const ed = e.target.closest('[data-edit]'); if(ed){ songOpenScreen(ed.dataset.edit, 'edit'); return; }
