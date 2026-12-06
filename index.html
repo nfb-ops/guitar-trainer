@@ -1491,6 +1491,17 @@
   #chordSub.txt-in{ animation:subIn .4s cubic-bezier(.2,.8,.2,1) .12s both !important; }
   #chordBoard circle{ transform-box:fill-box; transform-origin:center; animation:dotPop .38s cubic-bezier(.2,.9,.3,1) both; }
   @media (prefers-reduced-motion:reduce){ #chordName.txt-in, #chordMeta.txt-in, #chordSub.txt-in{ animation:txtFade .3s ease both !important; } #chordBoard circle{ animation:none; } }
+
+  /* без капса; больше воздуха в шторке мелодий (шаг 8/16/24/32, радиус 30 = поле 16 + номер 14) */
+  .ear-grp h3, .hp-h{ text-transform:none !important; letter-spacing:0 !important; font-size:16px; color:#aeaeb2; }
+  #earSheet .ear-sheet-hint{ margin:0 0 var(--s24); }
+  #earSheet .ear-sheet-list{ gap:32px; padding-bottom:var(--s16); }
+  #earSheet .ear-grp h3{ margin:0 0 var(--s12); line-height:24px; }
+  #earSheet .ear-lv{ padding:var(--s16); border-radius:30px; margin:0 0 var(--s12); }
+  #earSheet .ear-lv-top{ gap:var(--s16); }
+  #earSheet .ear-lv-dots{ gap:var(--s8); margin-top:var(--s16); }
+  #earSheet .ear-lv-t b, #earSheet .ear-lv-t span{ line-height:22px; }
+  #earSheet .ear-lv-t b .star{ display:none; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1802,7 +1813,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 136</i>
+        <i id="bkVer">Версия 137</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
