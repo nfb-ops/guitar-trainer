@@ -1544,6 +1544,28 @@
   #earSheet .sheet-title, #earSheet .ear-sheet-hint, #earSheet .ear-lv-t span, #earSheet .ear-lv-c, #earSheet .ear-dot, #earSheet .ear-lv-n, #earSheet .ear-grp h3 span:last-child{ font-weight:400 !important; }
   #earSheet .sheet-close, #earSheet .ear-grp h3, #earSheet .ear-grp h3 span:first-child, #earSheet .ear-lv-t b{ font-weight:700 !important; }
   #earSheet .ear-dot{ font-weight:400 !important; }
+
+  /* стопка уровней: карточки лежат внахлёст, раскрыта одна; чем дальше от неё, тем уже и темнее */
+  #earSheet .ear-sheet-list{ gap:var(--s32, 32px); }
+  #earSheet .ear-grp{ display:block; }
+  #earSheet .ear-lv{ position:relative; z-index:0; margin:0 var(--m, 0px) calc(var(--s16) * -1); padding:var(--s12) var(--s16); border-radius:30px;
+    background:color-mix(in srgb, #2c2c2e, #1c1c1e var(--sh, 0%)); box-shadow:0 -6px 14px -6px rgba(0,0,0,.55);
+    transition:margin .5s cubic-bezier(.16,1,.3,1), background .35s ease, box-shadow .35s ease; }
+  #earSheet .ear-lv:last-child{ margin-bottom:0; }
+  #earSheet .ear-lv.exp{ z-index:2; background:#323234; box-shadow:0 10px 30px rgba(0,0,0,.55); margin-bottom:calc(var(--s16) * -1); }
+  #earSheet .ear-lv.exp:last-child{ margin-bottom:0; }
+  #earSheet .ear-lv.cur::after{ content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 2px #fff; pointer-events:none; }
+  #earSheet .ear-lv:active{ transform:scale(.99); }
+  #earSheet .ear-lv-top{ min-height:32px; }
+  #earSheet .ear-lv-body{ display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1), opacity .3s ease; }
+  #earSheet .ear-lv.exp .ear-lv-body{ grid-template-rows:1fr; opacity:1; transition-delay:0s, .08s; }
+  #earSheet .ear-lv-body > div{ overflow:hidden; min-height:0; }
+  #earSheet .ear-lv-d{ margin:var(--s8) 0 0; color:#aeaeb2; line-height:22px; }
+  #earSheet .ear-lv-dots{ margin-top:var(--s16); padding-bottom:var(--s4); }
+  #earSheet .ear-lv.exp .ear-dot{ background:#444446; }
+  #earSheet .ear-lv.exp .ear-dot.done{ background:var(--green); }
+  #earSheet .ear-lv.exp .ear-lv-n{ background:#444446; }
+  @media (prefers-reduced-motion:reduce){ #earSheet .ear-lv, #earSheet .ear-lv-body{ transition:none; } }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1855,7 +1877,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 142</i>
+        <i id="bkVer">Версия 143 · стопка</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4543,9 +4565,22 @@ function earRenderSheet(){
     const tot = g.items.reduce((s, i) => s + earEl(i).length, 0), got = g.items.reduce((s, i) => s + earEl(i).filter(m => earSave.done[dk(i, m)]).length, 0);
     return `<div class="ear-grp"><h3><span>${g.mode === 'tabs' ? '<i class="star">★</i> ' : ''}${STAGE_NAMES[g.mode]}</span><span>${got}/${tot}</span></h3>` + g.items.map(i => {
       const L = EAR_LEVELS[i], els = earEl(i), n = els.filter(m => earSave.done[dk(i, m)]).length;
-      return `<div class="ear-lv${i === earLevel ? ' cur' : ''}" data-l="${i}"><div class="ear-lv-top"><div class="ear-lv-n">${earLvIcon(i)}</div><div class="ear-lv-t"><b>${L.tabs ? '<i class="star">★</i> ' : ''}${L.name}</b><span>${L.d}</span></div><div class="ear-lv-c">${n}/${els.length}</div></div><div class="ear-lv-dots">${els.map((m, k) => { const mm = EAR_MELODIES[m]; return `<button class="ear-dot${earSave.done[dk(i, m)] ? ' done' : ''}${i === earLevel && m === earMel ? ' cur' : ''}" data-l="${i}" data-m="${m}" title="${mm.name}">${k + 1}</button>`; }).join('')}</div></div>`;
+      return `<div class="ear-lv${i === earLevel ? ' cur' : ''}${i === earExp ? ' exp' : ''}" data-l="${i}"><div class="ear-lv-top"><div class="ear-lv-n">${earLvIcon(i)}</div><div class="ear-lv-t"><b>${L.name}</b></div><div class="ear-lv-c">${n}/${els.length}</div></div><div class="ear-lv-body"><div><p class="ear-lv-d">${L.d}</p><div class="ear-lv-dots">${els.map((m, k) => { const mm = EAR_MELODIES[m]; return `<button class="ear-dot${earSave.done[dk(i, m)] ? ' done' : ''}${i === earLevel && m === earMel ? ' cur' : ''}" data-l="${i}" data-m="${m}" title="${mm.name}">${k + 1}</button>`; }).join('')}</div></div></div></div>`;
     }).join('') + '</div>';
   }).join('');
+  earApplyStack();
+}
+let earExp = -1;
+function earApplyStack(){
+  earSheetListEl.querySelectorAll('.ear-grp').forEach(g => {
+    const cards = [...g.querySelectorAll('.ear-lv')], e = cards.findIndex(c => c.classList.contains('exp'));
+    cards.forEach((c, k) => { const d = e < 0 ? 0 : Math.min(Math.abs(k - e), 5); c.style.setProperty('--m', (d * 7) + 'px'); c.style.setProperty('--sh', (d * 16) + '%'); });
+  });
+}
+function earSetExp(i){
+  earExp = i;
+  earSheetListEl.querySelectorAll('.ear-lv').forEach(c => c.classList.toggle('exp', +c.dataset.l === i));
+  earApplyStack();
 }
 const HELP_ROWS = [
   ['/','Слайд','Прижми струну, щипни и, не отпуская, скользи пальцем к следующей ноте. Звук плавно «ползёт». Отмечай оба лада.'],
@@ -4597,7 +4632,7 @@ $e('earHelpClose').addEventListener('click', () => closeSheet());
 $e('scalesHelpBtn').addEventListener('click', () => { animShow(sheetBackdropEl); animShow($e('scalesHelp')); });
 $e('scalesHelpClose').addEventListener('click', () => closeSheet());
 $e('dockKey').addEventListener('click', () => earShowScale());
-$e('earLevelBtn').addEventListener('click', () => { earRenderSheet(); animShow(sheetBackdropEl); animShow(earSheetEl); const c = earSheetListEl.querySelector('.ear-lv.cur'); if(c) setTimeout(() => c.scrollIntoView({block:'center'}), 60); });
+$e('earLevelBtn').addEventListener('click', () => { earExp = earLevel; earRenderSheet(); animShow(sheetBackdropEl); animShow(earSheetEl); const c = earSheetListEl.querySelector('.ear-lv.cur'); if(c) setTimeout(() => c.scrollIntoView({block:'center'}), 60); });
 let lpT = null, lpFired = false;
 earSheetListEl.addEventListener('pointerdown', e => {
   const dot = e.target.closest('.ear-dot'); lpFired = false; if(!dot) return;
@@ -4612,6 +4647,7 @@ earSheetListEl.addEventListener('pointerdown', e => {
 earSheetListEl.addEventListener('click', e => {
   if(lpFired){ lpFired = false; return; }
   const dot = e.target.closest('.ear-dot'), lv = e.target.closest('.ear-lv'); if(!lv) return;
+  if(!dot && !lv.classList.contains('exp')){ earSetExp(+lv.dataset.l); return; }
   earGo(+lv.dataset.l, dot ? +dot.dataset.m : earMel); closeSheet();
 });
 $e('earSheetClose').addEventListener('click', () => closeSheet());
