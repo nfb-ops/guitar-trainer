@@ -1111,6 +1111,7 @@
   /* легче: подложка только у активного */
   .scale-tab:not(.active), .position-tab:not(.active):not(.done){ background:transparent; color:#aeaeb2; }
   #sec-ear #earMelodies .scale-tab:not(.active){ background:transparent; color:#aeaeb2; }
+  #sec-ear #earMelodies .scale-tab.done{ box-shadow:inset 0 0 0 2px var(--green); }
   .ear-slot:not(.ok):not(.given):not(.hint):not(.cur):not(.is-now){ background:transparent; box-shadow:inset 0 0 0 1px #3a3a3c; }
   #sec-ear .controls .ctrl-btn:not(.on):not(.go):not(.attn){ background:transparent; }
   .ear-lv-t span{ white-space:normal !important; }
@@ -1855,7 +1856,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 143</i>
+        <i id="bkVer">Версия 144</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4248,7 +4249,7 @@ function earRender(){
     if(!earDone) d.classList.remove('win');
   });
   const els = earEl(earLevel), doneN = els.filter(m => earSave.done[dk(earLevel, m)]).length;
-  [...earMelodiesEl.children].forEach((b, i) => { b.style.display = (L.tabs ? !!EAR_MELODIES[i].fix : els.includes(i)) ? '' : 'none'; b.classList.toggle('active', i === earMel); });
+  [...earMelodiesEl.children].forEach((b, i) => { b.style.display = (L.tabs ? !!EAR_MELODIES[i].fix : els.includes(i)) ? '' : 'none'; b.classList.toggle('active', i === earMel); b.classList.toggle('done', !!earSave.done[dk(earLevel, i)]); });
   { const am = earMelodiesEl.children[earMel];
     if(am) requestAnimationFrame(() => { const x = am.getBoundingClientRect().left - earMelodiesEl.getBoundingClientRect().left + earMelodiesEl.scrollLeft - 4; try{ earMelodiesEl.scrollTo({left:Math.max(0, x), behavior:'smooth'}); }catch(e){ earMelodiesEl.scrollLeft = x; } }); }
   { const hide = !!EAR_MELODIES[earMel].fix; earKeyBtn.style.display = ''; earKeyBtn.style.visibility = hide ? 'hidden' : ''; earKeyBtn.style.pointerEvents = hide ? 'none' : ''; earKeyBtn.tabIndex = hide ? -1 : 0; earKeyBtn.setAttribute('aria-hidden', hide ? 'true' : 'false'); }
