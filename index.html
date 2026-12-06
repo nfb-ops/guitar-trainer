@@ -1452,9 +1452,10 @@
   #libVoicings:empty{ display:none; }
 
   /* анимация смены текста */
-  @keyframes txtIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
-  .txt-in{ animation:txtIn .22s cubic-bezier(.2,.8,.2,1) both; }
-  @media (prefers-reduced-motion:reduce){ .txt-in{ animation:none; } }
+  @keyframes txtIn{ from{ opacity:0; transform:translateY(12px) scale(.96); filter:blur(3px); } to{ opacity:1; transform:none; filter:none; } }
+  @keyframes txtFade{ from{ opacity:0; } to{ opacity:1; } }
+  .txt-in{ animation:txtIn .38s cubic-bezier(.2,.8,.2,1) both !important; }
+  @media (prefers-reduced-motion:reduce){ .txt-in{ animation:txtFade .3s ease both !important; } }
 
   /* тостер: что сейчас случилось */
   #uiToast{ position:fixed; left:50%; top:calc(env(safe-area-inset-top, 0px) + var(--s12)); transform:translate(-50%,-12px); max-width:min(92vw,420px);
@@ -1791,7 +1792,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 133</i>
+        <i id="bkVer">Версия 134</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
