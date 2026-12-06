@@ -1481,6 +1481,16 @@
 
   /* окно ладов в аккордах: стрелки не нужны */
   .col-step{ display:none !important; }
+
+  /* аккорды: эффектная смена текста и пальцев */
+  @keyframes chordIn{ 0%{ opacity:0; transform:translateY(20px) scale(.72); filter:blur(8px); } 55%{ opacity:1; transform:translateY(-2px) scale(1.07); filter:blur(0); } 100%{ opacity:1; transform:none; filter:none; } }
+  @keyframes subIn{ from{ opacity:0; transform:translateX(-14px); filter:blur(3px); } to{ opacity:1; transform:none; filter:none; } }
+  @keyframes dotPop{ 0%{ opacity:0; transform:scale(.2); } 60%{ opacity:1; transform:scale(1.25); } 100%{ transform:scale(1); } }
+  #chordName.txt-in{ animation:chordIn .55s cubic-bezier(.2,.9,.3,1) both !important; transform-origin:left center; }
+  #chordMeta.txt-in{ animation:subIn .4s cubic-bezier(.2,.8,.2,1) .06s both !important; }
+  #chordSub.txt-in{ animation:subIn .4s cubic-bezier(.2,.8,.2,1) .12s both !important; }
+  #chordBoard circle{ transform-box:fill-box; transform-origin:center; animation:dotPop .38s cubic-bezier(.2,.9,.3,1) both; }
+  @media (prefers-reduced-motion:reduce){ #chordName.txt-in, #chordMeta.txt-in, #chordSub.txt-in{ animation:txtFade .3s ease both !important; } #chordBoard circle{ animation:none; } }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1792,7 +1802,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 135</i>
+        <i id="bkVer">Версия 136</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
