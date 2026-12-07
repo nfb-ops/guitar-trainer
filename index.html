@@ -1349,6 +1349,10 @@
   .song-screen.kb .ss-input, .song-screen.kb .ss-del{ display:none; }
   .song-screen.kb .ss-body{ padding-top:var(--s8); gap:var(--s8); }
   .song-screen.kb{ padding-bottom:var(--s8); }
+  /* переключение просмотр ⇄ правка: новый режим проявляется с блюром */
+  @keyframes modeIn{ from{ opacity:0; filter:blur(10px); transform:scale(.985); } to{ opacity:1; filter:blur(0); transform:none; } }
+  .song-screen.sw .ss-input, .song-screen.sw .ss-chips, .song-screen.sw .ss-tools, .song-screen.sw .ss-ed, .song-screen.sw .ss-title, .song-screen.sw .ss-dgrow, .song-screen.sw .song-view, .song-screen.sw .ss-play, .song-screen.sw .ss-del{ animation:modeIn .34s var(--ease) both; }
+  @media (prefers-reduced-motion:reduce){ .song-screen.sw *{ animation:none !important; } }
   .ss-tools{ display:none; flex:0 0 auto; justify-content:flex-end; gap:var(--s8); }
   .song-screen[data-mode="edit"] .ss-card{ flex-direction:column; gap:var(--s12); }
   .song-screen[data-mode="edit"] .ss-tools{ display:flex; }
@@ -1867,7 +1871,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 149</i>
+        <i id="bkVer">Версия 150</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3701,6 +3705,7 @@ function songChipsRender(){
   $g('songChips').innerHTML = (note ? `<i>${note}:</i>` : '') + list.map(w => `<button data-ins="${escH(w)}">${escH(w)}</button>`).join('');
 }
 const SONG_FS_MIN = 10, SONG_FS_MAX = 34;
+let songSwT = 0;
 let songAuto = null, songTouch = false, songToneRaf = 0;
 function songSpeedUI(sp){
   const i = $g('songSpeed'); i.value = sp; i.style.setProperty('--p', ((sp - 1) / (SP_N - 1) * 100) + '%'); $g('songSpeedVal').textContent = sp + ' из ' + SP_N;
@@ -3906,6 +3911,7 @@ $g('songAdd').addEventListener('click', () => {
 $g('songBack').addEventListener('click', () => { songResume = null; songCloseScreen(); });
 $g('songMode').addEventListener('click', () => {
   songScrollStop(); songMode = songMode === 'edit' ? 'play' : 'edit';
+  { const sc = $g('songScreen'); sc.classList.remove('sw'); void sc.offsetWidth; sc.classList.add('sw'); clearTimeout(songSwT); songSwT = setTimeout(() => sc.classList.remove('sw'), 450); }
   const x = songNow(); if(songMode === 'edit'){ $g('songTitle').value = x.title; $g('songText').value = x.text; }
   songRenderScreen(); if(songMode === 'edit') setTimeout(() => $g('songText').focus(), 50); else { try{ document.activeElement.blur(); }catch(e){} $g('songView').scrollTop = 0; }
 });
