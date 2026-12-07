@@ -1528,7 +1528,7 @@ button:active:not(:disabled){ opacity:.85; }
 .hd-chords #openLib{ width:44px; height:44px; padding:0; border:none; border-radius:22px; color:#fff; display:inline-flex; align-items:center; justify-content:center; background:rgba(28,28,30,.6); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
 .chord-col #chordFlip, .col-tools #chordFlip{ display:none; }
 .chord-stage{ flex:0 0 360px; }
-.chord-alt .alt-chip{ padding:0 14px; font-size:15px; }
+.chord-alt .alt-chip{ padding:0 16px; font-size:16px; }
 body.chords-mode, body.ear-mode, body.songs-mode{ padding:0 !important; }
 
 /* --- по Figma: риски шагов, счётчик, иконки управления, вкладки --- */
@@ -1704,6 +1704,18 @@ body.ear-mode .topbar .scales-q{ display:none; }
 .card-ticks i.d0{ background:#fff; }
 #sec-scales .hdr-tempo{ top:1px; gap:11px; }
 #sec-scales .hdr-tempo > b{ flex:0 0 20px; width:20px; }
+
+/* --- Аккорды: колонка справа, ряды внизу --- */
+.chord-col #chordClear{ width:39px; height:39px; }
+.chord-col #chordClear svg{ width:21px; height:21px; }
+.chord-alt.song-set{ row-gap:0; }
+.chord-alt .song-gap{ height:6px; }
+.chord-col .col-tools{ height:39px; }
+.chord-col #chordClear{ width:39px !important; height:39px !important; min-height:39px; }
+.chord-col #chordClear{ max-height:39px !important; }
+.hd-chords #openLib{ background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), rgba(28,28,30,.6) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 .5px rgba(255,255,255,.16); }
+.hd-chords #openLib svg{ width:22px !important; height:24px !important; opacity:1 !important; color:#fff; }
+.hd-chords #openLib, .hd-chords #openLib svg{ color:#fff !important; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1751,7 +1763,7 @@ body.ear-mode .topbar .scales-q{ display:none; }
     <div class="hd hd-chords">
       <div class="chord-line"><div class="chord-name" id="chordName">—</div><div class="chord-notes" id="chordMeta"></div><div class="chord-sub" id="chordSub"></div></div>
       <div class="hd-tabs"><span class="fit-text" id="chordFit"></span><button class="lib-open" id="openLib">
-        <svg viewBox="0 0 22 24" width="22" height="24" fill="currentColor"><path d="M5.5 1.5h12A3.5 3.5 0 0 1 21 5v13.5H8A2.5 2.5 0 0 0 5.5 21z"/><path d="M5.5 21.5A2.5 2.5 0 0 0 8 24h13v-3.5H8a2.5 2.5 0 0 1-2.5-2.5z" opacity=".6"/><path d="M9 6h8" stroke="#000" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 22 24" width="22" height="24"><path fill="currentColor" d="M5 1h12.5A3.5 3.5 0 0 1 21 4.5v15a3.5 3.5 0 0 1-3.5 3.5H5a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z"/><path d="M6.4 1v22" stroke="#000" stroke-opacity=".55" stroke-width="1.6"/><path d="M9.5 6.5h7M9.5 10h5" stroke="#000" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>
         
       </button></div>
     </div>
@@ -3055,7 +3067,7 @@ function renderChordBoard(){
 
   // струны
   for(let s = 1; s <= 6; s++){
-    const a = XY(sA(s), fA(0)), b = XY(sA(s), fA(cols));
+    const sj = (!g.horiz && idxOf(s) === 0) ? 1.5 : 0, a = XY(sA(s) + sj, fA(0)), b = XY(sA(s) + sj, fA(cols));
     parts.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#333" stroke-width="${idxOf(s) === 0 ? 3 : 1}"/>`);
     const lp = g.horiz ? {x:14, y:sA(s)} : {x:sA(s), y:g.H-7};
     parts.push(`<text x="${lp.x}" y="${lp.y}" class="string-label" text-anchor="middle" dominant-baseline="central">${STRING_LETTER[s]}</text>`);
@@ -3066,7 +3078,7 @@ function renderChordBoard(){
   for(let k = Math.max(0, chordStart - 2); k <= chordStart + cols; k++){
     const isNut = (k === 0);
     const ext = 0;
-    const pos = fA(k + 1 - off);
+    const pos = fA(k + 1 - off) + ((!g.horiz && isNut) ? 2 : 0);
     const a = XY(crossMin - ext, pos), b = XY(crossMax + ext, pos);
     scroll.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${isNut?'#5e5e60':'#333'}" stroke-width="${isNut?(g.horiz?6:4):1}"/>`);
   }
