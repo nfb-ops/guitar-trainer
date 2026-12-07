@@ -1916,7 +1916,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 153 · колода</i>
+        <i id="bkVer">Версия 154 · колода</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4649,7 +4649,8 @@ function earDeckLayout(){
     const y = s <= 0 ? Yc + kS * s : (s < 1 ? Yc + s * Hc : Yc + Hc + kS * (s - 1));   // как стопка Wallet: нижние уезжают под раскрытую
     const c = Math.max(-3, Math.min(3, s));
     el.style.transform = `translate3d(0,${y.toFixed(1)}px,${(-Math.abs(c) * 26).toFixed(1)}px) rotateX(${(-c * 5).toFixed(2)}deg)`;
-    if(el._z !== k){ el._z = k; el.style.zIndex = k; }
+    { const z = 200 + (k <= nk ? k : 2 * nk - k);                     // центральная сверху, следующие уходят под неё
+      if(el._z !== z){ el._z = z; el.style.zIndex = z; } }
   });
   if(near && near.g !== earHeroG){
     const t = $e('earHeroT'), G = earGroups[near.g], first = earHeroG < 0;
