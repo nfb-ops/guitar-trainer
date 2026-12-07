@@ -1875,7 +1875,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 152</i>
+        <i id="bkVer">Версия 153</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3675,6 +3675,22 @@ function songPick(name){
   let el = null; document.querySelectorAll('#songDiagrams .ss-dg').forEach(e => { const on = e.dataset.ch === name; e.classList.toggle('on', on); if(on) el = e; });
   if(el){ const r = $g('songDiagrams'); r.scrollTo({ left: Math.max(0, el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2), behavior: 'smooth' }); }
 }
+// режем пару «аккорды + слова» на куски по cols символов, чтобы аккорды остались над своими словами
+function songWrap(ch, ly, cols){
+  const L = Math.max(ch ? ch.length : 0, ly ? ly.length : 0);
+  if(L <= cols) return [[ch, ly]];
+  const out = []; let s0 = 0; const base = ly !== null ? ly : ch;
+  while(s0 < L){
+    let e = Math.min(L, s0 + cols);
+    if(e < L){
+      let b = -1; for(let i = e; i > s0 + Math.floor(cols * .4); i--){ if(base[i - 1] === ' '){ b = i; break; } }
+      if(b > 0) e = b;
+      if(ch) while(e > s0 + 1 && ch[e - 1] && ch[e - 1] !== ' ' && ch[e] && ch[e] !== ' ') e--;
+    }
+    out.push([ch === null ? null : ch.slice(s0, e), ly === null ? null : ly.slice(s0, e)]); s0 = e;
+  }
+  return out;
+}
 function songRenderScreen(){
   const x = songNow(); if(!x) return;
   const scr = $g('songScreen'); scr.dataset.mode = songMode; if(songMode !== 'edit') scr.classList.remove('kb');
@@ -3683,13 +3699,23 @@ function songRenderScreen(){
   if(songMode === 'play'){
     const d = x.tr || 0;
     const v = $g('songView'); v.style.setProperty('--song-fs', (x.fs || 15) + 'px');
-    v.innerHTML = '<div class="sv-in">' + x.text.split('\n').map(ln => {
+    songFold(); const keepH = v.scrollHeight, keepTop = v.scrollTop;
+    // сколько символов моноширинного текста помещается в строку при текущем шрифте — длинные строки переносим вместе с аккордами над ними
+    let cols = 9999;
+    { const cs = getComputedStyle(v), inner = v.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      if(inner > 40){ const sp = document.createElement('span'); sp.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:0;top:0'; sp.textContent = '0'.repeat(40); v.appendChild(sp); const cw = sp.getBoundingClientRect().width / 40; sp.remove(); if(cw > 1) cols = Math.max(8, Math.floor(inner / cw) - 1); } }
+    const chHtml = t => t.replace(/\S+/g, w => CH_RE.test(w) ? `<span class="sc" data-ch="${escH(w)}">${escH(w)}</span>` : escH(w));
+    const src = x.text.split('\n'), rows = [];
+    for(let i = 0; i < src.length; i++){
+      const ln = src[i];
       if(isChordLine(ln)){
-        const t = trLine(ln, d);
-        return '<div class="sl ch">' + t.replace(/\S+/g, w => CH_RE.test(w) ? `<span class="sc" data-ch="${escH(w)}">${escH(w)}</span>` : escH(w)) + '</div>';
-      }
-      return '<div class="sl">' + (escH(ln) || ' ') + '</div>';
-    }).join('') + '</div>';
+        const t = trLine(ln, d), nx = src[i + 1];
+        if(nx !== undefined && nx.trim() && !isChordLine(nx)){ songWrap(t, nx, cols).forEach(c => rows.push(c)); i++; }
+        else songWrap(t, null, cols).forEach(c => rows.push(c));
+      } else songWrap(null, ln, cols).forEach(c => rows.push(c));
+    }
+    v.innerHTML = '<div class="sv-in">' + rows.map(c => (c[0] !== null && c[0].trim() ? '<div class="sl ch">' + chHtml(c[0]) + '</div>' : '') + (c[1] !== null ? '<div class="sl">' + (escH(c[1]) || ' ') + '</div>' : '')).join('') + '</div>';
+    if(keepH > 0 && v.scrollHeight > 0 && keepTop > 0) v.scrollTop = Math.round(keepTop / keepH * v.scrollHeight);
     if(songAuto && v.firstElementChild) v.firstElementChild.style.transform = 'translate3d(0,' + (-songAuto.d) + 'px,0)';
     $g('songDiagrams').innerHTML = songChords(x.text).map(w => trChord(w, d)).filter((w, i, a) => a.indexOf(w) === i).map(w => { const c = songChordObj(w); let svgS = ''; try{ svgS = c ? miniChordSvg(c) : ''; }catch(e){} return svgS ? `<div class="ss-dg" data-ch="${escH(w)}"><b>${escH(w)}</b>${svgS}</div>` : ''; }).join('');
     songToneUI(d);
@@ -4074,7 +4100,7 @@ $g('songView').addEventListener('touchstart', () => { songTouch = true; songFold
   const endPz = e => {
     if(!pz || e.touches.length >= 2) return;
     const x = songNow(), fs = Math.round(pz.fs * 10) / 10; pz = null;
-    if(x){ x.fs = fs; songsSave(); $g('songFsMinus').disabled = fs <= SONG_FS_MIN; $g('songFsPlus').disabled = fs >= SONG_FS_MAX; }
+    if(x){ x.fs = fs; songsSave(); $g('songFsMinus').disabled = fs <= SONG_FS_MIN; $g('songFsPlus').disabled = fs >= SONG_FS_MAX; songRenderScreen(); }
     songBarUpdate();
   };
   ['touchend','touchcancel'].forEach(n => v.addEventListener(n, endPz, {passive:true}));
