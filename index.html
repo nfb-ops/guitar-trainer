@@ -1345,6 +1345,12 @@
   .song-screen[data-mode="play"] .ss-input, .song-screen[data-mode="play"] .ss-ed, .song-screen[data-mode="play"] .ss-chips, .song-screen[data-mode="play"] .ss-del{ display:none; }
   .song-screen[data-mode="edit"] .ss-dgrow, .song-screen[data-mode="edit"] .ss-title, .song-screen[data-mode="edit"] .song-view, .song-screen[data-mode="edit"] .ss-play{ display:none; }
   .ss-ed{ flex:1 1 auto; min-width:0; position:relative; }
+  .ss-tools{ display:none; flex:0 0 auto; justify-content:flex-end; gap:var(--s8); }
+  .song-screen[data-mode="edit"] .ss-card{ flex-direction:column; gap:var(--s12); }
+  .song-screen[data-mode="edit"] .ss-tools{ display:flex; }
+  .ss-tools button{ height:36px; min-width:36px; padding:0; border:none; border-radius:18px; background:#2c2c2e; color:#fff; font:700 14px var(--sf); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; touch-action:manipulation; transition:background .2s ease, color .2s ease; }
+  #songAuto{ padding:0 var(--s16) !important; }
+  .ss-tools button:active{ background:var(--green); color:#000; }
   #songHl, #songText{ position:absolute; left:0; top:0; width:100%; height:100%; margin:0; padding:0; box-sizing:border-box; border:none; font:400 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre; overflow:auto; scrollbar-width:none; letter-spacing:0; tab-size:4; }
   #songHl{ color:#f2f2f7; pointer-events:none; overflow:hidden; }
   #songHl .hc{ color:var(--green); font-weight:700; }
@@ -1745,6 +1751,7 @@
         <input class="ss-input" id="songTitle" type="text" placeholder="Название" autocomplete="off" aria-label="Название песни">
         <div class="ss-chips" id="songChips" aria-label="Твои аккорды"></div>
         <div class="ss-card">
+          <div class="ss-tools"><button id="songAuto" title="Расставить аккорды по строкам">Авто</button><button id="songCopy" aria-label="Скопировать текст"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 3h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M4.5 7.5A1.5 1.5 0 0 0 3 9v9a3 3 0 0 0 3 3h9a1.5 1.5 0 0 0 0-3H6.5a.5.5 0 0 1-.5-.5V9a1.5 1.5 0 0 0-1.5-1.5z"/></svg></button></div>
           <div class="song-view" id="songView"></div>
           <div class="sv-bar" id="songBar" aria-hidden="true"><i></i></div>
           <div class="sv-bar" id="edBar" aria-hidden="true"><i></i></div>
@@ -1856,7 +1863,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 144</i>
+        <i id="bkVer">Версия 145</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3905,6 +3912,37 @@ $g('songChips').addEventListener('click', e => {
   const c = (before + pre + w + post).length; t.focus(); t.setSelectionRange(c, c);
   songTyped(); songHl();
 });
+// «Авто»: берёт первые 4 аккорда песни и ставит их по кругу над каждой строкой текста
+function songAutoChords(){
+  const t = $g('songText'), src = t.value, list = songChords(src).slice(0, 4);
+  if(!list.length){ uiToast('Сначала добавь хотя бы один аккорд'); return; }
+  const out = []; let n = 0;
+  src.split('\n').forEach(ln => {
+    if(isChordLine(ln)) return;
+    const lyric = ln.trim() && !/^\s*[\[(].*[\])]\s*$/.test(ln);
+    if(lyric) out.push(list[n++ % list.length]);
+    out.push(ln);
+  });
+  const res = out.join('\n');
+  t.focus(); t.select();
+  let ok = false; try{ ok = document.execCommand('insertText', false, res); }catch(e){}
+  if(!ok || t.value !== res){ t.value = res; }
+  t.setSelectionRange(0, 0); t.scrollTop = 0;
+  songTyped(); songHl();
+  uiToast('Аккорды расставлены: ' + list.join(' · '));
+}
+async function songCopyText(){
+  const t = $g('songText'), v = t.value;
+  if(!v.trim()){ uiToast('Копировать нечего'); return; }
+  let ok = false;
+  try{ await navigator.clipboard.writeText(v); ok = true; }catch(e){}
+  if(!ok){ try{ t.focus(); t.select(); ok = document.execCommand('copy'); t.setSelectionRange(v.length, v.length); }catch(e){} }
+  uiToast(ok ? 'Текст скопирован' : 'Не удалось скопировать');
+}
+$g('songAuto').addEventListener('pointerdown', e => e.preventDefault());
+$g('songCopy').addEventListener('pointerdown', e => e.preventDefault());
+$g('songAuto').addEventListener('click', songAutoChords);
+$g('songCopy').addEventListener('click', songCopyText);
 const songStep = (k, d, lo, hi, def) => { const x = songNow(); if(!x) return; x[k] = Math.max(lo, Math.min(hi, (x[k] ?? def) + d)); songsSave(); songRenderScreen(); };
 function bindSlider(inp){
   const w = inp.parentElement; let on = false;
