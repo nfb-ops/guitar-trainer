@@ -1634,6 +1634,17 @@ body.chords-mode, body.ear-mode, body.songs-mode{ padding:0 !important; }
 .col-modes .alt-chip.active{ background:#323233 !important; font-weight:600; box-shadow:0 2px 10px rgba(0,0,0,.06); }
 .col-modes .alt-chip{ font:500 13.333px/18px var(--sf); }
 .hd-chords #openLib svg{ opacity:1; }
+body.ear-mode .topbar .scales-q{ display:none; }
+.songs-search input{ flex:0 1 auto; width:170px; }
+/* --- панель управления по Figma (абсолютные позиции) --- */
+.band:not(.band-chords){ padding:0 0 calc(88px + var(--dock-extra)); }
+.band:not(.band-chords) .controls{ position:relative; display:block; width:100%; height:116px; }
+.band:not(.band-chords) .controls > .ctrl-btn{ position:absolute; display:inline-flex; align-items:center; justify-content:center; margin:0; }
+.band:not(.band-chords) .controls > :nth-child(1){ left:16px; top:36px; width:44px; height:44px; }
+.band:not(.band-chords) .controls > :nth-child(2){ left:90.5px; top:32px; width:52px; height:52px; }
+.band:not(.band-chords) .controls > :nth-child(3){ left:173px; top:30px; width:56px; height:56px; }
+.band:not(.band-chords) .controls > :nth-child(4){ left:259.5px; top:32px; width:52px; height:52px; }
+.band:not(.band-chords) .controls > :nth-child(5){ left:342px; top:36px; width:44px; height:44px; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -2572,7 +2583,7 @@ function renderBoard(){
     const x = xForFretLine(f);
     svgParts.push(`<line x1="${x}" y1="${marginTop}" x2="${x}" y2="${marginTop+boardH}" stroke="var(--fret-metal)" stroke-width="${1.5*U}" opacity="0.4"/>`);
   });
-  const usedFrets = [...new Set([...frets, ...fretLines.filter(f => f > 0)])];
+  const usedFrets = [...new Set([...frets, ...fretLines.filter(f => f > 0 && f !== fretLines[0])])];
   usedFrets.forEach(f => {
     const label = f === 0 ? '0' : f;
     svgParts.push(`<text x="${xForFretCell(f)}" y="${marginTop+boardH+30}" class="fret-num" style="font-size:${14*U}px" text-anchor="middle">${label}</text>`);
