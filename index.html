@@ -1337,7 +1337,7 @@
   .song-view .sl{ min-height:1.55em; }
   .song-view .sl.ch{ color:var(--green); font-weight:700; }
   .song-screen[data-mode="play"] .ss-card{ padding:0; }
-  .song-view{ padding:20px; box-sizing:border-box; }
+  .song-view{ padding:20px; box-sizing:border-box; touch-action:pan-y; }
   .song-view .sv-in{ will-change:transform; }
   .song-view .sc{ cursor:pointer; border-radius:6px; }
   .song-view .sc:active{ background:#2c2c2e; }
@@ -1867,7 +1867,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 147</i>
+        <i id="bkVer">Версия 148</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3685,7 +3685,7 @@ function songRenderScreen(){
     if(songAuto && v.firstElementChild) v.firstElementChild.style.transform = 'translate3d(0,' + (-songAuto.d) + 'px,0)';
     $g('songDiagrams').innerHTML = songChords(x.text).map(w => trChord(w, d)).filter((w, i, a) => a.indexOf(w) === i).map(w => { const c = songChordObj(w); let svgS = ''; try{ svgS = c ? miniChordSvg(c) : ''; }catch(e){} return svgS ? `<div class="ss-dg" data-ch="${escH(w)}"><b>${escH(w)}</b>${svgS}</div>` : ''; }).join('');
     songToneUI(d);
-    $g('songFsMinus').disabled = (x.fs || 15) <= 11; $g('songFsPlus').disabled = (x.fs || 15) >= 22;
+    $g('songFsMinus').disabled = (x.fs || 15) <= SONG_FS_MIN; $g('songFsPlus').disabled = (x.fs || 15) >= SONG_FS_MAX;
     const sp = x.sp || SP_DEF; $g('songSlow').disabled = sp <= 1; $g('songFast').disabled = sp >= SP_N;
     songSpeedUI(sp); requestAnimationFrame(songBarUpdate);
     $g('songScroll').innerHTML = songScrolling
@@ -3700,6 +3700,7 @@ function songChipsRender(){
   if(!list.length){ list = ['Am','C','G','D','Em','F','Dm','E']; note = 'частые'; }
   $g('songChips').innerHTML = (note ? `<i>${note}:</i>` : '') + list.map(w => `<button data-ins="${escH(w)}">${escH(w)}</button>`).join('');
 }
+const SONG_FS_MIN = 10, SONG_FS_MAX = 34;
 let songAuto = null, songTouch = false, songToneRaf = 0;
 function songSpeedUI(sp){
   const i = $g('songSpeed'); i.value = sp; i.style.setProperty('--p', ((sp - 1) / (SP_N - 1) * 100) + '%'); $g('songSpeedVal').textContent = sp + ' из ' + SP_N;
@@ -3976,8 +3977,8 @@ $g('toneBack').addEventListener('click', () => $g('songScreen').classList.remove
 $g('toneReset').addEventListener('click', () => { const x = songNow(); if(!x) return; x.tr = 0; songsSave(); songRenderScreen(); });
 $g('songTrUp').addEventListener('click', () => songStep('tr', 1, -11, 11, 0));
 $g('songTrDown').addEventListener('click', () => songStep('tr', -1, -11, 11, 0));
-$g('songFsPlus').addEventListener('click', () => songStep('fs', 1, 11, 22, 15));
-$g('songFsMinus').addEventListener('click', () => songStep('fs', -1, 11, 22, 15));
+$g('songFsPlus').addEventListener('click', () => songStep('fs', 1, SONG_FS_MIN, SONG_FS_MAX, 15));
+$g('songFsMinus').addEventListener('click', () => songStep('fs', -1, SONG_FS_MIN, SONG_FS_MAX, 15));
 $g('songFast').addEventListener('click', () => songStep('sp', 1, 1, SP_N, SP_DEF));
 $g('songSlow').addEventListener('click', () => songStep('sp', -1, 1, SP_N, SP_DEF));
 $g('songScroll').addEventListener('click', () => {
@@ -4032,6 +4033,32 @@ $g('songView').addEventListener('scroll', songBarUpdate, {passive:true});
   window.addEventListener('resize', songBarUpdate);
 })();
 $g('songView').addEventListener('touchstart', () => { songTouch = true; }, {passive:true});
+// щипок двумя пальцами: меняет только размер шрифта, скорость прокрутки не трогает
+{ const v = $g('songView'); let pz = null;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const clampFs = f => Math.max(SONG_FS_MIN, Math.min(SONG_FS_MAX, f));
+  v.addEventListener('touchstart', e => {
+    if(e.touches.length !== 2){ return; }
+    const x = songNow(); if(!x) return;
+    if(songAuto){ const top = v.scrollTop + songAuto.d; songAuto.d = 0; const i = v.firstElementChild; if(i) i.style.transform = 'translate3d(0,0,0)'; v.scrollTop = Math.round(top); }
+    pz = {d0: dist(e.touches) || 1, fs0: x.fs || 15, top0: v.scrollTop, fs: x.fs || 15};
+  }, {passive:true});
+  v.addEventListener('touchmove', e => {
+    if(!pz || e.touches.length !== 2) return;
+    e.preventDefault();
+    const fs = clampFs(pz.fs0 * dist(e.touches) / pz.d0);
+    pz.fs = fs; v.style.setProperty('--song-fs', fs.toFixed(2) + 'px');
+    v.scrollTop = pz.top0 * fs / pz.fs0; songBarUpdate();
+  }, {passive:false});
+  const endPz = e => {
+    if(!pz || e.touches.length >= 2) return;
+    const x = songNow(), fs = Math.round(pz.fs * 10) / 10; pz = null;
+    if(x){ x.fs = fs; songsSave(); $g('songFsMinus').disabled = fs <= SONG_FS_MIN; $g('songFsPlus').disabled = fs >= SONG_FS_MAX; }
+    songBarUpdate();
+  };
+  ['touchend','touchcancel'].forEach(n => v.addEventListener(n, endPz, {passive:true}));
+  ['gesturestart','gesturechange','gestureend'].forEach(n => v.addEventListener(n, e => e.preventDefault()));
+}
 ['touchend','touchcancel'].forEach(n => $g('songView').addEventListener(n, () => { setTimeout(() => { songTouch = false; }, 400); }, {passive:true}));
 $g('songView').addEventListener('click', e => { const c = e.target.closest('.sc'); if(c) songPick(c.dataset.ch); });
 $g('songDiagrams').addEventListener('click', e => { const c = e.target.closest('[data-ch]'); if(!c) return; if(c.classList.contains('on')) songToChords(c.dataset.ch); else songPick(c.dataset.ch); });
