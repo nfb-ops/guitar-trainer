@@ -1343,7 +1343,7 @@
   .song-view .sc:active{ background:#2c2c2e; }
   #songText{ flex:1 1 auto; min-width:0; border:none; outline:none; background:transparent; color:#f2f2f7; font:400 16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; resize:none; white-space:pre; overflow:auto; padding:0; }
   .song-screen[data-mode="play"] .ss-input, .song-screen[data-mode="play"] .ss-ed, .song-screen[data-mode="play"] .ss-chips, .song-screen[data-mode="play"] .ss-del{ display:none; }
-  .song-screen[data-mode="edit"] .ss-dgrow, .song-screen[data-mode="edit"] .ss-title, .song-screen[data-mode="edit"] .song-view{ display:none; }
+  .song-screen[data-mode="edit"] .ss-title, .song-screen[data-mode="edit"] .song-view{ display:none; }
   .ss-ed{ flex:1 1 auto; min-width:0; position:relative; }
   /* клавиатура открыта: убираем всё лишнее, чтобы текст занимал максимум места */
   .song-screen.kb .ss-input, .song-screen.kb .ss-del{ display:none; }
@@ -1356,7 +1356,11 @@
   .song-screen.sw .ss-head, .song-screen.sw .song-view, .song-screen.sw .ss-fab{ animation:modeBlur .34s var(--ease) both; }
   @media (prefers-reduced-motion:reduce){ .song-screen.sw *{ animation:none !important; } }
   /* экран песни: шапка с миниатюрами, текст без блока, плавающие кнопки */
-  .ss-head{ flex:0 0 auto; display:flex; align-items:center; gap:var(--s12); min-height:52px; }
+  .ss-head{ flex:0 0 auto; position:relative; display:flex; align-items:center; gap:var(--s12); height:var(--hh,72px); box-sizing:border-box; }
+  .ss-head::after{ content:''; position:absolute; left:-20px; bottom:0; width:calc(100% + 40px); height:2px; background:#1c1c1e; pointer-events:none; }
+  .song-screen[data-mode="play"] .ss-body{ gap:0; }
+  .song-screen[data-mode="play"] .sv-in{ padding-top:16px; }
+  .song-view .ss-diagrams{ flex-wrap:wrap; overflow:visible; padding:0 0 18px; -webkit-mask-image:none; mask-image:none; }
   .ss-head .ss-title{ flex:1 1 auto; min-width:0; }
   .ss-mini{ flex:0 1 auto; min-width:0; max-width:62%; display:flex; gap:var(--s8); overflow-x:auto; scrollbar-width:none; opacity:0; filter:blur(8px); pointer-events:none; transition:opacity .3s ease, filter .3s ease; }
   .ss-mini::-webkit-scrollbar{ display:none; }
@@ -1364,9 +1368,7 @@
   .ss-mini .ss-dg svg{ width:34px; height:38px; margin:0; opacity:.85; }
   .ss-mini .ss-dg b{ font:700 12px var(--sf); }
   .ss-mini .ss-dg.on{ background:var(--sel) !important; }
-  .ss-dgrow{ max-height:140px; overflow:hidden; transition:max-height .34s var(--ease), margin .34s var(--ease), opacity .3s ease, filter .3s ease; }
   .song-screen.scrolled .ss-mini{ opacity:1; filter:blur(0); pointer-events:auto; }
-  .song-screen.scrolled .ss-dgrow{ max-height:0; margin-bottom:-12px; opacity:0; filter:blur(8px); pointer-events:none; }
   .song-screen[data-mode="edit"] .ss-head, .song-screen[data-mode="edit"] .ss-fab{ display:none; }
   .song-screen[data-mode="play"] .ss-card{ background:transparent; border-radius:0; overflow:visible; }
   .song-screen[data-mode="play"] .song-view{ padding:0; }
@@ -1774,9 +1776,6 @@
       </div>
       <div class="ss-body">
         <div class="ss-head"><div class="ss-title" id="songTitleView"></div><div class="ss-mini" id="songMini"></div></div>
-        <div class="ss-dgrow">
-          <div class="ss-diagrams" id="songDiagrams"></div>
-        </div>
         <input class="ss-input" id="songTitle" type="text" placeholder="Название" autocomplete="off" aria-label="Название песни">
         <div class="ss-chips" id="songChips" aria-label="Твои аккорды"></div>
         <div class="ss-card">
@@ -1888,7 +1887,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 154</i>
+        <i id="bkVer">Версия 155</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3685,7 +3684,7 @@ async function songPlay(name){
 function songPick(name){
   songPlay(name);
   document.querySelectorAll('#songView .sc').forEach(e => e.classList.toggle('on', e.dataset.ch === name));
-  ['songDiagrams', 'songMini'].forEach(id => { const r = $g(id); let el = null; r.querySelectorAll('.ss-dg').forEach(e => { const on = e.dataset.ch === name; e.classList.toggle('on', on); if(on) el = e; }); if(el && r.clientWidth) r.scrollTo({ left: Math.max(0, el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2), behavior: 'smooth' }); });
+  ['songDiagrams', 'songMini'].forEach(id => { const r = $g(id); if(!r) return; let el = null; r.querySelectorAll('.ss-dg').forEach(e => { const on = e.dataset.ch === name; e.classList.toggle('on', on); if(on) el = e; }); if(el && r.clientWidth && id === 'songMini') r.scrollTo({ left: Math.max(0, el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2), behavior: 'smooth' }); });
 }
 // режем пару «аккорды + слова» на куски по cols символов, чтобы аккорды остались над своими словами
 function songWrap(ch, ly, cols){
@@ -3730,7 +3729,8 @@ function songRenderScreen(){
     if(keepH > 0 && v.scrollHeight > 0 && keepTop > 0) v.scrollTop = Math.round(keepTop / keepH * v.scrollHeight);
     if(songAuto && v.firstElementChild) v.firstElementChild.style.transform = 'translate3d(0,' + (-songAuto.d) + 'px,0)';
     const dgHtml = songChords(x.text).map(w => trChord(w, d)).filter((w, i, a) => a.indexOf(w) === i).map(w => { const c = songChordObj(w); let svgS = ''; try{ svgS = c ? miniChordSvg(c) : ''; }catch(e){} return svgS ? `<div class="ss-dg" data-ch="${escH(w)}"><b>${escH(w)}</b>${svgS}</div>` : ''; }).join('');
-    $g('songDiagrams').innerHTML = dgHtml; $g('songMini').innerHTML = dgHtml;
+    $g('songMini').innerHTML = dgHtml; if(dgHtml && v.firstElementChild) v.firstElementChild.insertAdjacentHTML('afterbegin', '<div class="ss-diagrams" id="songDiagrams">' + dgHtml + '</div>');
+    requestAnimationFrame(songHeadLayout);
     songToneUI(d);
     songFsUI(x.fs || 15);
     const sp = x.sp || SP_DEF;
@@ -3759,8 +3759,8 @@ function songToneUI(d){
   const i = $g('toneSlider'); i.value = d; i.style.setProperty('--p', ((d + 11) / 22 * 100) + '%');
 }function songBarUpdate(){
   const v = $g('songView'), bar = $g('songBar'), th = bar.firstElementChild;
-  { const sc = $g('songScreen'), y = v.scrollTop + (songAuto ? songAuto.d : 0), on = sc.classList.contains('scrolled');   // шапка: крупные аккорды → миниатюры справа от названия
-    if(!on && y > 48) sc.classList.add('scrolled'); else if(on && y < 12) sc.classList.remove('scrolled'); }
+  { const sc = $g('songScreen'), y = v.scrollTop + (songAuto ? songAuto.d : 0), on = sc.classList.contains('scrolled'), dg = $g('songDiagrams'), th2 = dg ? dg.offsetHeight * .75 : 0;   // миниатюры в шапке появляются, когда крупные аккорды уехали
+    if(!on && dg && y > th2) sc.classList.add('scrolled'); else if(on && (!dg || y < th2 - 14)) sc.classList.remove('scrolled'); }
   const total = v.scrollHeight - v.clientHeight, trackH = bar.clientHeight;
   if(total <= 4 || !trackH){ bar.classList.add('none'); return; }
   bar.classList.remove('none');
@@ -3794,6 +3794,16 @@ function songScrollRun(){
   };
   songRaf = requestAnimationFrame(tick);
 }
+// шапка песни — фиксированный блок до той же линии, что и на списке песен (.wrap::before, top:162px)
+function songHeadLayout(){
+  try{
+    const sc = $g('songScreen'), h = sc.querySelector('.ss-head'), tp = sc.querySelector('.ss-top'); if(!h || !tp) return;
+    const w = document.querySelector('.wrap'); let ly = w ? w.getBoundingClientRect().top + 162 : 0; if(!(ly > 120)) ly = 239;
+    const hy = tp.getBoundingClientRect().bottom + 16;
+    sc.style.setProperty('--hh', Math.max(64, Math.round(ly + 2 - hy)) + 'px');
+  }catch(e){}
+}
+window.addEventListener('resize', songHeadLayout);
 function songOpenScreen(id, mode){
   songCur = id; songMode = mode; songOpen = true; songScrollStop();
   const x = songNow(); if(!x) return;
@@ -4123,7 +4133,8 @@ $g('songView').addEventListener('touchstart', () => { songTouch = true; songFold
 }
 ['touchend','touchcancel'].forEach(n => $g('songView').addEventListener(n, () => { setTimeout(() => { songTouch = false; }, 400); }, {passive:true}));
 $g('songView').addEventListener('click', e => { const c = e.target.closest('.sc'); if(c) songPick(c.dataset.ch); });
-$g('songDiagrams').addEventListener('click', e => { const c = e.target.closest('[data-ch]'); if(!c) return; if(c.classList.contains('on')) songToChords(c.dataset.ch); else songPick(c.dataset.ch); });
+$g('songView').addEventListener('click', e => { const c = e.target.closest('.ss-dg'); if(!c) return; if(c.classList.contains('on')) songToChords(c.dataset.ch); else songPick(c.dataset.ch); });
+$g('songMini').addEventListener('click', e => { const c = e.target.closest('[data-ch]'); if(!c) return; if(c.classList.contains('on')) songToChords(c.dataset.ch); else songPick(c.dataset.ch); });
 // клавиатура на телефоне: экран песни сжимается до видимой части
 try{ if(window.visualViewport){ const f = () => { const st = document.documentElement.style; st.setProperty('--ssh', window.visualViewport.height + 'px'); st.setProperty('--ssy', window.visualViewport.offsetTop + 'px'); }; window.visualViewport.addEventListener('resize', f); window.visualViewport.addEventListener('scroll', f); f(); } }catch(e){}
 
