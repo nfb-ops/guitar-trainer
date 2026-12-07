@@ -1793,6 +1793,24 @@ body.songs-mode .topbar #songAdd{ border:none !important; box-shadow:none !impor
 #sec-chords .chord-alt .alt-label{ flex-basis:84px; margin-right:6px; }
 #sec-chords .chord-alt .alt-chip{ padding:0 11px !important; font-size:15px !important; }
 .ss-mini{ margin-top:0 !important; height:60px; padding-top:6px !important; }
+/* ---- стекло (Liquid Glass-подобное) ---- */
+.topbar #openSettings, .ss-back, #songEditBtn, #songCtl, .glass-btn, #earMark, .ear-tools-row .ctrl-btn, .ear-slotsrow .ear-next, #earReveal, .scale-tab.active, .position-tab.active, #sec-chords .fit-chip.active, #sec-chords .chord-alt .alt-chip.active, .col-modes, #toneX{
+  background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), rgba(28,28,30,.55) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.07), inset 0 0 0 .5px rgba(255,255,255,.16), 0 6px 18px rgba(0,0,0,.32) !important; }
+.tone-sheet{ background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 40%), rgba(28,28,30,.7) !important; -webkit-backdrop-filter:blur(36px) saturate(180%); backdrop-filter:blur(36px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 .5px rgba(255,255,255,.14), 0 12px 40px rgba(0,0,0,.5) !important; }
+#earMark[aria-pressed="true"]{ background:linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,0) 50%), rgba(143,225,0,.5) !important; }
+/* ---- гриф как в макете ---- */
+.note-circle{ fill:#333 !important; stroke:none !important; }
+.note-circle.active{ fill:#fff !important; }
+.note-circle.played{ fill:#333 !important; opacity:.55; }
+.note-num{ fill:#919191 !important; font-weight:400; }
+.note-num.active{ fill:#000 !important; }
+.str-line{ stroke:#333 !important; opacity:1 !important; }
+.step-count{ font-variant-numeric:tabular-nums; }
+body.songs-mode .topbar #songAdd{ height:44px !important; align-self:center; margin:0 !important; line-height:0; }
+.tone-sheet .hdr-tempo{ flex-wrap:nowrap !important; padding-top:0 !important; padding-left:20px !important; padding-right:20px !important; }
+.tone-sheet .hdr-title{ flex:0 0 70px !important; height:auto !important; line-height:normal !important; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -2097,7 +2115,7 @@ body.songs-mode .topbar #songAdd{ border:none !important; box-shadow:none !impor
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 157 · редизайн</i>
+        <i id="bkVer">Версия 158 · редизайн</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
