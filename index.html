@@ -1587,6 +1587,29 @@ body.chords-mode, body.ear-mode, body.songs-mode{ padding:0 !important; }
 .ss-mini .ss-dg.mc svg{ overflow:visible; }
 #songDiagrams, .ss-diagrams{ display:none !important; }
 .song-view .sc{ margin:0 !important; }
+
+.mc-sm{ display:none; }
+.song-screen.scrolled .mc-big{ display:none; }
+.song-screen.scrolled .mc-sm{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.song-screen.scrolled .ss-mini .ss-dg.mc{ flex-basis:42.4px; width:42.4px; height:63px; }
+.mc-sm svg{ width:42px !important; height:auto !important; }
+.mc-sm .mc-l{ font:700 8.75px/1 var(--sf); color:var(--cc); }
+.mc-sm .mc-n{ font:700 14px/1 var(--sf); color:var(--cc); display:inline-flex; align-items:center; gap:1px; }
+.mc-sm .mc-n i{ font-style:normal; font-size:15px; }
+.mc-big svg{ transform:none !important; }
+/* --- шторка настроек по Figma --- */
+.tone-sheet{ bottom:0 !important; height:371px !important; box-sizing:border-box; }
+#toneOk{ width:44px !important; border-radius:50% !important; }
+.tone-sheet .hdr-tempo{ height:18px !important; gap:10px !important; margin:0 0 42px !important; }
+.tone-sheet .hdr-tempo:last-child{ margin-bottom:0 !important; }
+.tone-sheet .hdr-title{ min-width:76px !important; width:76px !important; }
+.tone-sheet .sl-wrap{ height:18px; }
+.tone-sheet .tone-rows{ height:198px; box-sizing:border-box; }
+#toneReset{ margin-top:19px; }
+.tone-sheet .hdr-tempo{ min-height:0 !important; max-height:18px !important; align-items:center; overflow:visible; }
+.tone-sheet .hdr-tempo > *{ max-height:18px; }
+.tone-sheet .sl-wrap, .tone-sheet .hdr-track{ overflow:visible; }
+.tone-sheet .tone-rows{ margin-bottom:19px; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -3332,7 +3355,7 @@ function miniChordSvg(c){
   return `<svg viewBox="0 0 74 84" width="92" height="104" aria-hidden="true">${p.join('')}</svg>`;
 }
 // миниатюра без сетки: точки пальцев, снизу «лад + стрелка» (↓ пара пальцев ниже, ↑ выше)
-function miniCompact(c, name){
+function miniFull(c, name){
   const v = voicingsFor(c.root, c.key)[0]; if(!v) return null;
   const fr = v.frets, fretted = fr.filter(f => f > 0);
   const open = fr.some(f => f === 0);
@@ -3350,6 +3373,26 @@ function miniCompact(c, name){
   });
   const svg = `<svg viewBox="0 0 57 85" width="57" height="85" aria-hidden="true" fill="currentColor"><text x="0" y="21" font-size="14" font-weight="700">${num}</text>${g.join('')}<text x="${gx + GW / 2}" y="80" font-size="14" font-weight="700" text-anchor="middle">${name}</text></svg>`;
   return { svg, num, arrow: '' };
+}
+function miniSmall(c){
+  const v = voicingsFor(c.root, c.key)[0]; if(!v) return null;
+  const fr = v.frets, fretted = fr.filter(f => f > 0);
+  const start = fretted.length ? Math.min(...fretted) : 1, end = fretted.length ? Math.max(...fretted) : 1;
+  const rows = Math.min(4, end - start + 1), W = 42, cw = W / 7, rh = 7, top = 2;
+  const x = k => cw * (k + 1) + cw / 2, y = r => top + 4 + r * rh;
+  const p = [`<line x1="0" y1="${top}" x2="${W}" y2="${top}" stroke="#5e5e60" stroke-width="1"/>`, `<line x1="0" y1="${top + 8 + (rows - 1) * rh}" x2="${W}" y2="${top + 8 + (rows - 1) * rh}" stroke="#5e5e60" stroke-width="1"/>`];
+  const lab = (r, t) => p.push(`<text x="${cw / 2}" y="${y(r) + 3}" font-size="8.75" font-weight="700" fill="rgba(255,255,255,.5)" text-anchor="middle">${t}</text>`);
+  lab(0, start); if(rows > 1) lab(rows - 1, start + rows - 1);
+  fr.forEach((f, k) => {
+    if(f === null) p.push(`<text x="${x(k)}" y="${top + 6}" font-size="8" font-weight="700" fill="rgba(255,255,255,.5)" text-anchor="middle">×</text>`);
+    else if(f > 0 && f - start < rows) p.push(`<circle cx="${x(k)}" cy="${y(f - start)}" r="2.5" fill="#fff"/>`);
+  });
+  const cnt = {}; fretted.forEach(f => { if(f > start) cnt[f] = (cnt[f] || 0) + 1; });
+  const ks = Object.keys(cnt).map(Number).sort((a, b) => a - b);
+  const down = !ks.length || cnt[ks[ks.length - 1]] >= (cnt[ks[0]] || 0);
+  const open = fr.some(f => f === 0), num = (start > 1 || !open) ? start : '';
+  const H = top + 10 + (rows - 1) * rh;
+  return { svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${p.join('')}</svg>`, num, arrow: num === '' ? '' : (down ? '↓' : '↑') };
 }
 const CH_COLORS = ['#ff3ca9', '#7bc0fe', '#ffc219', '#ff4f19', '#14ad4a', '#b388ff', '#2dd4bf', '#f472b6'];
 function playCircleChord(i, q){
@@ -3693,7 +3736,7 @@ function songRenderScreen(){
     if(keepH > 0 && v.scrollHeight > 0 && keepTop > 0) v.scrollTop = Math.round(keepTop / keepH * v.scrollHeight);
     if(songAuto && v.firstElementChild) v.firstElementChild.style.transform = 'translate3d(0,' + (-songAuto.d) + 'px,0)';
     const dgHtml = songChords(x.text).map(w => trChord(w, d)).filter((w, i, a) => a.indexOf(w) === i).map(w => { const c = songChordObj(w); let svgS = ''; try{ svgS = c ? miniChordSvg(c) : ''; }catch(e){} return svgS ? `<div class="ss-dg" data-ch="${escH(w)}" style="--cc:${colOf(w)}"><b>${escH(w)}</b>${svgS}</div>` : ''; }).join('');
-    const miniHtml = uniq.map(w => { const c = songChordObj(w); let m = null; try{ m = c ? miniCompact(c, escH(w)) : null; }catch(e){} return m ? `<div class="ss-dg mc" data-ch="${escH(w)}" style="--cc:${colOf(w)}">${m.svg}</div>` : ''; }).join('');
+    const miniHtml = uniq.map(w => { const c = songChordObj(w); let m = null, sm = null; try{ m = c ? miniFull(c, escH(w)) : null; sm = c ? miniSmall(c) : null; }catch(e){} return m ? `<div class="ss-dg mc" data-ch="${escH(w)}" style="--cc:${colOf(w)}"><div class="mc-big">${m.svg}</div>${sm ? `<div class="mc-sm"><span class="mc-l">${escH(w)}</span>${sm.svg}<span class="mc-n">${sm.num}${sm.arrow ? '<i>' + sm.arrow + '</i>' : ''}</span></div>` : ''}</div>` : ''; }).join('');
     $g('songMini').innerHTML = miniHtml; if(dgHtml && v.firstElementChild) v.firstElementChild.insertAdjacentHTML('afterbegin', '<div class="ss-diagrams" id="songDiagrams">' + dgHtml + '</div>');
     requestAnimationFrame(songHeadLayout);
     songToneUI(d);
