@@ -1320,7 +1320,7 @@
   .song-empty[hidden], .song-list[hidden]{ display:none !important; }
 
   /* экран песни: выезжает справа поверх всего */
-  .song-screen{ position:fixed; left:0; top:0; width:100%; height:var(--ssh,100dvh); z-index:70; background:#000; display:flex; flex-direction:column; padding:20px 20px max(0px, calc(var(--sab) - 12px)); box-sizing:border-box; transform:translateX(100%); visibility:hidden; transition:transform .34s var(--ease), visibility 0s linear .34s; }
+  .song-screen{ position:fixed; left:0; top:var(--ssy,0px); width:100%; height:var(--ssh,100dvh); z-index:70; background:#000; display:flex; flex-direction:column; padding:20px 20px max(0px, calc(var(--sab) - 12px)); box-sizing:border-box; transform:translateX(100%); visibility:hidden; transition:transform .34s var(--ease), visibility 0s linear .34s; }
   .song-screen.open{ transform:none; visibility:visible; transition:transform .34s var(--ease), visibility 0s; }
   @media (prefers-reduced-motion:reduce){ .song-screen, .song-screen.open{ transition:none; } }
   .ss-top{ flex:0 0 44px; height:44px; display:flex; align-items:center; gap:var(--s8); }
@@ -1345,6 +1345,10 @@
   .song-screen[data-mode="play"] .ss-input, .song-screen[data-mode="play"] .ss-ed, .song-screen[data-mode="play"] .ss-chips, .song-screen[data-mode="play"] .ss-del{ display:none; }
   .song-screen[data-mode="edit"] .ss-dgrow, .song-screen[data-mode="edit"] .ss-title, .song-screen[data-mode="edit"] .song-view, .song-screen[data-mode="edit"] .ss-play{ display:none; }
   .ss-ed{ flex:1 1 auto; min-width:0; position:relative; }
+  /* клавиатура открыта: убираем всё лишнее, чтобы текст занимал максимум места */
+  .song-screen.kb .ss-input, .song-screen.kb .ss-del{ display:none; }
+  .song-screen.kb .ss-body{ padding-top:var(--s8); gap:var(--s8); }
+  .song-screen.kb{ padding-bottom:var(--s8); }
   .ss-tools{ display:none; flex:0 0 auto; justify-content:flex-end; gap:var(--s8); }
   .song-screen[data-mode="edit"] .ss-card{ flex-direction:column; gap:var(--s12); }
   .song-screen[data-mode="edit"] .ss-tools{ display:flex; }
@@ -1863,7 +1867,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 145</i>
+        <i id="bkVer">Версия 146</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3939,6 +3943,8 @@ async function songCopyText(){
   if(!ok){ try{ t.focus(); t.select(); ok = document.execCommand('copy'); t.setSelectionRange(v.length, v.length); }catch(e){} }
   uiToast(ok ? 'Текст скопирован' : 'Не удалось скопировать');
 }
+$g('songText').addEventListener('focus', () => $g('songScreen').classList.add('kb'));
+$g('songText').addEventListener('blur', () => $g('songScreen').classList.remove('kb'));
 $g('songAuto').addEventListener('pointerdown', e => e.preventDefault());
 $g('songCopy').addEventListener('pointerdown', e => e.preventDefault());
 $g('songAuto').addEventListener('click', songAutoChords);
@@ -4025,7 +4031,7 @@ $g('songView').addEventListener('touchstart', () => { songTouch = true; }, {pass
 $g('songView').addEventListener('click', e => { const c = e.target.closest('.sc'); if(c) songPick(c.dataset.ch); });
 $g('songDiagrams').addEventListener('click', e => { const c = e.target.closest('[data-ch]'); if(!c) return; if(c.classList.contains('on')) songToChords(c.dataset.ch); else songPick(c.dataset.ch); });
 // клавиатура на телефоне: экран песни сжимается до видимой части
-try{ if(window.visualViewport){ const f = () => document.documentElement.style.setProperty('--ssh', window.visualViewport.height + 'px'); window.visualViewport.addEventListener('resize', f); f(); } }catch(e){}
+try{ if(window.visualViewport){ const f = () => { const st = document.documentElement.style; st.setProperty('--ssh', window.visualViewport.height + 'px'); st.setProperty('--ssy', window.visualViewport.offsetTop + 'px'); }; window.visualViewport.addEventListener('resize', f); window.visualViewport.addEventListener('scroll', f); f(); } }catch(e){}
 
 /* ==========================================================
    Раздел «Слух»: играет мелодия в случайной тональности,
