@@ -1803,6 +1803,10 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
 .ear-slots::after{ background-image:linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 10px,2px 10px,2px 10px; background-position:left 15px center,left 47px center,left 79px center; }
 .ear-slots:has(.ear-slot:first-child.cur)::before{ background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 14px,2px 10px,2px 10px; }
 .ear-slots:has(.ear-slot:last-child.cur)::after{ background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 14px,2px 10px,2px 10px; }
+
+/* Song custom scrollbar is not in Figma: invisible unless dragged */
+.sv-bar i{ opacity:0; }
+.sv-bar.drag i{ opacity:1; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -2739,7 +2743,7 @@ function renderBoard(){
 
   fretLines.forEach(f => {
     const x = xForFretLine(f);
-    svgParts.push(`<line x1="${x}" y1="${marginTop}" x2="${x}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
+    svgParts.push(`<line x1="${x + (f === fretLines[0] ? 0.5*U : 0)}" y1="${marginTop}" x2="${x + (f === fretLines[0] ? 0.5*U : 0)}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
     if(f !== fretLines[0] && f !== fretLines[fretLines.length-1]) svgParts.push(`<line x1="${x + 1*U}" y1="${marginTop}" x2="${x + 1*U}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
   });
   const usedFrets = [...new Set([...frets, ...fretLines.filter(f => f > 0 && f !== fretLines[0])])];
