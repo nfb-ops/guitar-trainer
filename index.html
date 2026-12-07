@@ -1802,6 +1802,12 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
 .sv-bar.drag i{ opacity:1; }
 
 .songs-search svg{ margin:0 2px !important; flex:0 0 20px !important; }
+
+/* v184 */
+.songs-search{ border-radius:999px !important; }
+#earR b{ font-weight:400 !important; }
+.song-screen.scrolled .mc-sm .mc-n{ position:relative; top:4px; }
+.song-screen.scrolled .mc-sm .mc-l{ position:relative; top:1px; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -2738,8 +2744,8 @@ function renderBoard(){
 
   fretLines.forEach(f => {
     const x = xForFretLine(f);
-    svgParts.push(`<line x1="${x + (f === fretLines[0] ? 0.5*U : (f === fretLines[fretLines.length-1] ? 0 : -0.5*U))}" y1="${marginTop}" x2="${x + (f === fretLines[0] ? 0.5*U : (f === fretLines[fretLines.length-1] ? 0 : -0.5*U))}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
-    if(f !== fretLines[0] && f !== fretLines[fretLines.length-1]) svgParts.push(`<line x1="${x + 0.5*U}" y1="${marginTop}" x2="${x + 0.5*U}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
+    svgParts.push(`<line x1="${x + (f === fretLines[0] ? 0.5*U : (f === fretLines[fretLines.length-1] ? 0 : -0.5*U + (fretLines.indexOf(f) >= 4 ? 1*U : 0)))}" y1="${marginTop}" x2="${x + (f === fretLines[0] ? 0.5*U : (f === fretLines[fretLines.length-1] ? 0 : -0.5*U + (fretLines.indexOf(f) >= 4 ? 1*U : 0)))}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
+    if(f !== fretLines[0] && f !== fretLines[fretLines.length-1]) svgParts.push(`<line x1="${x + 0.5*U + (fretLines.indexOf(f) >= 4 ? 1*U : 0)}" y1="${marginTop}" x2="${x + 0.5*U + (fretLines.indexOf(f) >= 4 ? 1*U : 0)}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
   });
   const usedFrets = [...new Set([...frets, ...fretLines.filter(f => f > 0 && f !== fretLines[0])])];
   usedFrets.forEach(f => {
@@ -4563,7 +4569,7 @@ function earRender(){
   if(target) p.push(`<rect x="4" y="${yS(target.s) - rowH / 2}" width="${W - 8}" height="${rowH}" rx="10" fill="#fff" opacity=".13"/>`);
   earStrings.forEach(s => {
     const hot = target && target.s === s;
-    p.push(`<line x1="${nut}" y1="${yS(s)}" x2="${W}" y2="${yS(s)}" stroke="${hot ? '#fff' : '#333'}" stroke-width="${hot ? 2*U : (s===6?3:1)*U}"/>`);
+    p.push(`<line x1="${nut}" y1="${yS(s) + (hot ? 0 : 0.5*U)}" x2="${W}" y2="${yS(s) + (hot ? 0 : 0.5*U)}" stroke="${hot ? '#fff' : '#333'}" stroke-width="${hot ? 2*U : (s===6?3:1)*U}"/>`);
     p.push(`<text x="${5*U}" y="${yS(s)}" class="string-label" text-anchor="middle" dominant-baseline="central" style="${hot ? 'fill:#fff;font-weight:800;' : ''}font-size:${14*U}px">${s}</text>`);
   });
   const yA = nS === 1 ? yS(earStrings[0]) - half - 2.8 : yS(earStrings[0]), yB = nS === 1 ? yS(earStrings[nS - 1]) + half - 2.8 : yS(earStrings[nS - 1]);
