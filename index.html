@@ -1867,7 +1867,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 148</i>
+        <i id="bkVer">Версия 149</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3718,6 +3718,13 @@ function songToneUI(d){
   const h = Math.max(36, trackH * v.clientHeight / v.scrollHeight);
   th.style.height = h + 'px'; th.style.transform = 'translateY(' + (pos / total * (trackH - h)) + 'px)';
 }
+// переносит смещение автопрокрутки в настоящий scrollTop: дальше палец скроллит нативно и без «потолка» (можно доскроллить до первой строки)
+function songFold(){
+  const v = $g('songView'); if(!songAuto || !songAuto.d) return;
+  const top = v.scrollTop + songAuto.d, i = v.firstElementChild; songAuto.d = 0;
+  if(i) i.style.transform = 'translate3d(0,0,0)';
+  v.scrollTop = Math.round(top);
+}
 function songScrollStop(){
   songScrolling = false; cancelAnimationFrame(songRaf);
   const v = $g('songView'), i = v.firstElementChild;
@@ -3730,7 +3737,8 @@ function songScrollRun(){
   let last = 0;
   const tick = t => {
     if(!songScrolling || !songAuto) return;
-    if(last){ const x = songNow(); const dt = Math.min(0.05, (t - last) / 1000); if(!songTouch) songAuto.d += SPEED_PX[(x && x.sp) || SP_DEF] * dt; const ie = v.firstElementChild; if(ie) ie.style.transform = 'translate3d(0,' + (-songAuto.d) + 'px,0)'; songBarUpdate();
+    if(last){ const x = songNow(); const dt = Math.min(0.05, (t - last) / 1000); const st = v.scrollTop; if(Math.abs(st - (songAuto.last ?? st)) > 0.3) songAuto.moved = t; songAuto.last = st;   // палец или инерция крутят сами — автопрокрутка не вмешивается
+      if(!songTouch && t - (songAuto.moved || 0) > 250) songAuto.d += SPEED_PX[(x && x.sp) || SP_DEF] * dt; const ie = v.firstElementChild; if(ie) ie.style.transform = 'translate3d(0,' + (-songAuto.d) + 'px,0)'; songBarUpdate();
       if(v.scrollTop + songAuto.d >= v.scrollHeight - v.clientHeight - 0.5){ songScrollStop(); songRenderScreen(); return; } }
     last = t; songRaf = requestAnimationFrame(tick);
   };
@@ -4032,7 +4040,7 @@ $g('songView').addEventListener('scroll', songBarUpdate, {passive:true});
   bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
   window.addEventListener('resize', songBarUpdate);
 })();
-$g('songView').addEventListener('touchstart', () => { songTouch = true; }, {passive:true});
+$g('songView').addEventListener('touchstart', () => { songTouch = true; songFold(); }, {passive:true});
 // щипок двумя пальцами: меняет только размер шрифта, скорость прокрутки не трогает
 { const v = $g('songView'); let pz = null;
   const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
@@ -4040,7 +4048,7 @@ $g('songView').addEventListener('touchstart', () => { songTouch = true; }, {pass
   v.addEventListener('touchstart', e => {
     if(e.touches.length !== 2){ return; }
     const x = songNow(); if(!x) return;
-    if(songAuto){ const top = v.scrollTop + songAuto.d; songAuto.d = 0; const i = v.firstElementChild; if(i) i.style.transform = 'translate3d(0,0,0)'; v.scrollTop = Math.round(top); }
+    songFold();
     pz = {d0: dist(e.touches) || 1, fs0: x.fs || 15, top0: v.scrollTop, fs: x.fs || 15};
   }, {passive:true});
   v.addEventListener('touchmove', e => {
