@@ -1892,7 +1892,6 @@
       </div>
       <div class="ear-hero"><div class="hdr-title" id="earHeroT">Уровень 1</div></div>
       <div class="ear-sheet-list" id="earSheetList"></div>
-      <button class="ear-pick" id="earPick">Выбрать</button>
     </div>
     <div class="sheet is-hidden" id="settingsSheet" role="dialog" aria-label="Настройки звука">
       <div class="sheet-grab"></div>
@@ -1916,7 +1915,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 155 · колода</i>
+        <i id="bkVer">Версия 156 · колода</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4648,7 +4647,7 @@ function earDeckLayout(){
     const y = s <= 0 ? Yc + kS * s : (s < 1 ? Yc + s * Hc : Yc + Hc + kS * (s - 1));   // как стопка Wallet: нижние уезжают под раскрытую
     const c = Math.max(-3, Math.min(3, s));
     el.style.transform = `translate3d(0,${y.toFixed(1)}px,${(-Math.abs(c) * 26).toFixed(1)}px) rotateX(${(-c * 5).toFixed(2)}deg)`;
-    { const z = 200 + (k <= nk ? k : 2 * nk - k);                     // центральная сверху, следующие уходят под неё
+    { const z = s <= 0 ? 200 + k : (s < .97 ? 400 : 200 - k);          // следующая карточка выезжает поверх уходящей, в покое центральная над нижней
       if(el._z !== z){ el._z = z; el.style.zIndex = z; } }
   });
   if(near && near.g !== earHeroG){
@@ -4761,13 +4760,10 @@ earSheetListEl.addEventListener('click', e => {
   if(earDragFlag) return;
   const card = e.target.closest('.dk'); if(!card) return;
   const k = +card.dataset.k, dot = e.target.closest('.ear-dot');
-  if(Math.abs(k - DK.pos) > .4){ earDeckTo(k); return; }
-  if(dot){ earGo(+dot.dataset.l, +dot.dataset.m); closeSheet(); }
-});
-$e('earPick').addEventListener('click', () => {
-  const k = earNearestCard(DK.pos), it = DK.items[k]; if(!it) return;
-  if(it.div){ if(k + 1 < DK.items.length) earDeckTo(k + 1); return; }
-  earGo(it.l, earMel); closeSheet();
+  const it = DK.items[k];
+  if(it.div){ if(k + 1 < DK.items.length) earDeckTo(k + 1); return; }            // зелёная карточка: к первой карточке уровня
+  if(dot){ earGo(+dot.dataset.l, +dot.dataset.m); closeSheet(); return; }       // точка: конкретная мелодия
+  earGo(it.l, earMel); closeSheet();                                             // тап по карточке сразу выбирает уровень
 });
 $e('earSheetClose').addEventListener('click', () => closeSheet());
 
