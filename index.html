@@ -1350,8 +1350,10 @@
   .song-screen.kb .ss-body{ padding-top:var(--s8); gap:var(--s8); }
   .song-screen.kb{ padding-bottom:var(--s8); }
   /* переключение просмотр ⇄ правка: новый режим проявляется с блюром */
-  @keyframes modeIn{ from{ opacity:0; filter:blur(10px); transform:scale(.985); } to{ opacity:1; filter:blur(0); transform:none; } }
-  .song-screen.sw .ss-input, .song-screen.sw .ss-chips, .song-screen.sw .ss-tools, .song-screen.sw .ss-ed, .song-screen.sw .ss-title, .song-screen.sw .ss-dgrow, .song-screen.sw .song-view, .song-screen.sw .ss-play, .song-screen.sw .ss-del{ animation:modeIn .34s var(--ease) both; }
+  @keyframes modeFade{ from{ opacity:0; } to{ opacity:1; } }
+  @keyframes modeBlur{ from{ opacity:0; filter:blur(10px); } to{ opacity:1; filter:blur(0); } }
+  .song-screen.sw .ss-input, .song-screen.sw .ss-chips, .song-screen.sw .ss-tools, .song-screen.sw .ss-ed{ animation:modeFade .26s ease-out both; }
+  .song-screen.sw .ss-title, .song-screen.sw .ss-dgrow, .song-screen.sw .song-view, .song-screen.sw .ss-play{ animation:modeBlur .34s var(--ease) both; }
   @media (prefers-reduced-motion:reduce){ .song-screen.sw *{ animation:none !important; } }
   .ss-tools{ display:none; flex:0 0 auto; justify-content:flex-end; gap:var(--s8); }
   .song-screen[data-mode="edit"] .ss-card{ flex-direction:column; gap:var(--s12); }
@@ -1873,7 +1875,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 151</i>
+        <i id="bkVer">Версия 152</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3675,7 +3677,7 @@ function songPick(name){
 }
 function songRenderScreen(){
   const x = songNow(); if(!x) return;
-  const scr = $g('songScreen'); scr.dataset.mode = songMode;
+  const scr = $g('songScreen'); scr.dataset.mode = songMode; if(songMode !== 'edit') scr.classList.remove('kb');
   $g('songMode').textContent = songMode === 'edit' ? 'Готово' : 'Править';
   $g('songTitleView').textContent = x.title || 'Без названия';
   if(songMode === 'play'){
@@ -3763,7 +3765,7 @@ function songOpenScreen(id, mode){
 function songCloseScreen(){
   $g('songScreen').classList.remove('tone-open');
   { const y = songNow(); if(y && !(y.title || '').trim() && !(y.text || '').trim() && !songResume){ songs = songs.filter(z => z !== y); songsSave(); songCur = null; } }
-  songScrollStop(); songOpen = false; $g('songScreen').classList.remove('open'); $g('songScreen').setAttribute('aria-hidden', 'true');
+  songScrollStop(); songOpen = false; $g('songScreen').classList.remove('kb', 'sw'); $g('songScreen').classList.remove('open'); $g('songScreen').setAttribute('aria-hidden', 'true');
   document.documentElement.classList.remove('sheet-lock'); try{ document.activeElement.blur(); }catch(e){}
   const b = $g('songDel'); b.classList.remove('armed'); b.textContent = 'Удалить песню';
   songsList();
@@ -3913,9 +3915,12 @@ $g('songAdd').addEventListener('click', () => {
 $g('songBack').addEventListener('click', () => { songResume = null; songCloseScreen(); });
 $g('songMode').addEventListener('click', () => {
   songScrollStop(); songMode = songMode === 'edit' ? 'play' : 'edit';
-  { const sc = $g('songScreen'); sc.classList.remove('sw'); void sc.offsetWidth; sc.classList.add('sw'); clearTimeout(songSwT); songSwT = setTimeout(() => sc.classList.remove('sw'), 450); }
-  const x = songNow(); if(songMode === 'edit'){ $g('songTitle').value = x.title; $g('songText').value = x.text; }
-  songRenderScreen(); if(songMode === 'edit') setTimeout(() => $g('songText').focus(), 50); else { try{ document.activeElement.blur(); }catch(e){} $g('songView').scrollTop = 0; }
+  const x = songNow(), sc = $g('songScreen'), t = $g('songText');
+  if(songMode === 'edit'){ $g('songTitle').value = x.title; t.value = x.text; }
+  sc.classList.remove('sw'); void sc.offsetWidth; sc.classList.add('sw'); clearTimeout(songSwT); songSwT = setTimeout(() => sc.classList.remove('sw'), 450);
+  songRenderScreen();
+  if(songMode === 'edit'){ try{ t.focus({preventScroll:true}); }catch(e){ t.focus(); } t.setSelectionRange(0, 0); t.scrollTop = 0; }
+  else { try{ document.activeElement.blur(); }catch(e){} sc.classList.remove('kb'); $g('songView').scrollTop = 0; }
 });
 function songTyped(){
   const x = songNow(); if(!x) return;
