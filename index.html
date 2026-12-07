@@ -1664,6 +1664,135 @@ body{ font-family:var(--sf); }
 .tone-sheet .sl-wrap{ height:24px; }
 .tone-reset{ align-self:stretch !important; margin:0 30px 40px !important; height:44px !important; border-radius:22px !important; background:#fff !important; color:#1a1a1b !important; font:700 16px var(--sf) !important; }
 .ss-fab #songScroll{ order:3; } .ss-fab #songEditBtn{ order:1; } .ss-fab #songCtl{ order:2; }
+/* ---- общая оболочка: шапка на чёрном, нижняя плашка #141415, док по центру ---- */
+:root{ --hp:env(safe-area-inset-top, 0px); --dockH:calc(48px + 40px + var(--dock-extra, 0px)); }
+html, body{ background:#000; }
+.wrap{ margin:0 !important; width:100% !important; max-width:none !important; padding:0 30px !important; min-height:100dvh; display:flex; flex-direction:column; box-sizing:border-box; position:relative; }
+.wrap::before, .wrap::after{ display:none !important; }
+.topbar{ position:absolute !important; top:calc(var(--hp) + 16px); right:30px; width:auto !important; height:44px; margin:0 !important; padding:0 !important; z-index:6; }
+.topbar-tools{ gap:8px !important; align-items:center; }
+.topbar .ctrl-btn, .topbar .sound-toggle{ width:44px !important; height:44px !important; border-radius:30px !important; background:transparent !important; color:#fff; }
+.topbar #openSettings{ background:var(--glass) !important; -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12); }
+.topbar .ctrl-btn svg{ width:22px; height:22px; }
+.section{ flex:1 1 auto; display:flex; flex-direction:column; min-height:0; }
+.section.is-hidden{ display:none; }
+/* заголовок экрана */
+.hdr-tempo, .ear-hdr{ flex-wrap:wrap !important; height:auto !important; margin:0 !important; padding-top:calc(var(--hp) + 16px); row-gap:12px; align-items:center; }
+.hdr-title{ flex:0 0 100%; height:44px; font:700 35.2px/44px var(--sf) !important; letter-spacing:-.01em; color:#fff; }
+.hdr-tempo .bpm-unit{ display:none; }
+.hdr-tempo input[type=range]{ flex:1 1 0; }
+.hdr-tempo > b{ flex:0 0 auto; }
+.tabs-row{ height:auto !important; margin:18px -30px 0 !important; padding:0 30px 30px !important; border-bottom:1px solid var(--hair); gap:4px !important; overflow-x:auto; align-items:center; }
+.scale-tab, .position-tab{ height:44px !important; min-width:44px; padding:0 16px !important; border-radius:22px !important; background:transparent !important; color:#fff !important; font:700 16px var(--sf) !important; display:inline-flex; align-items:center; justify-content:center; box-shadow:none; }
+.scale-tab.active, .position-tab.active{ background:var(--glass) !important; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12) !important; }
+/* гриф без карточки */
+.board-card{ background:transparent !important; padding:20px 0 24px !important; border-radius:0 !important; min-height:0 !important; flex:1 1 auto !important; }
+.board-card .now{ padding:0; min-height:0 !important; order:-1; position:relative; }
+.board-card .step-desc{ font:700 14px var(--sf) !important; color:#fff !important; }
+.board-card .step-desc::after{ content:''; display:inline-block; width:7px; height:7px; margin:0 0 3px 8px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) scale(.8); }
+.board-card .step-count{ font:400 14px var(--sf) !important; color:var(--grey) !important; }
+.card-note{ display:none !important; }
+.pat-sel{ position:absolute; left:0; top:0; width:70%; height:30px; opacity:0; z-index:2; font-size:16px; }
+/* нижняя плашка с кнопками */
+.player{ margin:0 -30px !important; padding:20px 30px calc(var(--dockH) + 12px) !important; background:var(--bar); border:0 !important; border-top:0 !important; flex:0 0 auto; }
+.board-card ~ .player{ margin-top:auto !important; }
+.controls{ padding:0 !important; width:100%; justify-content:space-between; }
+.controls .ctrl-btn{ color:#fff; }
+.controls .ctrl-btn.skip:disabled, .controls .ctrl-btn:disabled{ opacity:.35; }
+/* док */
+.dock{ background:transparent !important; height:auto !important; padding:0 30px calc(40px + var(--dock-extra, 0px)) !important; justify-content:center !important; pointer-events:none; max-width:none !important; }
+.dock > *{ pointer-events:auto; }
+.dock-slot{ display:none !important; }
+.dock .seg{ width:172px !important; background:#1c1c1e !important; }
+.wrap{ padding-bottom:0 !important; }
+/* ---- общее: линия шапки теперь border-bottom ---- */
+body{ padding:0 !important; }
+#sec-scales .tabs-row::after, #sec-ear .ear-top::after, #sec-chords > .chord-fit::after{ display:none !important; }
+#sec-scales .tabs-row, #sec-ear .ear-top, #sec-chords > .chord-fit{ margin:18px -30px 0 !important; padding:0 30px 30px !important; height:auto !important; min-height:0 !important; box-sizing:border-box !important; border-bottom:1px solid var(--hair); }
+.player{ margin:0 -30px !important; }
+#sec-scales > .player, #sec-ear > .ear-player{ margin:auto -30px 0 !important; padding:20px 30px calc(var(--dockH) + 12px) !important; background:var(--bar) !important; }
+.board-card .player, .ear-card > .player{ margin:0 !important; padding:0 !important; background:transparent !important; }
+/* ---- Слух ---- */
+.ear-hdr{ padding-top:calc(var(--hp) + 16px); }
+.ear-hdr .hdr-track{ flex:1 1 0 !important; height:10px; }
+.ear-hdr .ear-levelbtn{ position:absolute !important; opacity:0; pointer-events:none; }
+#sec-ear .ear-top{ gap:8px !important; display:flex !important; align-items:center; overflow-x:auto; }
+#earMark{ flex:0 0 44px; width:44px !important; height:44px !important; border-radius:30px !important; background:var(--glass) !important; color:#fff; }
+#earMark[aria-pressed="true"]{ background:rgba(143,225,0,.5) !important; }
+#sec-ear #earMelodies{ display:flex !important; gap:4px !important; margin:0 !important; padding:0 !important; overflow:visible !important; -webkit-mask-image:none !important; mask-image:none !important; }
+#sec-ear .scale-tab{ height:44px !important; }
+.ear-card{ background:transparent !important; padding:20px 0 24px !important; border-radius:0 !important; position:relative; min-height:0 !important; flex:1 1 auto !important; }
+.ear-cap{ font:700 14px var(--sf); color:#fff; display:flex; align-items:center; position:relative; min-height:44px; padding-right:150px; }
+.ear-cap .ear-r{ position:absolute; right:0; top:50%; transform:translateY(-50%); font:400 14px var(--sf); color:var(--grey); }
+.ear-cap .ear-stars{ display:none; }
+.ear-tools-row{ position:absolute; top:20px; right:58px; gap:8px !important; z-index:3; }
+.ear-tools-row .ctrl-btn{ width:44px !important; height:44px !important; border-radius:30px !important; background:var(--glass) !important; }
+#earLoop{ display:none !important; }
+.ear-slotsrow .ear-next, #earReveal{ width:44px; height:44px !important; border-radius:30px !important; background:var(--glass) !important; padding:0 !important; }
+/* ---- Аккорды ---- */
+#sec-chords > .chord-top{ height:auto !important; padding-top:calc(var(--hp) + 16px); align-items:center !important; gap:16px !important; min-height:44px; margin:0 !important; }
+#sec-chords .chord-name{ font:700 35.2px/44px var(--sf) !important; color:#fff; }
+#sec-chords .chord-notes, #sec-chords .chord-sub{ font:700 14px var(--sf) !important; color:var(--grey) !important; }
+#sec-chords > .chord-fit{ display:flex !important; align-items:center; gap:4px; overflow-x:auto; }
+#sec-chords > .chord-fit:has(.fit-text:empty){ display:flex !important; }
+#sec-chords .chord-fit .fit-text{ display:none; }
+#sec-chords .chord-fit .chip, #sec-chords .chord-fit button{ height:44px !important; min-height:44px; padding:0 16px; border-radius:22px; background:transparent !important; color:#fff !important; font:700 16px var(--sf) !important; border:none; }
+#sec-chords .chord-fit .chip.active, #sec-chords .chord-fit .chip.on{ background:var(--glass) !important; }
+#sec-chords .chord-fit #openLib{ flex:0 0 44px; width:44px; height:44px; padding:0; margin-left:auto; border-radius:30px; background:transparent !important; color:#fff; display:inline-flex; align-items:center; justify-content:center; }
+#sec-chords > .chord-stage{ height:auto !important; flex:1 1 auto !important; padding:20px 0 0; gap:16px !important; }
+.chord-boardcard{ background:transparent !important; padding:0 !important; border-radius:0 !important; }
+.chord-col{ flex:0 0 47px !important; width:47px !important; justify-content:flex-start !important; gap:16px; }
+.col-modes{ background:var(--glass); border-radius:100px; padding:4px; gap:4px !important; width:47px; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12); }
+.col-modes .alt-chip{ width:100% !important; height:36px !important; min-height:0 !important; border:none !important; background:transparent !important; font:500 13.3px var(--sf) !important; border-radius:100px !important; padding:0 !important; }
+.col-modes .alt-chip.active{ background:#1e1e1f !important; font-weight:700 !important; }
+.col-step{ display:none; }
+.col-tools{ gap:16px !important; }
+.col-tools .ctrl-btn{ background:transparent !important; width:44px; height:44px; }
+#sec-chords > .chord-alt{ margin:auto -30px 0 !important; padding:20px 40px 0 30px !important; background:var(--bar); flex:0 0 auto; display:flex; flex-direction:column; gap:6px; }
+#sec-chords > .chord-alt.song-set{ margin:0 -30px !important; padding:6px 40px calc(var(--dockH) + 12px) 30px !important; flex:0 0 auto; }
+#sec-chords > .chord-alt:empty{ display:none; }
+#sec-chords .chord-alt{ font:700 14px var(--sf); color:var(--grey); }
+#sec-chords .chord-alt .alt-chip{ height:44px; min-height:44px; padding:0 16px; border-radius:22px; background:transparent !important; color:#fff !important; font:700 16px var(--sf) !important; border:none; }
+#sec-chords .chord-alt .alt-chip.active{ background:var(--glass) !important; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12); }
+body.chords-mode .chord-fab, .chord-fab{ position:fixed; right:40px; bottom:calc(40px + var(--dock-extra, 0px)); z-index:21; display:none; }
+body.chords-mode .chord-fab{ display:inline-flex; }
+/* ---- Песни: список ---- */
+#sec-songs .ear-hdr{ padding-top:calc(var(--hp) + 16px); }
+#sec-songs .hdr-title{ flex:0 0 auto; }
+.songs-state{ margin:0 0 0 10px !important; font:700 35.2px/44px var(--sf) !important; color:rgba(255,255,255,.3) !important; }
+.songs-hdr{ flex-wrap:nowrap !important; row-gap:0; }
+.songs-search{ margin:18px 0 30px !important; background:var(--bar) !important; border-radius:22px !important; justify-content:center; }
+.song-list{ margin:0 -30px !important; padding:25px 30px !important; height:auto !important; flex:1 1 auto; background:rgba(28,28,30,.7); gap:20px !important; }
+.song-row{ background:transparent !important; border-radius:0 !important; padding:0 0 20px !important; min-height:0 !important; border-bottom:1px solid #333; }
+.song-row b{ font:700 16px var(--sf) !important; }
+.song-row i{ font:400 15px var(--sf) !important; }
+.song-row button{ display:none; }
+.song-row:last-child{ border-bottom:none; }
+.topbar #songAdd{ display:none; }
+body.songs-mode .topbar #songAdd{ display:inline-flex; width:44px; height:44px; border-radius:30px; background:transparent !important; color:#fff !important; flex:0 0 44px !important; }
+body.songs-mode .topbar #songAdd svg{ width:22px; height:22px; }
+/* ---- правки ---- */
+#sec-chords .chord-fit .fit-text{ display:contents !important; }
+#sec-chords > .chord-top{ order:1; } #sec-chords > .chord-fit{ order:2; } #sec-chords > .chord-stage{ order:3; } #sec-chords > .chord-alt{ order:4; } #sec-chords > .chord-alt.song-set{ order:5; }
+.board-card .step-desc::after{ display:none; }
+#sec-scales .board-card .step-desc::after{ display:inline-block; }
+#earTitle::after{ content:''; display:inline-block; width:7px; height:7px; margin:0 0 3px 8px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) scale(.8); }
+.ear-card > .player .now .ear-status{ text-align:left !important; font:400 14px var(--sf) !important; color:var(--grey) !important; }
+body.songs-mode .topbar #songAdd{ border:none !important; box-shadow:none !important; }
+#sec-scales .board-card svg#board, #sec-ear .ear-bw svg{ width:100%; height:auto; }
+#sec-chords .fit-chip{ height:44px !important; min-height:44px; padding:0 16px !important; min-width:44px; border-radius:22px !important; background:transparent !important; color:#fff !important; font:700 16px var(--sf) !important; border:none !important; flex:0 0 auto; }
+#sec-chords .fit-chip.active{ background:var(--glass) !important; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12); }
+#sec-chords > .chord-fit .fit-text{ display:flex !important; gap:4px; flex:1 1 auto; min-width:0; overflow-x:auto; }
+#sec-chords > .chord-alt{ flex-direction:row !important; flex-wrap:wrap; align-items:center; height:auto !important; flex-shrink:0 !important; gap:0 !important; overflow:visible !important; -webkit-mask-image:none !important; mask-image:none !important; }
+#sec-chords .chord-alt .alt-label{ flex:0 0 92px; margin-right:8px; font:700 14px var(--sf); color:var(--grey); }
+#sec-chords .chord-alt .song-gap{ flex:0 0 100%; height:6px; }
+#sec-chords .chord-alt .alt-chip{ padding:0 14px; }
+#sec-chords{ gap:0 !important; }
+#sec-chords > #chordAlt{ flex-wrap:nowrap !important; }
+#sec-chords > .chord-alt.song-set{ margin-top:0 !important; padding-top:6px !important; }
+#sec-chords .chord-alt .alt-label{ flex-basis:84px; margin-right:6px; }
+#sec-chords .chord-alt .alt-chip{ padding:0 11px !important; font-size:15px !important; }
+.ss-mini{ margin-top:0 !important; height:60px; padding-top:6px !important; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1699,7 +1828,7 @@ body{ font-family:var(--sf); }
       <span class="name" id="scaleName"></span>
       <span class="count" id="orientationLabel"></span>
     </div>
-      <div class="now">
+      <div class="now"><select class="pat-sel" id="patternSelect" aria-label="Как играть эти ноты"></select>
         <div class="step-desc" id="stepDesc"></div>
         <div class="step-count" id="stepCount"></div>
       </div>
@@ -1824,7 +1953,6 @@ body{ font-family:var(--sf); }
     <button data-section="songs" title="Песни" aria-label="Песни"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></button>
   </nav>
     <div class="dock-slot dock-scales">
-    <select id="patternSelect" aria-label="Как играть эти ноты"></select>
     </div>
     <div class="dock-slot dock-ear">
       <button class="dock-key" id="dockKey"></button>
@@ -1969,7 +2097,7 @@ body{ font-family:var(--sf); }
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 156</i>
+        <i id="bkVer">Версия 157 · редизайн</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3754,7 +3882,7 @@ function songChords(text){
 function songsList(){
   const q = songFilter.trim().toLowerCase();
   const list = songs.filter(x => !q || (x.title || 'Без названия').toLowerCase().includes(q));
-  $g('songCount').textContent = songs.length ? songs.length + ' ' + (songs.length % 10 === 1 && songs.length !== 11 ? 'песня' : (songs.length % 10 >= 2 && songs.length % 10 <= 4 && (songs.length < 12 || songs.length > 14) ? 'песни' : 'песен')) : '';
+  $g('songCount').textContent = songs.length ? '• ' + songs.length : '';
   $g('songEmpty').hidden = songs.length > 0; $g('songList').hidden = songs.length === 0;
   $g('songList').innerHTML = list.map(x => {
     const ch = songChords(x.text).slice(0, 6).join(' · ');
@@ -4957,6 +5085,16 @@ renderChords();
     [...t].forEach((c, i) => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = c; el.appendChild(s); });
     busy = false;
   }).observe(el, {childList:true, characterData:true, subtree:true});
+})();
+
+// ===== редизайн: перенос управляющих элементов на новые места =====
+(function(){
+  const g = id => document.getElementById(id);
+  const lib = g('openLib'), fit = g('chordFit') && g('chordFit').parentElement; if(lib && fit) fit.appendChild(lib);
+  const st = g('chordStrum'); if(st){ st.classList.add('chord-fab'); document.body.appendChild(st); }
+  const add = g('songAdd'), tools = document.querySelector('.topbar-tools'); if(add && tools){ tools.insertBefore(add, tools.firstChild); add.classList.remove('bar-play'); }
+  const loop = g('earLoop'), ctr = document.querySelector('.ear-player .controls'), key = g('earKey'); if(key){ key.style.display = 'none'; }
+  const lv = g('earLevelBtn'), cap = document.querySelector('.ear-cap'); if(lv && cap){ lv.style.cssText = 'position:absolute;left:0;top:0;width:70%;height:100%;opacity:0;margin:0;'; cap.appendChild(lv); }
 })();
 </script>
 </body>
