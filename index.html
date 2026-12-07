@@ -1807,6 +1807,8 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
 /* Song custom scrollbar is not in Figma: invisible unless dragged */
 .sv-bar i{ opacity:0; }
 .sv-bar.drag i{ opacity:1; }
+
+.songs-search svg{ margin:0 2px !important; flex:0 0 20px !important; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -2743,8 +2745,8 @@ function renderBoard(){
 
   fretLines.forEach(f => {
     const x = xForFretLine(f);
-    svgParts.push(`<line x1="${x + (f === fretLines[0] ? 0.5*U : 0)}" y1="${marginTop}" x2="${x + (f === fretLines[0] ? 0.5*U : 0)}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
-    if(f !== fretLines[0] && f !== fretLines[fretLines.length-1]) svgParts.push(`<line x1="${x + 1*U}" y1="${marginTop}" x2="${x + 1*U}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
+    svgParts.push(`<line x1="${x + (f === fretLines[0] ? 0.5*U : (f === fretLines[fretLines.length-1] ? 0 : -0.5*U))}" y1="${marginTop}" x2="${x + (f === fretLines[0] ? 0.5*U : (f === fretLines[fretLines.length-1] ? 0 : -0.5*U))}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
+    if(f !== fretLines[0] && f !== fretLines[fretLines.length-1]) svgParts.push(`<line x1="${x + 0.5*U}" y1="${marginTop}" x2="${x + 0.5*U}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
   });
   const usedFrets = [...new Set([...frets, ...fretLines.filter(f => f > 0 && f !== fretLines[0])])];
   usedFrets.forEach(f => {
