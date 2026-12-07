@@ -1439,25 +1439,26 @@ body.songs-mode .topbar #songAdd{ display:inline-flex; background:transparent; c
 .hd-chords .chord-line{ flex:0 0 44px; display:flex; align-items:center; gap:16px; min-width:0; padding-right:112px; overflow:hidden; }
 .chord-name{ font:700 35.2px/44px var(--sf); color:#fff; letter-spacing:-.01em; white-space:nowrap; }
 .chord-notes, .chord-sub{ font:700 14px var(--sf); color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
-.hd-chords .hd-tabs{ flex:0 0 44px; height:44px; margin-top:4px; align-items:center; }
-.hd-chords .fit-text{ display:flex; flex-wrap:nowrap; gap:4px; align-items:center; }
-.hd-chords .fit-chip{ height:44px; min-height:44px; padding:0 14px; }
-.hd-chords #openLib{ flex:0 0 44px; align-self:center; margin-left:auto; }
-.chord-stage{ flex-direction:row; gap:16px; padding-top:20px; }
+.hd-chords .hd-tabs{ flex:0 0 81px; height:81px; margin-top:12px; align-items:flex-start; }
+.hd-chords .fit-text{ display:flex; flex:1 1 auto; min-width:0; flex-wrap:nowrap; gap:4px; align-items:flex-start; padding-top:2px; overflow-x:auto; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); }
+.hd-chords .fit-chip{ height:79px; min-height:79px; padding:0 16px; border-radius:30px; }
+.hd-chords #openLib{ flex:0 0 44px; margin-top:18.5px; margin-left:0; }
+.chord-stage{ flex-direction:row; gap:16px; padding-top:20px; height:360px; }
 .chord-boardcard{ flex:1 1 0; min-width:0; display:flex; align-items:flex-start; justify-content:center; padding-top:4px; }
-.chord-boardcard{ height:250px; } .chord-boardcard svg{ width:100%; height:100%; display:block; overflow:visible; }
-.chord-col{ flex:0 0 47px; width:47px; display:flex; flex-direction:column; gap:16px; align-items:center; }
+.chord-boardcard{ height:310px; max-width:270px; } .chord-boardcard svg{ width:100%; height:100%; display:block; overflow:visible; }
+.chord-col{ flex:0 0 56px; width:56px; display:flex; flex-direction:column; gap:25.5px; align-items:center; }
 .col-modes{ width:47px; padding:4px; box-sizing:border-box; border-radius:100px; display:flex; flex-direction:column; gap:4px; background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), rgba(28,28,30,.55); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 .5px rgba(255,255,255,.16); }
 .col-modes .alt-chip{ width:100%; min-width:0; height:36px; padding:0; border-radius:100px; font:500 13.3px var(--sf); letter-spacing:-.08px; background:transparent; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
 .col-modes .alt-chip.active{ background:#1e1e1f; font-weight:600; box-shadow:0 2px 10px rgba(0,0,0,.06); }
 .col-step{ display:none; }
 .col-tools{ display:flex; flex-direction:column; gap:16px; }
-.band-chords{ display:flex; flex-direction:column; gap:6px; padding:20px 40px calc(118px + var(--dock-extra)) 30px; }
+.chord-col .chord-fab{ position:static; display:inline-flex; }
+.band-chords{ display:flex; flex-direction:column; gap:6px; padding:20px 20px calc(118px + var(--dock-extra)) 30px; }
 .chord-alt{ display:flex; flex-wrap:nowrap; align-items:center; row-gap:6px; }
 .chord-alt:empty{ display:none; }
 .chord-alt .alt-label{ flex:0 0 92px; margin-right:8px; font:700 14px var(--sf); color:#8e8e93; white-space:nowrap; }
 .chord-alt .song-gap{ flex:0 0 100%; height:0; }
-.chord-alt .alt-chip{ padding:0 10px; font-size:15px; }
+.chord-alt .alt-chip{ padding:0 16px; font-size:16px; }
 .chord-alt.song-set{ flex-wrap:wrap; }
 #chordAlt, #songSet{ min-height:44px; }
 .chord-fab{ position:fixed; z-index:21; right:40px; bottom:calc(40px + var(--dock-extra)); display:none; }
@@ -1525,6 +1526,10 @@ body.chords-mode .chord-fab{ display:inline-flex; }
 .seg button.active{ background:#48484a; color:#fff; }
 button:active:not(:disabled){ opacity:.85; }
 .hd-chords #openLib{ width:44px; height:44px; padding:0; border:none; border-radius:22px; color:#fff; display:inline-flex; align-items:center; justify-content:center; background:rgba(28,28,30,.6); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+.chord-col #chordFlip, .col-tools #chordFlip{ display:none; }
+.chord-stage{ flex:0 0 360px; }
+.chord-alt .alt-chip{ padding:0 14px; font-size:15px; }
+body.chords-mode, body.ear-mode, body.songs-mode{ padding:0 !important; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1572,7 +1577,7 @@ button:active:not(:disabled){ opacity:.85; }
     <div class="hd hd-chords">
       <div class="chord-line"><div class="chord-name" id="chordName">—</div><div class="chord-notes" id="chordMeta"></div><div class="chord-sub" id="chordSub"></div></div>
       <div class="hd-tabs"><span class="fit-text" id="chordFit"></span><button class="lib-open" id="openLib">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="24" fill="currentColor"><path d="M6 3h11.5A1.5 1.5 0 0 1 19 4.5V19H7.2a1.7 1.7 0 0 0 0 3.4H19V21H7.2a.2.2 0 0 1 0-.4H19.5a.5.5 0 0 0 .5-.5V4.5A3 3 0 0 0 17 1.5H6A3 3 0 0 0 3 4.5v14A3.5 3.5 0 0 0 6.5 22H7v-1.5h-.5A2 2 0 0 1 4.5 18.5v-14A1.500 1.500 0 0 1 6 3z" transform="translate(0 0)"/></svg>
         
       </button></div>
     </div>
@@ -1595,6 +1600,9 @@ button:active:not(:disabled){ opacity:.85; }
         </button><button class="ctrl-btn" id="chordClear" title="Сбросить">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
         </button></div>
+        <button class="bar-play chord-fab" id="chordStrum" title="Сыграть аккорд">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
       </div>
     </div>
     <div class="band band-chords"><div class="chord-alt" id="chordAlt"></div><div class="chord-alt song-set" id="songSet"></div></div>
@@ -1636,9 +1644,6 @@ button:active:not(:disabled){ opacity:.85; }
     <button data-section="chords" title="Аккорды" aria-label="Аккорды"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 3v18M12 3v18M18 3v18M6 3h12M6 9h12M6 15h12"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="2.4" fill="currentColor" stroke="none"/><circle cx="6" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg></button>
     <button data-section="songs" title="Песни" aria-label="Песни"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></button>
   </nav></div>
-  <button class="bar-play chord-fab" id="chordStrum" title="Сыграть аккорд">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </button>
   <div class="nv-hidden"><button class="dock-key" id="dockKey"></button><span class="name" id="scaleName"></span><span class="count" id="orientationLabel"></span><div class="card-note" id="cardNote"></div><div class="pattern-note" id="patternNote"></div></div>
 </div>
 
@@ -2432,7 +2437,7 @@ function renderBoard(){
   for(let f = minFret; f <= maxFret; f++) fretLines.push(f);
 
   const marginLeft = hasOpen ? 82 : 44, marginRight = 10, marginTop = 24, marginBottom = 44;
-  const width = 440, height = 266;
+  const width = 440, height = 345;
   const U = width / (svg.clientWidth || 310);   // единиц viewBox в одном пикселе: толщины и кегли как в Figma
   const boardW = width - marginLeft - marginRight;
   const boardH = height - marginTop - marginBottom;
@@ -2521,6 +2526,7 @@ function renderStatus(){
     : scale.name;
   orientationLabelEl.textContent = 'сверху: ' + (flipped ? '6-я струна' : '1-я струна');
   stepCountEl.textContent = `${currentStep}/${total}`;
+  { const pt = document.getElementById('posTicks'); if(pt){ if(pt.children.length !== total){ pt.innerHTML = '<i></i>'.repeat(total); } for(let q=0;q<pt.children.length;q++) pt.children[q].className = (q === currentStep-1) ? 'on' : ''; } }
   if(note){
     stepDescEl.textContent = `Струна ${note.string} · лад ${note.fret}`;
   }
@@ -4310,6 +4316,7 @@ function earRender(){
   { const lb = $e('earLevelBtn'), setN = 'abc'.indexOf(L.tabs) + 1;
     lb.innerHTML = (L.tabs ? '<i class="star">★</i> ' : '') + L.name + '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
     $e('earProg').style.width = (els.length ? Math.round(doneN / els.length * 100) : 0) + '%';
+    { const pn = document.getElementById('earProgN'); if(pn) pn.textContent = doneN + ' / ' + els.length; }
     { const dkb = $e('dockKey'), hasKey = !(EAR_MELODIES[earMel].fix && EAR_MELODIES[earMel].key === undefined);
       dkb.style.visibility = hasKey ? 'visible' : 'hidden'; dkb.innerHTML = '<span>Гамма ' + PC_NAMES[earTonic] + ' мажор</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'; }
     lb.title = lb.ariaLabel = (L.tabs ? 'Табы ' + setN : 'Уровень ' + (earLevel + 1)) + ' · ' + L.name + ' · выполнено ' + doneN + ' из ' + els.length + '. Открыть список уровней'; }
