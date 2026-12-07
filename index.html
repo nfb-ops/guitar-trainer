@@ -1784,6 +1784,25 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
 /* Figma has no scrollbar in the song view */
 #songView{ scrollbar-width:none; }
 #songView::-webkit-scrollbar{ display:none; }
+
+/* --- Round 5: Figma chevron, edit-mode FAB + settings, ear 7-tick wheel, misc --- */
+.card-info .step-desc::after, .ear-cap #earTitle::after{ content:''; display:inline-block; width:16px; height:16px; margin:0 0 0 8px; border:none; transform:none; vertical-align:middle; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M12 6L8 10L4 6' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center; }
+.hd-chords .hd-tabs{ -webkit-mask-image:none; mask-image:none; }
+.song-screen[data-mode="edit"] .ss-fab{ display:flex !important; }
+.song-screen[data-mode="edit"] .tone-sheet, .song-screen[data-mode="edit"] .tone-back{ display:block !important; }
+.tone-sheet{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+.note-num{ font-weight:700; }
+.song-screen[data-mode="edit"] .ss-chips button{ padding:0 16px; }
+.song-view .sc{ height:25px; line-height:25px; }
+.song-screen[data-mode="edit"] #songText, .song-screen[data-mode="edit"] #songHl{ line-height:25px !important; }
+.song-screen[data-mode="play"] .song-view #songBody, .song-view{ line-height:25px; }
+/* Ear: always 7 ticks, active in the centre; the 3 outer ticks on each side are drawn when there are no notes there */
+.ear-slots{ padding:0 !important; }
+.ear-slots::before, .ear-slots::after{ content:''; flex:0 0 calc(50% - 16px); height:44px; background-repeat:no-repeat; }
+.ear-slots::before{ background-image:linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 10px,2px 10px,2px 10px; background-position:right 15px center,right 47px center,right 79px center; }
+.ear-slots::after{ background-image:linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 10px,2px 10px,2px 10px; background-position:left 15px center,left 47px center,left 79px center; }
+.ear-slots:has(.ear-slot:first-child.cur)::before{ background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 14px,2px 10px,2px 10px; }
+.ear-slots:has(.ear-slot:last-child.cur)::after{ background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 14px,2px 10px,2px 10px; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -4545,7 +4564,7 @@ function earRender(){
   if(target) p.push(`<rect x="4" y="${yS(target.s) - rowH / 2}" width="${W - 8}" height="${rowH}" rx="10" fill="#fff" opacity=".13"/>`);
   earStrings.forEach(s => {
     const hot = target && target.s === s;
-    p.push(`<line x1="${nut}" y1="${yS(s)}" x2="${W - 4}" y2="${yS(s)}" stroke="${hot ? '#fff' : '#333'}" stroke-width="${hot ? 2*U : (s===6?3:1)*U}"/>`);
+    p.push(`<line x1="${nut}" y1="${yS(s)}" x2="${W}" y2="${yS(s)}" stroke="${hot ? '#fff' : '#333'}" stroke-width="${hot ? 2*U : (s===6?3:1)*U}"/>`);
     p.push(`<text x="${5*U}" y="${yS(s)}" class="string-label" text-anchor="middle" dominant-baseline="central" style="${hot ? 'fill:#fff;font-weight:800;' : ''}font-size:${14*U}px">${s}</text>`);
   });
   const yA = nS === 1 ? yS(earStrings[0]) - half - 2.8 : yS(earStrings[0]), yB = nS === 1 ? yS(earStrings[nS - 1]) + half - 2.8 : yS(earStrings[nS - 1]);
