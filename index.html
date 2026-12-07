@@ -1768,6 +1768,10 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
 #songAdd svg{ width:14px !important; height:14px !important; }
 .songs-search svg{ width:20px !important; height:20px !important; flex:0 0 20px !important; }
 .play-btn svg, #playBtn svg, #earListen svg{ width:26px !important; height:26px !important; }
+
+/* Songs title: Figma gap 10 between "Песни", "•", count */
+#sec-songs .scr-title{ gap:10px; }
+#sec-songs .scr-title #songCount{ display:flex; gap:10px; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -3814,7 +3818,7 @@ function songChords(text){
 function songsList(){
   const q = songFilter.trim().toLowerCase();
   const list = songs.filter(x => !q || (x.title || 'Без названия').toLowerCase().includes(q));
-  $g('songCount').textContent = songs.length ? '• ' + songs.length : '';
+  $g('songCount').innerHTML = songs.length ? '<span>•</span><span>' + songs.length + '</span>' : '';
   $g('songEmpty').hidden = songs.length > 0; $g('songList').hidden = songs.length === 0;
   $g('songList').innerHTML = list.map(x => {
     const ch = songChords(x.text).slice(0, 6).join(' · ');
