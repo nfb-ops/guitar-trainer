@@ -1916,7 +1916,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 154 · колода</i>
+        <i id="bkVer">Версия 155 · колода</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -4639,9 +4639,8 @@ function earDeckLayout(){
     const s = k - DK.pos, inWin = k >= w0 && k <= w1;
     if(inWin !== el._w){                                          // чужие карточки уходят за край ровно на свою высоту, без «выстрела»
       el._w = inWin;
-      const yy = s <= 0 ? Yc + kS * s : (s < 1 ? Yc + s * Hc : Yc + Hc + kS * (s - 1));
       el.inner.style.transitionDelay = (Math.min(Math.abs(k - nk), 6) * 24) + 'ms';
-      el.inner.style.transform = inWin ? 'translate3d(0,0,0)' : (k < w0 ? `translate3d(0,${(-(Math.max(yy, 0) + Hc + 24)).toFixed(0)}px,0)` : `translate3d(0,${(Math.max(H - yy, 0) + 24).toFixed(0)}px,0)`);
+      el.inner.style.transform = inWin ? 'translate3d(0,0,0)' : (k < w0 ? `translate3d(0,${(-(Yc + Hc + 24)).toFixed(0)}px,0)` : `translate3d(0,${(H - Yc - Hc + 30).toFixed(0)}px,0)`);   // сдвиг не зависит от позиции: чужой уровень не выглядывает снизу
       el.style.pointerEvents = inWin ? 'auto' : 'none';
     }
     if(!inWin && Math.abs(s) > 6){ if(el._far !== (s < 0 ? -1 : 1)){ el._far = s < 0 ? -1 : 1; el.style.transform = `translate3d(0,${s < 0 ? -2400 : 2400}px,0)`; } return; }
