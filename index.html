@@ -1730,6 +1730,12 @@ body.ear-mode .topbar .scales-q{ display:none; }
 #songHl .hc{ padding:3px 5px !important; }
 .ss-tools #songAuto, .song-screen .ss-tools #songAuto{ padding:0 !important; } .ss-tools svg{ flex:0 0 auto; }
 .song-screen.scrolled #songBack{ margin-top:3.4px; }
+
+/* --- Песни: список (по Figma) --- */
+.song-row b{ line-height:19px; }
+.song-row i{ line-height:18px; }
+body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:calc(var(--hp) + 786px); height:1px; background:#333; pointer-events:none; z-index:1; }
+.tone-sheet .ts-bar > span{ position:relative; top:2px; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
