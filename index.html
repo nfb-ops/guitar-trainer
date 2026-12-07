@@ -1587,6 +1587,10 @@
   #earSheet .sheet-title, #earSheet .ear-sheet-hint, #earSheet .ear-lv-t span, #earSheet .ear-lv-c, #earSheet .ear-dot, #earSheet .ear-lv-n, #earSheet .ear-grp h3 span:last-child{ font-weight:400 !important; }
   #earSheet .sheet-close, #earSheet .ear-grp h3, #earSheet .ear-grp h3 span:first-child, #earSheet .ear-lv-t b{ font-weight:700 !important; }
   #earSheet .ear-dot{ font-weight:400 !important; }
+  /* КОМПОНЕНТ «Play»: единственное место, где задан вид кнопки (.play-btn и .bar-play). Менять только здесь. */
+  :root{ --play-size:56px; }
+  .play-btn, .bar-play{ width:var(--play-size) !important; height:var(--play-size) !important; flex:0 0 var(--play-size) !important; border-radius:50% !important; background:var(--green) !important; color:#000 !important; border:none; padding:0; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+  .play-btn svg, .bar-play svg{ display:block; width:26px; height:26px; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1887,7 +1891,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 155</i>
+        <i id="bkVer">Версия 156</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
