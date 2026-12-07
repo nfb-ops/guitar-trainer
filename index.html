@@ -1646,6 +1646,17 @@ body.ear-mode .topbar .scales-q{ display:none; }
 .band:not(.band-chords) .controls > :nth-child(4){ left:259.5px; top:32px; width:52px; height:52px; }
 .band:not(.band-chords) .controls > :nth-child(5){ left:342px; top:36px; width:44px; height:44px; }
 .songs-search{ padding-left:32px; }
+/* точки-деления под слайдерами (Figma: 5 точек 4px, 18% белого) */
+.hdr-tempo .sl-wrap{ position:relative; }
+.hdr-tempo .sl-wrap::after, #sec-scales .hdr-tempo::after{ content:''; position:absolute; left:16px; top:calc(50% + 7px); width:279px; max-width:calc(100% - 32px); height:4px; pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,.18) 2px,transparent 2.5px),radial-gradient(circle,rgba(255,255,255,.18) 2px,transparent 2.5px),radial-gradient(circle,rgba(255,255,255,.18) 2px,transparent 2.5px),radial-gradient(circle,rgba(255,255,255,.18) 2px,transparent 2.5px),radial-gradient(circle,rgba(255,255,255,.18) 2px,transparent 2.5px);
+  background-size:4px 4px; background-repeat:no-repeat; background-position:0 0, 25% 0, 50% 0, 75% 0, 100% 0; }
+#sec-scales .hdr-tempo{ position:relative; }
+#sec-scales .hdr-tempo::after{ left:16px; top:calc(50% + 7px); }
+
+#earMark{ position:sticky; left:0; z-index:2; background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), linear-gradient(rgba(28,28,30,.55), rgba(28,28,30,.55)), #000; margin-right:8px; }
+#earMark[aria-pressed="true"]{ background:linear-gradient(rgba(143,225,0,.5), rgba(143,225,0,.5)), #000; }
+#earMelodies{ flex:0 0 auto; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -4447,7 +4458,7 @@ function earRender(){
   const els = earEl(earLevel), doneN = els.filter(m => earSave.done[dk(earLevel, m)]).length;
   [...earMelodiesEl.children].forEach((b, i) => { b.style.display = (L.tabs ? !!EAR_MELODIES[i].fix : els.includes(i)) ? '' : 'none'; b.classList.toggle('active', i === earMel); b.classList.toggle('done', !!earSave.done[dk(earLevel, i)]); });
   { const am = earMelodiesEl.children[earMel];
-    if(am) requestAnimationFrame(() => { const x = am.getBoundingClientRect().left - earMelodiesEl.getBoundingClientRect().left + earMelodiesEl.scrollLeft - 4; try{ earMelodiesEl.scrollTo({left:Math.max(0, x), behavior:'smooth'}); }catch(e){ earMelodiesEl.scrollLeft = x; } }); }
+    if(am) requestAnimationFrame(() => { const sc = earMelodiesEl.parentElement, x = am.getBoundingClientRect().left - sc.getBoundingClientRect().left + sc.scrollLeft - 52; try{ sc.scrollTo({left:Math.max(0, x), behavior:'smooth'}); }catch(e){ sc.scrollLeft = x; } }); }
   { const hide = !!EAR_MELODIES[earMel].fix; earKeyBtn.style.display = ''; earKeyBtn.style.visibility = hide ? 'hidden' : ''; earKeyBtn.style.pointerEvents = hide ? 'none' : ''; earKeyBtn.tabIndex = hide ? -1 : 0; earKeyBtn.setAttribute('aria-hidden', hide ? 'true' : 'false'); }
   { const lb = $e('earLevelBtn'), setN = 'abc'.indexOf(L.tabs) + 1;
     lb.innerHTML = (L.tabs ? '<i class="star">★</i> ' : '') + L.name + '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
