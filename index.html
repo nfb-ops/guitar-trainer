@@ -1763,7 +1763,7 @@
         </div>
       </div>
       <div class="ss-play">
-        <div class="hdr-tempo song-sp"><span class="hdr-title">Скорость</span><div class="sl-wrap"><input type="range" id="songSpeed" min="1" max="10" value="3" step="1" aria-label="Скорость прокрутки"></div><b id="songSpeedVal">3</b></div>
+        <div class="hdr-tempo song-sp"><span class="hdr-title">Скорость</span><div class="sl-wrap"><input type="range" id="songSpeed" min="1" max="20" value="8" step="1" aria-label="Скорость прокрутки"></div><b id="songSpeedVal">8</b></div>
         <div class="controls">
           <button class="ctrl-btn skip" id="songFsMinus" title="Мельче" aria-label="Мельче"><span class="aa">A<small>−</small></span></button>
           <button class="ctrl-btn skip" id="songSlow" title="Медленнее" aria-label="Скролл медленнее"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M11 5v14L2 12zM21 5v14l-9-7z"/></svg></button>
@@ -1867,7 +1867,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 146</i>
+        <i id="bkVer">Версия 147</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
@@ -3637,7 +3637,12 @@ function songsList(){
     return `<div class="song-row" data-id="${x.id}"><div class="sr-t"><b>${escH(x.title || 'Без названия')}</b><i>${escH(ch || 'Пока пусто')}</i></div><button data-edit="${x.id}" aria-label="Править"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>`;
   }).join('') || (songs.length ? '<div class="song-empty" style="margin-top:0"><span>Ничего не нашлось</span></div>' : '');
 }
-const SPEED_PX = [0, 14, 22, 32, 44, 58, 74, 94, 118, 148, 184];   // px/сек по уровням 1–10
+const SP_N = 20, SPEED_PX = [0].concat(Array.from({length:SP_N}, (_, i) => Math.round(3 * Math.pow(184 / 3, i / (SP_N - 1)))));   // px/сек по уровням 1–20: от 3 до 184
+const SP_OLD = [0, 14, 22, 32, 44, 58, 74, 94, 118, 148, 184];
+const spFromPx = px => { let b = 1; for(let i = 2; i <= SP_N; i++) if(Math.abs(SPEED_PX[i] - px) < Math.abs(SPEED_PX[b] - px)) b = i; return b; };
+const SP_DEF = spFromPx(22);
+// старые песни хранили скорость по шкале 1–10: переводим на новую шкалу с той же реальной скоростью
+songs.forEach(x => { if(x && x.spv !== 2){ if(x.sp) x.sp = spFromPx(SP_OLD[Math.max(1, Math.min(10, x.sp))]); x.spv = 2; } });
 function songHl(){
   const t = $g('songText'), h = $g('songHl');
   h.innerHTML = t.value.split('\n').map(ln => isChordLine(ln) ? ln.replace(/\S+/g, w => CH_RE.test(w) ? '<b class="hc">' + escH(w) + '</b>' : escH(w)) : escH(ln)).join('\n') + '\n';
@@ -3681,7 +3686,7 @@ function songRenderScreen(){
     $g('songDiagrams').innerHTML = songChords(x.text).map(w => trChord(w, d)).filter((w, i, a) => a.indexOf(w) === i).map(w => { const c = songChordObj(w); let svgS = ''; try{ svgS = c ? miniChordSvg(c) : ''; }catch(e){} return svgS ? `<div class="ss-dg" data-ch="${escH(w)}"><b>${escH(w)}</b>${svgS}</div>` : ''; }).join('');
     songToneUI(d);
     $g('songFsMinus').disabled = (x.fs || 15) <= 11; $g('songFsPlus').disabled = (x.fs || 15) >= 22;
-    const sp = x.sp || 3; $g('songSlow').disabled = sp <= 1; $g('songFast').disabled = sp >= 10;
+    const sp = x.sp || SP_DEF; $g('songSlow').disabled = sp <= 1; $g('songFast').disabled = sp >= SP_N;
     songSpeedUI(sp); requestAnimationFrame(songBarUpdate);
     $g('songScroll').innerHTML = songScrolling
       ? '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
@@ -3697,7 +3702,7 @@ function songChipsRender(){
 }
 let songAuto = null, songTouch = false, songToneRaf = 0;
 function songSpeedUI(sp){
-  const i = $g('songSpeed'); i.value = sp; i.style.setProperty('--p', ((sp - 1) / 9 * 100) + '%'); $g('songSpeedVal').textContent = sp + ' из 10';
+  const i = $g('songSpeed'); i.value = sp; i.style.setProperty('--p', ((sp - 1) / (SP_N - 1) * 100) + '%'); $g('songSpeedVal').textContent = sp + ' из ' + SP_N;
 }
 function songToneUI(d){
   const t = d ? (d > 0 ? '+' : '−') + Math.abs(d) : '0';
@@ -3724,7 +3729,7 @@ function songScrollRun(){
   let last = 0;
   const tick = t => {
     if(!songScrolling || !songAuto) return;
-    if(last){ const x = songNow(); const dt = Math.min(0.05, (t - last) / 1000); if(!songTouch) songAuto.d += SPEED_PX[(x && x.sp) || 3] * dt; const ie = v.firstElementChild; if(ie) ie.style.transform = 'translate3d(0,' + (-songAuto.d) + 'px,0)'; songBarUpdate();
+    if(last){ const x = songNow(); const dt = Math.min(0.05, (t - last) / 1000); if(!songTouch) songAuto.d += SPEED_PX[(x && x.sp) || SP_DEF] * dt; const ie = v.firstElementChild; if(ie) ie.style.transform = 'translate3d(0,' + (-songAuto.d) + 'px,0)'; songBarUpdate();
       if(v.scrollTop + songAuto.d >= v.scrollHeight - v.clientHeight - 0.5){ songScrollStop(); songRenderScreen(); return; } }
     last = t; songRaf = requestAnimationFrame(tick);
   };
@@ -3962,7 +3967,7 @@ function bindSlider(inp){
   w.addEventListener('pointerup', end); w.addEventListener('pointercancel', end);
 }
 bindSlider($g('songSpeed')); bindSlider($g('toneSlider'));
-$g('songSpeed').addEventListener('input', e => { const x = songNow(); if(!x) return; x.sp = +e.target.value; songSpeedUI(x.sp); $g('songSlow').disabled = x.sp <= 1; $g('songFast').disabled = x.sp >= 10; });
+$g('songSpeed').addEventListener('input', e => { const x = songNow(); if(!x) return; x.sp = +e.target.value; x.spv = 2; songSpeedUI(x.sp); $g('songSlow').disabled = x.sp <= 1; $g('songFast').disabled = x.sp >= SP_N; });
 $g('songSpeed').addEventListener('change', songsSave);
 $g('toneSlider').addEventListener('input', e => { const x = songNow(); if(!x) return; x.tr = +e.target.value; cancelAnimationFrame(songToneRaf); songToneRaf = requestAnimationFrame(songRenderScreen); });
 $g('toneSlider').addEventListener('change', songsSave);
@@ -3973,8 +3978,8 @@ $g('songTrUp').addEventListener('click', () => songStep('tr', 1, -11, 11, 0));
 $g('songTrDown').addEventListener('click', () => songStep('tr', -1, -11, 11, 0));
 $g('songFsPlus').addEventListener('click', () => songStep('fs', 1, 11, 22, 15));
 $g('songFsMinus').addEventListener('click', () => songStep('fs', -1, 11, 22, 15));
-$g('songFast').addEventListener('click', () => songStep('sp', 1, 1, 10, 3));
-$g('songSlow').addEventListener('click', () => songStep('sp', -1, 1, 10, 3));
+$g('songFast').addEventListener('click', () => songStep('sp', 1, 1, SP_N, SP_DEF));
+$g('songSlow').addEventListener('click', () => songStep('sp', -1, 1, SP_N, SP_DEF));
 $g('songScroll').addEventListener('click', () => {
   if(songScrolling){ songScrollStop(); } else { songScrolling = true; const v = $g('songView'); if(v.scrollTop + v.clientHeight >= v.scrollHeight - 2) v.scrollTop = 0; songScrollRun(); }
   songRenderScreen();
