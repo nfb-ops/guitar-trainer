@@ -1772,6 +1772,18 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
 /* Songs title: Figma gap 10 between "Песни", "•", count */
 #sec-songs .scr-title{ gap:10px; }
 #sec-songs .scr-title #songCount{ display:flex; gap:10px; }
+
+/* Chords: right column sits 6px right of metadata in the Figma render (play 322-377) */
+.chord-col{ position:relative; left:6px; }
+
+/* Songs search: icon at x=124 (box 24), text at x=156, per Figma render */
+.songs-search{ justify-content:flex-start !important; padding-left:94px !important; }
+.songs-search svg{ width:20px !important; height:20px !important; flex:0 0 24px !important; margin:0 2px !important; box-sizing:content-box; padding:0 !important; }
+.songs-search input{ flex:0 1 160px !important; width:160px !important; }
+
+/* Figma has no scrollbar in the song view */
+#songView{ scrollbar-width:none; }
+#songView::-webkit-scrollbar{ display:none; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -2709,6 +2721,7 @@ function renderBoard(){
   fretLines.forEach(f => {
     const x = xForFretLine(f);
     svgParts.push(`<line x1="${x}" y1="${marginTop}" x2="${x}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
+    if(f !== fretLines[0] && f !== fretLines[fretLines.length-1]) svgParts.push(`<line x1="${x + 1*U}" y1="${marginTop}" x2="${x + 1*U}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
   });
   const usedFrets = [...new Set([...frets, ...fretLines.filter(f => f > 0 && f !== fretLines[0])])];
   usedFrets.forEach(f => {
@@ -3101,7 +3114,7 @@ function chordGeom(){
   if(isLandscape()){
     return {horiz:true,  W:780, H:300, crossStart:36, sp:46,  nut:86, fretLen:132, markerMain:46, dotR:17, openR:14};
   }
-  return   {horiz:false, W:270, H:310, crossStart:26, sp:47.6, nut:7, fretLen:54.6, markerMain:-2, dotR:14, openR:12};
+  return   {horiz:false, W:270, H:310, crossStart:26, sp:48.36, nut:7, fretLen:54.6, markerMain:-2, dotR:14, openR:12};
 }
 
 function renderChordBoard(){
@@ -3136,7 +3149,7 @@ function renderChordBoard(){
     const ext = 0;
     const pos = fA(k + 1 - off) + ((!g.horiz && isNut) ? 2 : 0);
     const a = XY(crossMin - ext, pos), b = XY(crossMax + ext, pos);
-    scroll.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${isNut?'#5e5e60':'#333'}" stroke-width="${isNut?(g.horiz?6:4):1}"/>`);
+    scroll.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${isNut?'#5e5e60':'#333'}" stroke-width="${isNut?(g.horiz?6:4):(g.horiz?1:2)}"/>`);
   }
   for(let f = Math.max(1, chordStart - 1); f <= chordStart + cols; f++){
     const mid = fA(f - off + 0.5);
@@ -4538,6 +4551,7 @@ function earRender(){
   const yA = nS === 1 ? yS(earStrings[0]) - half - 2.8 : yS(earStrings[0]), yB = nS === 1 ? yS(earStrings[nS - 1]) + half - 2.8 : yS(earStrings[nS - 1]);
   p.push(`<line x1="${nut + 2.1}" y1="${yA - (nS === 1 ? 0 : 6)}" x2="${nut + 2.1}" y2="${yB + (nS === 1 ? 0 : 6)}" stroke="#5e5e60" stroke-width="${4*U}"/>`);
   for(let k = 1; k <= earFretMax; k++) p.push(`<line x1="${nut + k * fw}" y1="${yA}" x2="${nut + k * fw}" y2="${yB}" stroke="${k===1?'#48484a':'#333'}" stroke-width="${1*U}"/>`);
+  for(let k = 1; k < earFretMax; k++) p.push(`<line x1="${nut + k * fw + 1*U}" y1="${yA}" x2="${nut + k * fw + 1*U}" y2="${yB}" stroke="#333" stroke-width="${1*U}"/>`);
   for(let f = 0; f <= earFretMax; f++) p.push(`<text x="${f === 0 ? 5 * U : xF(f)}" y="${H - 1.2}" class="fret-num" style="font-size:${14*U}px;font-weight:400" text-anchor="middle">${f}</text>`);
   const r = Math.max(9, Math.min(13 * U, fw / 2));
   const spots = {};
