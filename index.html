@@ -1422,8 +1422,10 @@
   .sv-bar.drag i{ width:8px; right:4px; background:#aeaeb2; opacity:1; }
   .sv-bar.none{ visibility:hidden; }
   .song-screen[data-mode="edit"] #edBar{ display:block; z-index:3; }
-  .song-screen[data-mode="edit"] #songText{ padding-right:20px; }
-  .song-screen[data-mode="edit"] #songHl{ padding-right:20px; }
+  .song-screen[data-mode="edit"] #songText, .song-screen[data-mode="edit"] #songHl{ padding:14px 20px 14px 14px; }
+  /* поля вокруг текста: ручки выделения и лупа iOS не обрезаются краем поля */
+  .song-screen[data-mode="edit"] .ss-card{ padding:8px 8px 6px; overflow:visible; }
+  .song-screen[data-mode="edit"] .ss-tools{ padding:0 12px; }
   .ss-tone{ flex:0 0 44px; width:44px; margin-left:auto; border-radius:22px; background:var(--card); display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:4px 0; box-sizing:border-box; }
   .ss-tone button{ width:36px; height:36px; border:none; border-radius:50%; background:#2c2c2e; color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; font:700 14px var(--sf); }
   .ss-tone button:active{ background:var(--sel); }
@@ -1871,7 +1873,7 @@
         <input type="file" id="bkPick" accept="application/json,.json,text/plain" hidden>
         <textarea id="bkText" class="is-hidden" rows="4" placeholder="Вставь сюда скопированные данные" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
         <i id="bkAuto">Автокопия: —</i>
-        <i id="bkVer">Версия 150</i>
+        <i id="bkVer">Версия 151</i>
         <i id="bkMsg">Копируются песни, прогресс уровней и настройки</i>
       </div>
     </div>
