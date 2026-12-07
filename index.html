@@ -36,10 +36,7 @@
     padding:var(--s16) var(--s16) 48px;
   }
 
-  .wrap{
-    max-width:760px;
-    margin:0 auto;
-  }
+  
 
   header{
     margin-bottom:var(--s16);
@@ -69,135 +66,43 @@
     max-width:56ch;
   }
 
-  .scale-tabs{
-    display:flex;
-    gap:var(--s8);
-    margin:28px 0 var(--s24);
-    flex-wrap:wrap;
-  }
+  
 
-  .scale-tab{
-    background:transparent;
-    border:1px solid #2c2c30;
-    color:var(--muted);
-    padding:var(--s8) var(--s16);
-    border-radius:100px;
-    font-family:var(--sf);
-    font-size:14px;
-    font-weight:500;
-    cursor:pointer;
-    transition:border-color .15s, color .15s;
-  }
+  
 
-  .scale-tab.active{
-    border-color:var(--amber);
-    color:var(--amber-bright);
-  }
+  
 
-  .position-tabs{
-    display:flex;
-    gap:var(--s8);
-    margin:0 0 var(--s24);
-    flex-wrap:wrap;
-  }
+  
 
-  .position-tabs:empty{margin:0;}
+  
 
-  .position-tab{
-    background:var(--wood-dark);
-    border:1px solid #26262a;
-    color:var(--muted);
-    width:30px;
-    height:30px;
-    border-radius:8px;
-    font-family:var(--sf);
-    font-size:14px;
-    font-weight:600;
-    cursor:pointer;
-    transition:border-color .15s, color .15s, background .15s;
-  }
+  
 
-  .position-tab.active{
-    background:var(--amber);
-    border-color:var(--amber);
-    color:var(--ink);
-  }
+  
 
-  .board-card{
-    background:var(--wood-dark);
-    border-radius:12px;
-    padding:var(--s24) var(--s12) 28px;
-    box-shadow:inset 0 0 0 1px #000, 0 20px 40px -20px rgba(0,0,0,.6);
-  }
+  
 
-  .board-label-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    padding:0 var(--s8) var(--s12);
-  }
+  
 
-  .board-label-row .name{
-    font-family:var(--sf);
-    font-size:20px;
-    color:var(--amber-bright);
-  }
+  
 
-  .board-label-row .count{
-    font-size:14px;
-    color:var(--muted);
-  }
+  
 
-  svg#board, svg#chordBoard{
-    width:100%;
-    height:auto;
-    display:block;
-  }
+  
 
-  .string-label{
-    fill:var(--muted);
-    font-size:14px;
-    font-family:var(--sf);
-    font-weight:600;
-  }
+  
 
-  .fret-num{
-    fill:var(--muted);
-    font-size:14px;
-    font-family:var(--sf);
-  }
+  
 
-  .note-circle{
-    fill:var(--wood-light);
-    stroke:#000;
-    stroke-width:1;
-    transition:fill .12s;
-    cursor:pointer;
-  }
+  
 
-  .note-circle.active{
-    fill:var(--amber);
-    stroke:var(--amber-bright);
-    stroke-width:2;
-  }
+  
 
-  .note-circle.played{
-    fill:#3a3a3f;
-  }
+  
 
-  .note-num{
-    fill:var(--cream);
-    font-family:var(--sf);
-    font-weight:700;
-    font-size:14px;
-    text-anchor:middle;
-    dominant-baseline:central;
-    pointer-events:none;
-  }
+  
 
-  .note-num.active{
-    fill:var(--ink);
-  }
+  
 
   /* transport row: play + tempo */
   .transport{
@@ -232,14 +137,9 @@
     gap:var(--s4);
   }
 
-  .tempo-row{
-    display:flex;
-    justify-content:space-between;
-    font-size:14px;
-    color:var(--muted);
-  }
+  
 
-  .tempo-row b{color:var(--cream); font-weight:600;}
+  
 
   input[type=range]{
     -webkit-appearance:none;
@@ -278,13 +178,7 @@
     cursor:pointer;
   }
 
-  .controls{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:var(--s12);
-    margin-top:var(--s16);
-  }
+  
 
   .ctrl-btn{
     background:var(--wood);
@@ -304,61 +198,21 @@
   .ctrl-btn:hover{background:var(--wood-light);}
   .ctrl-btn:disabled{opacity:.35; cursor:default;}
 
-  .ctrl-btn svg, .play-btn svg, .sound-toggle svg{display:block;}
+  .ctrl-btn svg, .play-btn svg{display:block;}
 
-  .sound-toggle{
-    position:fixed;
-    top:16px;
-    right:16px;
-    width:44px;
-    height:44px;
-    border-radius:50%;
-    background:var(--wood);
-    border:1px solid var(--wood-light);
-    color:var(--cream);
-    font-size:20px;
-    cursor:pointer;
-    z-index:20;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    transition:background .15s, opacity .15s;
-  }
-  .sound-toggle:hover{background:var(--wood-light);}
-  .sound-toggle.muted{opacity:.55;}
+  
+  
+  
 
-  .status{
-    margin-top:var(--s16);
-    text-align:center;
-    min-height:44px;
-  }
+  
 
-  .status .step-count{
-    font-size:14px;
-    color:var(--muted);
-  }
+  
 
-  .status .step-desc{
-    font-family:var(--sf);
-    font-size:20px;
-    color:var(--cream);
-    margin-top:2px;
-  }
+  
 
-  .pattern-row{
-    margin-top:var(--s24);
-    padding-top:var(--s16);
-    border-top:1px solid #26262a;
-    display:flex;
-    align-items:center;
-    gap:var(--s8);
-    flex-wrap:wrap;
-  }
+  
 
-  .pattern-row label{
-    font-size:14px;
-    color:var(--muted);
-  }
+  
 
   select{
     background:var(--wood);
@@ -371,12 +225,7 @@
     cursor:pointer;
   }
 
-  .pattern-note{
-    font-size:14px;
-    color:var(--muted);
-    margin-top:var(--s8);
-    line-height:1.5;
-  }
+  
 
   .legend{
     margin-top:28px;
@@ -444,36 +293,14 @@
   }
 
   @media (max-width:480px){
-    .board-card{padding:var(--s16) var(--s4) var(--s24);}
+    
   }
 
 
   /* ---------- переключатель разделов ---------- */
-  .seg{
-    display:inline-flex;
-    align-self:flex-start;
-    background:var(--wood-dark);
-    border:1px solid #26262a;
-    border-radius:10px;
-    padding:var(--s4);
-    gap:2px;
-    margin-bottom:var(--s8);
-  }
-  .seg button{
-    background:transparent;
-    border:none;
-    color:var(--muted);
-    font-family:var(--sf);
-    font-size:14px;
-    font-weight:600;
-    padding:var(--s8) var(--s16);
-    border-radius:8px;
-    cursor:pointer;
-  }
-  .seg button.active{
-    background:var(--amber);
-    color:#000;
-  }
+  
+  
+  
 
   .is-hidden{display:none !important;}
 
@@ -486,116 +313,68 @@
     overflow:hidden;
     padding-bottom:0;
   }
-  body.chords-mode .wrap{
-    height:100%;
-    display:flex;
-    flex-direction:column;
-  }
-  #sec-chords{
-    flex:1 1 auto;
-    min-height:0;
-    display:flex;
-    flex-direction:column;
-  }
+  
+  
 
   /* верхняя строка и подзаголовок — фиксированной высоты, ничего не «прыгает» */
-  .chord-top{
-    flex:0 0 auto;
-    height:46px;
-    display:flex;
-    align-items:center;
-    gap:var(--s8);
-  }
-  .chord-name{
-    flex:0 1 auto;
-    max-width:50%;
-    font-family:var(--sf);
-    font-weight:700;
-    font-size:36px;
-    line-height:46px;
-    letter-spacing:-0.01em;
-    color:var(--amber-bright);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  .chord-notes{
-    flex:1 1 0;
-    min-width:0;
-    font-size:14px;
-    color:var(--muted);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  .chord-tools{flex:0 0 auto;display:flex;gap:var(--s8);}
-  .chord-sub{
-    flex:0 0 auto;
-    height:20px;
-    line-height:20px;
-    margin-bottom:var(--s8);
-    font-size:14px;
-    color:var(--cream);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
+  
+  
+  
+  
+  
 
-  .chord-fit{
-    flex:0 0 auto; height:26px; line-height:26px; margin:-2px 0 var(--s8);
-    font-size:14px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  }
-  .chord-fit{display:flex; align-items:center; gap:var(--s8);}
-  .fit-text{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:var(--s4); overflow-x:auto; scrollbar-width:none; white-space:nowrap;}
-  .fit-text::-webkit-scrollbar{display:none;}
-  .fit-label{flex:0 0 auto; margin-right:2px;}
-  .fit-chip{flex:0 0 auto; height:26px; min-width:32px; padding:0 var(--s8); border:none; border-radius:13px; background:var(--fill); color:var(--cream); font-size:var(--t-small); font-weight:600; cursor:pointer;}
-  .stepper-label{min-width:56px; text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap;}
-  .chord-alt{flex:0 0 auto; height:28px; margin:0 0 var(--s8); display:flex; align-items:center; gap:var(--s8); overflow-x:auto; scrollbar-width:none; white-space:nowrap;}
-  .chord-alt::-webkit-scrollbar{display:none;}
-  .song-set .alt-label + .alt-chip{margin-left:0;}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .song-set{height:auto; flex-wrap:wrap; row-gap:var(--s8); overflow:visible;}
-  .song-set .song-gap{flex:0 0 100%; height:0;}
+  
   .play-mode{flex:0 0 auto; height:26px; margin-top:var(--s8); display:flex; align-items:center; gap:var(--s8); overflow-x:auto; scrollbar-width:none; white-space:nowrap;}
   .play-mode::-webkit-scrollbar{display:none;}
-  .play-mode .alt-chip{flex:1 1 0; padding:0 var(--s4);}
+  
   /* ---------- раздел «Слух» (те же карточки, вкладки и плеер, что в «Гаммах») ---------- */
-  #sec-ear .tabs-row{ display:block; height:auto; overflow:visible; margin:var(--s4) 0 var(--s12); }
-  #sec-ear #earMelodies{ height:44px; }
-  #sec-ear #earMelodies .scale-tab{ height:44px !important; min-height:44px; padding:0 var(--s16); display:inline-flex; align-items:center; }
-  #sec-ear #earMelodies{ -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%); mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%); }
-  #sec-ear .ear-top{ display:flex; align-items:center; gap:var(--s8); height:44px; margin:var(--s4) 0 var(--s12); }
-  #sec-ear .ear-top .ear-levelbtn{ flex:0 0 auto; width:auto; min-width:68px; height:44px; padding:0 var(--s12); gap:var(--s8); justify-content:center; font-size:14px; }
-  #sec-ear #earMelodies{ flex:1 1 auto; min-width:0; margin:0 -16px 0 0; padding:0 var(--s16) 0 0; }
+  
+  
+  
+  
+  
+  
+  
   #soundToggle{ display:none !important; }
-  .ear-tools{ display:none; align-items:center; gap:var(--s8); }
-  body.ear-mode .ear-tools{ display:flex; }
-  .ear-tools .ctrl-btn{ width:38px; height:38px; font:700 14px var(--sf); letter-spacing:.02em; }
-  .ear-tools .ear-qbtn{ font-size:14px; }
-  #sec-ear .ear-helpbtn{ flex:0 0 44px; width:44px; height:44px; }
-  #sec-ear .scale-tabs, #sec-ear .position-tabs{ display:flex; flex-wrap:nowrap; gap:var(--s8); overflow-x:auto; overflow-y:hidden; margin:0 -16px var(--s8); padding:0 var(--s16); scrollbar-width:none; }
-  #sec-ear .position-tabs{ margin-bottom:0; }
-  #sec-ear .scale-tab{ flex:0 0 auto; height:36px; max-width:210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; position:relative; }
-  #sec-ear .scale-tab::before, .ear-levels .position-tab::before{ content:''; position:absolute; inset:-4px -2px; }
-  #sec-ear .scale-tabs, #sec-ear .position-tabs{ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent 100%); }
-  #sec-ear .ear-levels{ margin:0 0 var(--s12); }
-  #sec-ear .ear-levels{ display:flex; gap:var(--s8); }
-  .ear-helpbtn{ flex:0 0 48px; width:48px; height:48px; border:none; border-radius:50%; background:var(--card); color:#fff; font:700 20px var(--sf); cursor:pointer; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .star{ color:#ffd60a; font-style:normal; }
   .ear-tabbtn{ font-size:14px; letter-spacing:.02em; }
   .tabscroll{ overflow-x:auto; background:#232325; border-radius:14px; padding:var(--s8) var(--s4); }
-  .ear-helpbtn:active{ transform:scale(.94); }
+  
   .hp-row{ display:flex; gap:var(--s12); align-items:flex-start; background:var(--fill); border-radius:14px; padding:var(--s12); margin-bottom:var(--s8); }
   .hp-g{ flex:0 0 auto; min-width:30px; height:30px; padding:0 var(--s4); border-radius:15px; background:#ff9f0a; color:#000; font:700 14px/30px var(--sf); text-align:center; }
   .hp-t b{ display:block; font:700 14px var(--sf); color:#fff; }
   .hp-t span{ display:block; font:14px/1.35 var(--sf); color:#aeaeb2; margin-top:2px; }
   .hp-h{ margin:var(--s12) 0 var(--s8); font:700 14px var(--sf); color:#aeaeb2; text-transform:uppercase; letter-spacing:.04em; }
-  .ear-levelbtn{ flex:1 1 auto; min-width:0; width:auto; height:48px; border:none; border-radius:14px; background:var(--card); color:var(--cream); display:flex; align-items:center; justify-content:space-between; gap:var(--s12); padding:0 var(--s16); font:600 14px var(--sf); cursor:pointer; transition:transform .15s ease, background .2s ease; }
-  .ear-levelbtn:active{ transform:scale(.98); }
-  .ear-levelbtn > span:first-child{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .ear-levelbtn{ font-size:14px; padding:0 var(--s12); }
-  .ear-levelbtn b{ color:#fff; font-weight:700; }
-  .ear-levelbtn .ear-lp{ color:#aeaeb2; font-weight:600; white-space:nowrap; }
+  
+  
+  
+  
+  
+  
   #earSheet{ height:min(640px, 88vh); max-height:none; }
   .ear-sheet-list{ display:flex; flex-direction:column; gap:var(--s24); padding:var(--s4) 0 28px; }
   .ear-sheet-hint{ font:14px/1.35 var(--sf); color:#8e8e93; margin:0 0 var(--s12); }
@@ -612,73 +391,73 @@
   .ear-dot{ flex:0 1 30px; min-width:0; height:30px; border:none; border-radius:15px; background:#3a3a3c; color:#aeaeb2; font:600 14px var(--sf); cursor:pointer; padding:0; }
   .ear-dot.done{ background:#7cb814; color:#000; }
   .ear-dot.cur{ box-shadow:0 0 0 2px #fff; }
-  .ear-levels .position-tab{ position:relative; width:36px; height:36px; font-size:14px; transition:background .2s ease, color .2s ease, transform .15s ease; }
-  .ear-levels .position-tab.done::after{ content:''; position:absolute; bottom:5px; left:50%; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:#7cb814; box-shadow:0 0 0 1.5px var(--card); }
-  .ear-levels .position-tab.active.done::after{ box-shadow:0 0 0 1.5px #fff; }
-  .ear-levels .position-tab:active, .scale-tab:active{ transform:scale(.95); }
-  .ear-card{ padding:var(--s12) var(--s12) var(--s16); }
-  .ear-cap{ display:flex; justify-content:space-between; align-items:baseline; gap:var(--s12); padding:0 var(--s4) var(--s8); font-size:14px; font-weight:600; color:#aeaeb2; white-space:nowrap; }
+  
+  
+  
+  
+  
+  
   .ear-key{ border:none; background:var(--fill); color:var(--cream); font:600 14px var(--sf); height:28px; padding:0 var(--s12); border-radius:14px; letter-spacing:0; margin-right:var(--s8); cursor:pointer; }
   .ear-key:active{ transform:scale(.96); }
-  .ear-cap #earStars{ white-space:nowrap; flex:0 0 auto; }
-  .ear-cap #earTitle{ overflow:hidden; text-overflow:ellipsis; }
-  #earBoard{ display:block; width:100%; height:auto; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
-  #earBoard.fx-in{ animation:earIn .3s ease both; }
-  #earBoard.shake{ animation:earShake .4s ease; }
+  
+  
+  
+  
+  
   @keyframes earIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
   @keyframes earShake{ 0%,100%{ transform:none; } 20%{ transform:translateX(-6px); } 45%{ transform:translateX(6px); } 70%{ transform:translateX(-3px); } }
-  #earBoard .pop{ transform-box:fill-box; transform-origin:center; animation:earPop .28s cubic-bezier(.3,1.6,.5,1) both; }
+  
   @keyframes earPop{ from{ transform:scale(.3); opacity:0; } to{ transform:scale(1); opacity:1; } }
-  body.chord-empty #chordAlt, body.chord-empty #chordStrum{ opacity:.35; pointer-events:none; }
-  body.chord-empty .chord-top .chord-name{ display:none; }
-  body.chord-empty .chord-sub{ font-size:14px; font-weight:600; color:var(--cream); white-space:normal; overflow:visible; text-overflow:clip; line-height:1.3; }
-  .ear-slots{ --ss:34px; display:flex; flex-wrap:nowrap; align-items:center; gap:var(--s8); padding:var(--s12) var(--s8) var(--s8); height:60px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%); }
-  .ear-slots::-webkit-scrollbar{ display:none; }
-  .ear-slot{ flex:0 0 auto; }
-  .ear-slot{ position:relative; cursor:pointer; width:var(--ss); height:var(--ss); border-radius:50%; background:var(--fill); color:#aeaeb2; font-size:14px; font-weight:600; display:flex; align-items:center; justify-content:center; transition:background .2s ease, color .2s ease; }
-  .ear-slot[data-g]::after{ content:attr(data-g); position:absolute; top:-8px; right:-6px; min-width:18px; height:18px; padding:0 var(--s4); border-radius:9px; background:#ff9f0a; color:#000; font:700 14px/18px var(--sf); text-align:center; pointer-events:none; }
-  .ear-slot.ok, .ear-slot.given{ background:var(--sel); color:#fff; }
-  .ear-slot.hint{ background:var(--sel); color:#ebebf5; }
-  .ear-slot.cur{ box-shadow:0 0 0 2px #fff; color:#fff; animation:earCur 1.4s ease-in-out 3; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   @keyframes earCur{ 0%,100%{ box-shadow:0 0 0 2px #fff; } 50%{ box-shadow:0 0 0 4px rgba(255,255,255,.4); } }
-  .ear-slot.is-now{ background:#fff; color:#000; }
-  .ear-slot.bad{ animation:earBad .5s ease; }
-  .ear-slot.win{ animation:earWin .5s ease both; animation-delay:min(calc(var(--i) * 40ms), 400ms); }
+  
+  
+  
   @keyframes earBad{ 0%,100%{ transform:none; } 20%{ transform:translateX(-4px); background:#ff453a; color:#fff; } 40%{ transform:translateX(4px); background:#ff453a; color:#fff; } 60%{ background:#ff453a; color:#fff; } 80%{ transform:none; } }
   @keyframes earWin{ 0%{ transform:scale(1); } 40%{ transform:scale(1.25); } 100%{ transform:scale(1); } }
-  #sec-ear .now .ear-status{ white-space:normal; font-size:14px; font-weight:600; line-height:22px; height:44px; text-overflow:clip; overflow:hidden; transition:color .2s ease; }
-  #sec-ear .now .ear-status{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  #sec-ear .now{ min-height:36px; align-items:center; justify-content:flex-end; }
-  #sec-ear .now .ear-status.ok{ color:#7cb814; } #sec-ear .now .ear-status.bad{ color:#ff453a; }
-  .now{ align-items:flex-start; }
-  #sec-ear .play-btn{ position:relative; }
-  .ear-badge{ position:absolute; top:-4px; right:-4px; min-width:20px; height:20px; padding:0 var(--s4); border-radius:10px; background:#fff; color:#000; font:700 14px/20px var(--sf); text-align:center; font-style:normal; }
-  #sec-ear .now{ justify-content:space-between; }
-  #sec-ear .step-count{ display:flex; align-items:center; gap:var(--s12); width:100%; justify-content:space-between; }
-  .ear-next.ghost{ background:var(--fill); color:var(--cream); animation:none; font-weight:600; }
-  .ear-r{ display:inline-flex; align-items:center; gap:var(--s8); }
+  
+  
+  
+   
+  
+  
+  
+  
+  
+  
+  
   #earMark.on{ background:#7cb814; color:#000; }
-  .ear-mark{ width:36px; height:36px; border-radius:50%; border:none; background:var(--fill); color:#aeaeb2; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:background .2s ease, color .2s ease, transform .15s ease; }
-  .ear-mark:active{ transform:scale(.92); }
-  .ear-mark.on{ background:#7cb814; color:#000; }
-  .ear-next{ height:36px; padding:0 var(--s16); border:none; border-radius:18px; background:#7cb814; color:#000; font:700 14px var(--sf); cursor:pointer; animation:earGo 1.2s ease-in-out 3; }
-  .controls .ctrl-btn#earLoop.on{ background:#fff; color:#000; }
-  .controls .ctrl-btn.go{ color:#7cb814; animation:earGo 1.2s ease-in-out infinite; }
-  .controls .ctrl-btn.attn{ background:#fff; color:#000; }
+  
+  
+  
+  
+  
+  
+  
   @keyframes earGo{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.12); } }
-  .ear-stars{ color:#ffd60a; display:inline-flex; align-items:center; gap:var(--s8); } .ear-ok{ color:#7cb814; font-weight:800; font-size:20px; } .ear-lives{ color:#ff453a; } .ear-lives s{ text-decoration:none; color:#3a3a3c; }
+   .ear-ok{ color:#7cb814; font-weight:800; font-size:20px; } .ear-lives{ color:#ff453a; } .ear-lives s{ text-decoration:none; color:#3a3a3c; }
   .play-btn:disabled, .ctrl-btn:disabled{ opacity:.4; pointer-events:none; }
-  #sec-ear .ctrl-btn:active, #sec-ear .play-btn:active{ transform:scale(.94); }
+  
   button:focus-visible, select:focus-visible{ outline:2px solid #0a84ff; outline-offset:2px; }
-  @media (prefers-reduced-motion:reduce){ .ear-slot, #earBoard, #earBoard .pop, .controls .ctrl-btn.go{ animation:none !important; transition:none !important; } }
-  svg#chordBoard{user-select:none; -webkit-user-select:none;}
-  .alt-label{flex:0 0 auto; font-size:var(--t-small); color:var(--muted); margin-right:2px;}
-  .alt-chip{flex:0 0 auto; height:26px; padding:0 var(--s8); border:none; border-radius:13px; background:var(--fill); color:var(--cream); font-size:var(--t-small); font-weight:600; cursor:pointer;}
-  .alt-chip.active{background:#fff; color:#000;}
-  .fit-chip.active{background:#fff; color:#000;}
-  .fit-chip.tonic{box-shadow:inset 0 0 0 1.5px #636366;}
-  .chord-fit b{color:var(--cream); font-weight:600;}
-  .fit-more{flex:0 0 auto; background:var(--fill); border:none; color:var(--cream); font-size:14px; font-weight:600; height:22px; padding:0 var(--s8); border-radius:11px; cursor:pointer;}
+  @media (prefers-reduced-motion:reduce){  }
+  
+  
+  
+  
+  
+  
+  
+  
   #circleSheet{max-height:90vh;}
   #circleSvg{display:block; width:100%; max-width:min(340px, 46vh); margin:var(--s8) auto 0; touch-action:manipulation;}
   #circleSvg .seg-s{cursor:pointer; stroke:#1c1c1e; stroke-width:1.5;}
@@ -692,68 +471,19 @@
   .circle-roles .chip{text-align:center; padding:var(--s8) var(--s4);}
   .circle-roles .chip i{font-size:14px; opacity:.65;}
   .circle-how{font-size:14px; line-height:1.45; color:var(--muted); margin-top:var(--s12);}
-  svg#chordBoard{
-    flex:1 1 0;
-    min-height:0;
-    width:100%;
-    height:auto;
-    margin:0 auto;
-    background:var(--wood-dark);
-    border-radius:14px;
-    box-shadow:inset 0 0 0 1px #26262a;
-    touch-action:none;
-  }
+  
 
   .hit{cursor:pointer;}
-  .chord-letter{
-    fill:#000;
-    font-family:var(--sf);
-    font-weight:700;
-    text-anchor:middle;
-    dominant-baseline:central;
-    pointer-events:none;
-  }
-  .chord-letter.open{fill:var(--amber-bright);}
-  .edge-label{
-    fill:var(--muted);
-    font-family:var(--sf);
-    font-size:14px;
-    pointer-events:none;
-  }
+  
+  
+  
 
   /* нижняя панель (в потоке, не перекрывает гриф) */
-  .chord-bar{
-    flex:0 0 auto;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:var(--s8);
-    margin-top:var(--s8);
-    padding:var(--s8) 0 calc(var(--s12) + env(safe-area-inset-bottom));
-  }
-  .lib-open{
-    display:flex;
-    align-items:center;
-    gap:var(--s8);
-    height:44px;
-    padding:0 var(--s16);
-    background:var(--wood);
-    border:1px solid var(--wood-light);
-    border-radius:22px;
-    color:var(--cream);
-    font-family:var(--sf);
-    font-size:14px;
-    font-weight:600;
-    cursor:pointer;
-  }
-  .lib-open svg{display:block;}
-  .stepper{display:flex;align-items:center;gap:var(--s8);}
-  .stepper-label{
-    font-size:14px;
-    color:var(--cream);
-    min-width:58px;
-    text-align:center;
-  }
+  
+  
+  
+  
+  
   .bar-play{
     width:48px;
     height:48px;
@@ -850,17 +580,17 @@
 
   /* телефон в горизонтальном положении — аккорды */
   @media (orientation:landscape) and (max-height:520px){
-    .seg{margin-bottom:var(--s4);padding:2px;}
-    .seg button{padding:var(--s4) var(--s12);font-size:14px;}
-    .section{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
-    .section.is-hidden{display:none !important;}
-    .chord-top{height:38px;}
-    .chord-name{font-size:20px;line-height:38px;}
-    .chord-sub, .chord-fit, .chord-alt{display:none;}
-    .chord-tools .ctrl-btn{width:32px;height:32px;}
-    svg#chordBoard{margin-top:2px;}
-    .chord-bar{margin-top:var(--s4);padding:var(--s8) 0 var(--s4);}
-    .lib-open{height:38px;}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     .bar-play{width:40px;height:40px;}
     .sheet{max-height:88vh;}
   }
@@ -871,102 +601,97 @@
   body{ -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
   button{ font-family:var(--sf); -webkit-tap-highlight-color:transparent; transition:transform .12s ease, background .15s ease, opacity .15s ease; }
   button:active:not(:disabled){ transform:scale(.96); opacity:.85; }
-  .seg{
-    display:flex; width:calc(100% - 52px); background:var(--card); border:none;
-    border-radius:11px; padding:2px; gap:0; margin-bottom:var(--s12);
-  }
-  .seg button{ flex:1; padding:var(--s8) 0; border-radius:9px; font-size:14px; }
-  .seg button.active{ background:#fff; color:#000; box-shadow:0 1px 4px rgba(0,0,0,.4); }
-  .sound-toggle{
-    top:18px; right:16px; width:39px; height:39px; border:none; background:var(--card); border-radius:50%;
-  }
-  .scale-tabs, .position-tabs{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:var(--s4) -16px var(--s12); padding:0 var(--s16); }
-  .scale-tabs::-webkit-scrollbar, .position-tabs::-webkit-scrollbar{ display:none; }
-  .scale-tab{ flex:0 0 auto; background:var(--card); border:none; color:#ebebf5; padding:var(--s8) var(--s16); font-weight:600; }
-  .scale-tab.active{ background:#fff; color:#000; }
-  .position-tab{ flex:0 0 auto; background:var(--card); border:none; color:#ebebf5; width:36px; height:36px; border-radius:50%; }
-  .position-tab.active{ background:#fff; color:#000; }
-  .position-tab.wide{ width:auto; padding:0 var(--s12); border-radius:18px; font-size:var(--t-small); font-weight:600; white-space:nowrap; }
-  .board-card{ background:var(--card); border-radius:20px; box-shadow:none; }
-  svg#chordBoard{ background:var(--card); border-radius:20px; box-shadow:none; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .ctrl-btn{ background:var(--fill); border:none; }
   .ctrl-btn:disabled{ opacity:.35; }
-  .lib-open{ background:var(--card); border:none; }
+  
   .chip{ background:var(--fill); border:none; border-radius:10px; }
   .chip.active{ background:#fff; color:#000; }
   .sheet{ background:rgba(28,28,30,.96); -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); border-radius:22px 22px 0 0; }
   .bar-play{ flex:0 0 48px; }
-  .lib-open{ flex:0 0 auto; }
-  .stepper{ flex:1 1 auto; justify-content:center; min-width:0; }
+  
+  
   select{ background:var(--fill); border:none; color:var(--cream); border-radius:10px; font-family:var(--sf); }
   hr, .howto{ border-color:var(--sep); }
   /* ---------- плеер (как в Apple Music) ---------- */
-  .player{ margin-top:var(--s12); padding:var(--s12) var(--s4) 0; border-top:1px solid var(--sep); display:flex; flex-direction:column; gap:var(--s12); }
-  .now{ display:flex; align-items:baseline; justify-content:space-between; gap:var(--s12); min-height:26px; }
-  .now .step-desc{ font-size:14px; font-weight:600; color:var(--cream); margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .now .step-count{ font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums; flex:0 0 auto; }
+  
+  
+  
+  
   .tempo{ display:flex; flex-direction:column; gap:var(--s8); }
-  .tempo-row{ font-size:14px; }
+  
   input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:22px; margin:0; background:transparent; border-radius:0; outline:none; }
   input[type=range]::-webkit-slider-runnable-track{ height:22px; background:transparent; }
   input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:22px; height:22px; margin-top:0; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.5); }
   input[type=range]::-moz-range-track{ height:4px; background:#3a3a3c; border-radius:2px; }
   input[type=range]::-moz-range-progress{ height:4px; background:#fff; border-radius:2px; }
   input[type=range]::-moz-range-thumb{ width:22px; height:22px; border:none; border-radius:50%; background:#fff; }
-  .controls{ margin-top:0; gap:var(--s8); justify-content:space-between; padding:0 var(--s8); }
-  .controls .ctrl-btn{ width:44px; height:44px; background:transparent; color:var(--cream); }
-  .controls .ctrl-btn.skip{ width:56px; height:56px; }
-  .controls .play-btn{ width:68px; height:68px; }
-  .controls .ctrl-btn:disabled{ opacity:.3; }
-  .pattern-row{ margin-top:var(--s12); padding-top:var(--s12); }
+  
+  
+  
+  
+  
+  
   /* ---------- три стиля текста: заголовок / основной / мелкий ---------- */
   :root{ --t-title:20px; --t-body:14px; --t-small:14px; }
-  .board-label-row .name, .now .step-desc{ font-size:var(--t-title); font-weight:700; color:var(--cream); }
-  .t-body, .seg button, .scale-tab, .position-tab, select, .howto summary, .chip, .lib-open, .fit-more, .sheet-close, .sheet-title{ font-size:var(--t-body); font-weight:600; }
-  .board-label-row .count, .now .step-count, .tempo-row, .tempo-ends, .pattern-note, .legend, .howto ol, .howto-note, .howto h2, .stepper-label, .chord-notes, .chord-fit, .chord-sub{ font-size:var(--t-small); font-weight:500; }
+  
+  .t-body, select, .howto summary, .chip, .sheet-close, .sheet-title{ font-size:var(--t-body); font-weight:600; }
+   .legend, .howto ol, .howto-note, .howto h2{ font-size:var(--t-small); font-weight:500; }
   .howto h2{ color:var(--cream); font-weight:600; }
-  .tempo-row b{ font-weight:600; }
+  
   .legend{ line-height:1.55; }
   .howto ol{ line-height:1.55; }
   .tempo{ gap:2px; margin-top:2px; padding:0 2px; }
-  .tempo-ends{ display:flex; justify-content:space-between; color:var(--muted); }
-  .tempo-row{ display:flex; justify-content:space-between; color:var(--muted); }
-  .how-block{ margin-top:var(--s16); padding:var(--s16); background:var(--card); border-radius:20px; display:flex; flex-direction:column; gap:var(--s8); }
-  .how-title{ color:var(--cream); }
-  .how-block select{ width:100%; height:46px; padding:0 var(--s12); border-radius:12px; }
-  .how-block .pattern-note{ margin:0; line-height:1.5; }
-  .player{ gap:var(--s12); }
+  
+  
+  
+  
+  
+  
+  
   /* ---------- выравнивание и отступы ---------- */
-  .board-label-row{ display:none; }
-  .board-card{ padding:var(--s16); }
-  .player{ padding:var(--s12) 0 0; }
-  .controls{ padding:0 var(--s4); }
+  
+  
+  
+  
   .tempo{ padding:0; }
-  .tempo-row{ align-items:baseline; }
-  .tempo-row b{ color:var(--cream); font-weight:600; font-variant-numeric:tabular-nums; }
+  
+  
   .bpm-unit{ color:var(--muted); font-weight:500; white-space:pre; }
-  .how-block{ background:none; border-radius:0; padding:0 var(--s16); margin-top:var(--s24); }
+  
   .legend, .howto{ margin-left:var(--s16); margin-right:var(--s16); }
   /* ---------- единая шкала шрифтов: 24 / 16 / 13 ---------- */
   :root{ --t-title:20px; --t-body:14px; --t-small:14px; }
-  .chord-name, .board-label-row .name, .now .step-desc{ font-size:var(--t-title); }
-  .chord-name{ line-height:46px; }
-  .seg button, .scale-tab, .position-tab, select, .howto summary, .chip, .chip b, .lib-open, .sheet-close, .sheet-title, .sheet .sheet-title b, .how-title, .t-body{ font-size:var(--t-body); }
-  .chord-notes, .chord-sub, .chord-fit, .stepper-label, .circle-hint, .circle-how, .lib-hint, .tempo-row, .tempo-row b, .now .step-count, .fit-more, .chip i, .circle-roles .chip i, .pattern-note, .legend, .howto ol, .howto-note, .howto h2, .fret-nums{ font-size:var(--t-small); }
-  .fret-num, .string-label, .note-num, .chord-letter, .edge-label{ font-size:var(--t-body); }
-  .stepper-label{ min-width:56px; }
+  
+  
+   select, .howto summary, .chip, .chip b, .sheet-close, .sheet-title, .sheet .sheet-title b, .t-body{ font-size:var(--t-body); }
+   .circle-hint, .circle-how, .lib-hint, .chip i, .circle-roles .chip i, .legend, .howto ol, .howto-note, .howto h2{ font-size:var(--t-small); }
+  
+  
   /* ---------- акценты: белый только у играющей ноты, остальное — серые состояния ---------- */
   :root{ --sel:#48484a; }
-  .seg button.active{ background:var(--sel); color:#fff; box-shadow:none; }
-  .scale-tab.active, .position-tab.active{ background:var(--sel); color:#fff; }
-  .chip.active, .fit-chip.active, .alt-chip.active{ background:var(--sel); color:#fff; }
-  .fit-chip.tonic{ box-shadow:none; }
+  
+  
+  .chip.active{ background:var(--sel); color:#fff; }
+  
   .sheet-close{ background:transparent; color:#fff; padding:var(--s8) var(--s4); }
   .play-btn, .bar-play{ background:var(--fill); color:#fff; }
-  .controls .play-btn{ background:var(--fill); }
+  
   .circle-roles .chip.active{ background:var(--sel); color:#fff; }
-  .note-circle.played{ fill:#2c2c2e; }
-  .sound-toggle{ color:#fff; }
+  
+  
   /* ---------- фиксированная высота шторок и анимации ---------- */
   :root{ --ease:cubic-bezier(.32,.72,0,1); --spring:cubic-bezier(.34,1.4,.5,1); }
   .sheet{ max-width:none; margin:0; left:0; right:0; height:min(480px, 80vh); max-height:none; overflow-y:auto; overscroll-behavior:contain; animation:sheetIn .38s var(--ease) both; }
@@ -978,38 +703,38 @@
   .sheet-backdrop.closing{ animation:fadeOut .24s ease both; }
   @keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
   @keyframes fadeOut{ from{ opacity:1; } to{ opacity:0; } }
-  .section.enter{ animation:sectionIn .3s ease-out both; }
+  
   @keyframes sectionIn{ from{ opacity:0; } to{ opacity:1; } }
-  @media (prefers-reduced-motion:reduce){ .section.enter{ animation:none; } }
+  @media (prefers-reduced-motion:reduce){  }
   /* скользящий выбор раздела */
-  .seg{ position:relative; display:grid; grid-template-columns:repeat(4,1fr); }
-  .seg::before{ content:''; position:absolute; top:2px; bottom:2px; left:2px; width:calc((100% - 4px) / 4); border-radius:9px; background:var(--sel); transition:transform .5s cubic-bezier(.22,.61,.36,1); }
-  .seg[data-section="chords"]::before{ transform:translateX(200%); }
-  .seg[data-section="songs"]::before{ transform:translateX(300%); }
-  .seg[data-section="ear"]::before{ transform:translateX(100%); }
-  .seg button{ position:relative; z-index:1; transition:color .25s ease, transform .12s ease, opacity .15s ease; }
-  .seg button.active{ background:transparent; box-shadow:none; }
-  .scale-tab, .position-tab, .chip, .fit-chip, .alt-chip, .ctrl-btn, .play-btn, .bar-play, .lib-open, .fit-more{ transition:background .22s ease, color .22s ease, transform .15s var(--spring), opacity .2s ease; }
+  
+  
+  
+  
+  
+  
+  
+   .chip, .ctrl-btn, .play-btn, .bar-play{ transition:background .22s ease, color .22s ease, transform .15s var(--spring), opacity .2s ease; }
   button:active:not(:disabled){ transform:scale(.94); }
-  .note-circle{ transition:fill .2s ease, stroke .2s ease; }
-  .note-circle.active{ animation:notePop .28s var(--spring); transform-box:fill-box; transform-origin:center; }
+  
+  
   @keyframes notePop{ from{ transform:scale(.7); } to{ transform:scale(1); } }
   input[type=range]::-webkit-slider-thumb{ transition:transform .15s var(--spring); }
   input[type=range]:active::-webkit-slider-thumb{ transform:scale(1.2); }
   .circle-roles .chip, #circleSvg .seg-s{ transition:fill .25s ease; }
   @media (prefers-reduced-motion:reduce){ *, *::before, *::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
   /* ---------- верхняя строка: иконки разделов + инструменты + звук ---------- */
-  .topbar{ display:flex; align-items:center; gap:var(--s8); margin-bottom:var(--s12); }
-  .topbar .seg{ width:132px; flex:0 0 auto; margin:0; }
-  .topbar .seg button{ height:40px; padding:0; display:flex; align-items:center; justify-content:center; }
-  .topbar .seg button svg{ display:block; }
-  .topbar-tools{ margin-left:auto; display:flex; align-items:center; gap:var(--s8); }
-  .topbar .chord-tools{ gap:var(--s8) !important; }
-  .topbar{ gap:var(--s8) !important; }
-  .topbar .chord-tools{ display:none; gap:var(--s8); }
-  body.chords-mode .topbar .chord-tools{ display:flex; animation:fadeIn .25s ease both; }
-  .topbar .ctrl-btn{ width:38px; height:38px; }
-  .topbar #openSettings{ flex:0 0 auto; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   #settingsSheet{ height:auto; max-height:80vh; overflow-y:auto; }
 .bk-box{padding:var(--s12,12px) 2px 8px;display:flex;flex-direction:column;gap:var(--s12,12px)}
 .bk-row{display:flex;gap:var(--s12,12px)}
@@ -1033,27 +758,27 @@
   .set-row u::after{ content:''; position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,.35); transition:transform .28s var(--spring); }
   .set-row input:checked + u{ background:#7cb814; }
   .set-row input:checked + u::after{ transform:translateX(20px); }
-  .topbar .sound-toggle{ position:static; width:38px; height:38px; flex:0 0 auto; }
+  
   /* ---------- вкладки в одну строку + плавность ---------- */
-  .tabs-row{ display:flex; align-items:center; gap:var(--s8); height:44px; margin:var(--s4) 0 var(--s12); overflow-x:auto; scrollbar-width:none; }
-  .tabs-row::-webkit-scrollbar{ display:none; }
-  .scale-tabs, .position-tabs{ display:flex; flex:0 0 auto; gap:var(--s4); margin:0; padding:0; overflow:visible; flex-wrap:nowrap; }
-  .position-tabs:empty{ display:none; }
-  .scale-tab{ padding:0 var(--s16); height:36px; }
-  .position-tab{ width:30px; height:30px; font-size:var(--t-body); }
-    .position-tab.wide{ width:auto; }
-  .position-tabs.enter .position-tab{ animation:tabIn .36s var(--spring) both; animation-delay:calc(var(--i) * 28ms); }
+  
+  
+  
+  
+  
+  
+    
+  
   @keyframes tabIn{ from{ opacity:0; transform:scale(.6) translateX(-8px); } to{ opacity:1; transform:none; } }
   .swap{ animation:swapIn .26s var(--ease) both; }
   @keyframes swapIn{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } }
   .dot-new{ animation:dotIn .34s var(--spring) both; transform-box:fill-box; transform-origin:center; }
   @keyframes dotIn{ from{ opacity:0; transform:scale(.4); } to{ opacity:1; transform:none; } }
-  .chord-name, .now .step-desc{ transition:opacity .15s ease; }
+  
   @media (orientation:landscape) and (max-height:520px){
-    .topbar{ margin-bottom:var(--s4); gap:var(--s8); }
-    .topbar .seg{ width:108px; }
-    .topbar .seg button{ height:26px; }
-    .topbar .ctrl-btn, .topbar .sound-toggle{ width:32px; height:32px; }
+    
+    
+    
+    
   }
 
   /* телефон в горизонтальном положении: гриф — главное, всё остальное сворачивается */
@@ -1063,261 +788,241 @@
       height:100dvh;
       overflow:hidden;
     }
-    .wrap{
-      max-width:none;
-      height:100%;
-      display:flex;
-      flex-direction:column;
-    }
-    header, .tabs-row, .scale-tabs, .position-tabs, .board-label-row, .pattern-row, .pattern-note, .how-block, .tempo-ends, .legend, .howto{
+    
+    header, .legend, .howto{
       display:none;
     }
-    .sound-toggle{
-      top:6px; right:6px;
-      width:32px; height:32px;
-    }
-    .sound-toggle svg{width:15px;height:15px;}
-    .board-card{
-      padding:var(--s8);
-      flex:1 1 auto;
-      display:flex;
-      flex-direction:column;
-      min-height:0;
-      height:100%;
-    }
-    svg#board{
-      flex:1 1 0;
-      min-height:0;
-      width:100%;
-      height:auto;
-    }
-    .player{flex-direction:row; align-items:center; margin-top:var(--s8); padding:var(--s8) 0 0; gap:var(--s12); border-top:none;}
-    .now{order:3; flex:0 0 auto; flex-direction:column; align-items:flex-end; gap:0; min-height:0;}
-    .now .step-desc{font-size:14px;}
-    .now .step-count{font-size:14px;}
+    
+    
+    
+    
+    
+    
+    
+    
     .tempo{order:2; flex:1 1 auto;}
-    .controls{order:1; padding:0; gap:var(--s4);}
-    .controls .ctrl-btn{width:34px;height:34px;}
-    .controls .ctrl-btn.skip{width:38px;height:38px;}
-    .controls .play-btn{width:42px;height:42px;}
+    
+    
+    
+    
     .play-btn svg{width:20px;height:20px;}
-    .tempo-row{font-size:14px;}
-    .controls{margin-top:var(--s8); gap:var(--s8);}
-    .status{margin-top:var(--s4); min-height:auto;}
-    .status .step-count{font-size:14px;}
-    .status .step-desc{font-size:14px;}
+    
+    
+    
+    
+    
   }
 
   /* легче: подложка только у активного */
-  .scale-tab:not(.active), .position-tab:not(.active):not(.done){ background:transparent; color:#aeaeb2; }
-  #sec-ear #earMelodies .scale-tab:not(.active){ background:transparent; color:#aeaeb2; }
-  #sec-ear #earMelodies .scale-tab.done{ box-shadow:inset 0 0 0 2px var(--green); }
-  .ear-slot:not(.ok):not(.given):not(.hint):not(.cur):not(.is-now){ background:transparent; box-shadow:inset 0 0 0 1px #3a3a3c; }
-  #sec-ear .controls .ctrl-btn:not(.on):not(.go):not(.attn){ background:transparent; }
+  
+  
+  
+  
+  
   .ear-lv-t span{ white-space:normal !important; }
-  #playMode .alt-chip, #chordBar .lib-open{ height:44px; min-height:44px; padding-top:0; padding-bottom:0; display:inline-flex; align-items:center; justify-content:center; }
+  
   #chordBar .ctrl-btn, #chordBar .bar-play{ width:44px; height:44px; flex:0 0 44px; }
-  #playMode{ height:44px; }
-  #playMode .alt-chip{ border-radius:22px; }
-  #chordBar .stepper{ gap:var(--s4); }
-  #chordBar .stepper-label{ min-width:40px; }
-  #chordBar .lib-open{ padding:0 var(--s12); }
-  .board-card{ margin-top:var(--s16); }
+  
+  
+  
+  
+  
+  
   #chordBar .ctrl-btn{ padding:0; }
-  #sec-chords{ gap:var(--s12); }
-  #sec-chords > *{ margin-top:0 !important; margin-bottom:0 !important; }
-  #sec-chords > .chord-sub{ margin-top:calc(var(--s4) - var(--s12)) !important; }
-  #sec-chords > .chord-fit:has(.fit-text:empty){ display:none; }
-  #sec-chords > .chord-alt:empty, #sec-chords > .song-set:empty{ display:none; }
+  
+  
+  
+  
+  
 
   /* ===== редизайн из Figma: нижний док, колонка боя ===== */
   :root{ --green:#7cb814; }
   :root{ --sab:env(safe-area-inset-bottom, 0px); --ins:clamp(20px, calc(var(--sab) * 1000), 38px); --dock-extra:calc(var(--ins) - 20px); }
-  .wrap{ padding-bottom:calc(84px + var(--dock-extra)); }
-  .dock{ position:fixed; left:0; right:0; bottom:0; height:calc(84px + var(--dock-extra)); max-width:760px; margin:0 auto; padding:16px var(--ins) var(--ins); display:flex; align-items:center; gap:var(--s16); background:#000; z-index:20; }
-  .dock .seg{ width:130px; flex:0 0 auto; margin:0; }
-  .dock .seg button{ height:40px; padding:0; display:flex; align-items:center; justify-content:center; }
-  .dock-slot{ display:none; min-width:0; align-items:center; }
-  body:not(.chords-mode):not(.ear-mode):not(.songs-mode) .dock-scales, body.ear-mode .dock-ear, body.songs-mode .dock-songs{ display:flex; flex:1 1 auto; }
-  body.chords-mode .dock-chords{ display:flex; flex:1 1 auto; justify-content:space-between; }
-  .dock select#patternSelect{ width:100%; height:44px; margin:0; }
-  .dock .ear-levelbtn{ width:100%; height:44px; min-width:0; justify-content:space-between; }
-  .dock .lib-open{ width:44px; height:44px; flex:0 0 44px; padding:0; border-radius:22px; justify-content:center; gap:0; }
-  .dock .bar-play, .controls .play-btn, #sec-ear .controls .play-btn{ background:var(--green); color:#000; }
-  .dock .bar-play{ width:56px; height:56px; flex:0 0 56px; margin-right:-7px; }
-  #sec-scales .how-block .how-title, #sec-scales .pattern-note{ display:none; }
-  #sec-scales .how-block{ display:none; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* аккорды: гриф + правая колонка */
-  #sec-chords{ gap:var(--s12); }
-  #sec-chords > .chord-top{ order:1; display:flex; align-items:baseline; gap:var(--s16); height:auto; white-space:nowrap; overflow:hidden; }
-  #sec-chords .chord-name{ font-size:20px; line-height:1.2; flex:0 0 auto; }
-  #sec-chords .chord-sub{ text-align:left; flex:0 1 auto; margin:0 !important; overflow:hidden; text-overflow:ellipsis; min-width:0; }
-  #sec-chords > .chord-fit{ order:2; }
-  #sec-chords > .chord-stage{ order:3; }
-  #sec-chords > #chordAlt{ order:4; }
-  #sec-chords > #songSet{ order:5; }
-  .chord-stage{ display:flex; gap:var(--s8); flex:1 1 0; min-height:0; }
-  .chord-boardcard{ flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; background:var(--card); border-radius:20px; padding:var(--s16); }
-  .chord-boardcard svg#chordBoard{ background:transparent !important; box-shadow:none !important; border-radius:0; width:100%; height:100%; flex:1 1 auto; margin:0; }
-  .chord-col{ flex:0 0 44px; width:44px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; }
-  .col-modes{ display:flex !important; flex-direction:column; gap:var(--s8); height:auto !important; margin:0 !important; }
-  .col-modes .alt-chip{ width:44px; height:44px; min-height:44px; padding:0 var(--s4); border-radius:22px; border:2px solid #2c2c2e; background:transparent; color:#f2f2f7; font-size:14px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; }
-  .col-modes .alt-chip.active{ background:#2c2c2e; border:1px solid #2a2a2c; color:#fff; }
-  .col-step{ display:flex; }
-  .col-step .stepper{ flex-direction:column; gap:var(--s4); }
-  .col-step .stepper-label{ min-width:0; font-size:12px; line-height:1; }
-  .col-step .ctrl-btn{ width:36px; height:36px; padding:0; }
-  .col-step #startMinus svg{ transform:rotate(90deg); }
-  .col-step #startPlus svg{ transform:rotate(90deg); }
-  .col-tools{ display:flex; flex-direction:column; gap:var(--s8); }
-  .col-tools .ctrl-btn{ width:44px; height:44px; padding:0; border-radius:22px; background:var(--card); }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* шапки и нижние ряды по Figma */
-  .hdr-tempo, .ear-hdr{ display:flex; align-items:center; gap:var(--s16); margin:0 0 var(--s16); }
-  .hdr-title{ font:700 20px var(--sf); color:#fff; letter-spacing:-.03em; flex:0 0 auto; }
-  .hdr-tempo input[type=range]{ flex:1 1 auto; min-width:0; margin:0; }
-  .hdr-tempo b{ font-weight:500; font-size:14px; color:#8e8e93; white-space:nowrap; }
-  .hdr-tempo b .bpm-unit{ color:#8e8e93; }
-  .hdr-tempo input[type=range]{ -webkit-appearance:none; appearance:none; height:10px; border-radius:5px; background:linear-gradient(90deg,#fff var(--p,40%),#2c2c2e var(--p,40%)); }
-  .hdr-tempo input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:0; height:0; }
-  .hdr-tempo input[type=range]::-moz-range-thumb{ width:0; height:0; border:none; }
-  .hdr-track{ flex:0 0 106px; height:10px; border-radius:5px; background:#2c2c2e; overflow:hidden; }
-  .hdr-track i{ display:block; height:100%; width:0; background:#fff; border-radius:5px; transition:width .3s ease; }
-  .ear-hdr .ear-levelbtn{ margin-left:auto; flex:0 1 auto; min-width:0; width:auto; height:auto; padding:0; background:none !important; color:var(--green); font:500 14px var(--sf); display:inline-flex; align-items:center; gap:var(--s4); white-space:nowrap; overflow:hidden; }
-  .ear-hdr .ear-levelbtn .star{ display:none; }
-  .dock .dock-key{ width:100%; height:44px; border:none; border-radius:22px; background:var(--card); color:#f2f2f7; font:600 14px var(--sf); padding:0 var(--s16); display:flex; align-items:center; justify-content:space-between; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .scales-q{ display:inline-flex; }
-  body.chords-mode .scales-q, body.ear-mode .scales-q{ display:none; }
-  #sec-scales .tabs-row, #sec-ear .ear-top, #sec-chords > .chord-fit{ position:relative; padding-bottom:var(--s20,20px); margin-bottom:var(--s20,20px); }
-  #sec-scales .tabs-row::after, #sec-ear .ear-top::after, #sec-chords > .chord-fit::after{ content:''; position:absolute; left:-20px; bottom:0; width:calc(100% + 40px); height:2px; background:#1c1c1e; }
-  #sec-scales .board-label-row{ display:none; }
-  #sec-scales .board-card, #sec-ear .ear-card{ min-height:clamp(288px, calc(100dvh - 408px - var(--dock-extra)), 436px); flex:0 0 auto; display:flex; flex-direction:column; justify-content:space-between; padding:var(--s20,20px); }
-  #sec-scales .board-card .now{ display:flex; justify-content:space-between; align-items:center; margin:0; padding:0 var(--s20,20px); }
-  #sec-scales .board-card svg#board{ margin:auto 0; }
-  .player .controls{ display:flex; align-items:center; justify-content:space-between; padding:0 var(--s4); margin-top:var(--s16); }
-  .player .controls .ctrl-btn{ background:transparent !important; }
-  .player .controls .play-btn{ width:56px; height:56px; border-radius:22px; background:var(--green) !important; color:#000; }
-  #sec-ear .ear-stars .ear-key{ display:none; }
-  .ear-tools-row{ display:flex; justify-content:space-between; align-items:center; }
-  .ear-tools-row .ctrl-btn{ background:transparent !important; }
-  .player{ border-top:none !important; padding-top:0 !important; margin-top:0; }
+  body.chords-mode .scales-q{ display:none; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   #chordBar{ display:none; }
-  #sec-chords .chord-meta, #chordMeta{ flex:0 0 auto; }
-  #sec-chords > .chord-fit{ height:auto !important; min-height:36px; }
+  
+  
 
   /* гриф: единые кружки и линии по Figma */
-  .note-circle{ fill:#2c2c30; stroke:#000; stroke-width:1; vector-effect:non-scaling-stroke; }
-  .note-circle.active{ fill:#fff; stroke:#fff; stroke-width:1; }
-  .note-circle.played{ fill:#2c2c30; opacity:.55; }
-  .note-num{ fill:#f2f2f7; }
-  .note-num.active{ fill:#000; }
+  
+  
+  
+  
+  
 
   /* Слух: галочка у названия, «Показать всё» закреплено слева от ступеней */
-  #sec-ear #earMark{ flex:0 0 auto; width:38px; height:38px; margin:0; padding:0; border-radius:50%; background:transparent !important; color:#fff; display:inline-flex; align-items:center; justify-content:center; }
-  #sec-ear #earMark.on{ background:var(--green) !important; color:#000; }
-  #sec-ear .ear-top{ gap:var(--s8); }
-  .ear-slotsrow{ display:flex; align-items:center; gap:var(--s8); padding:0 0 0 var(--s20,20px); }
-  .ear-slotsrow .ear-next{ flex:0 0 auto; height:36px; padding:0 var(--s16); animation:none; }
-  .ear-slotsrow .ear-next:disabled{ opacity:.4; }
-  .ear-slotsrow .ear-slots{ flex:1 1 auto; min-width:0; padding-left:0; }
-  .ear-cap .ear-r{ margin-left:auto; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
-  .ear-cap .ear-stars{ display:inline-flex; margin-left:8px; }
-  .ear-cap #earTitle{ flex:0 1 auto; }
-  #sec-ear .ear-card > .ear-bw{ flex:0 0 auto; width:100%; height:clamp(110px, calc(100dvh - 590px - var(--dock-extra)), 207px); overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-  .ear-bw::-webkit-scrollbar{ display:none; }
-  .ear-bw > #earBoard{ height:100%; }
-  #sec-ear .ear-card{ justify-content:flex-start; }
-  #sec-ear .ear-card > .ear-bw{ margin:auto 0; }
-  .ear-slot:not(.ok):not(.given):not(.hint):not(.cur):not(.is-now){ box-shadow:none; }
-  #sec-scales .board-card .now .step-desc{ font-size:14px; font-weight:700; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* ===== точная сетка Figma (390 × 844): поля 20, шапка до 184, карточка с 204 ===== */
   body{ padding:20px 20px 0; }
-  .topbar{ height:44px; margin-bottom:19px; }
-  .hdr-tempo, .ear-hdr{ height:24px; margin:0; }
-  body.ear-mode .topbar{ margin-bottom:15px; }
-  #sec-scales .tabs-row{ margin-top:19px; height:36px; box-sizing:content-box; padding-bottom:22px; margin-bottom:20px; }
-  #sec-ear .ear-top{ margin-top:15px; height:44px; box-sizing:content-box; padding-bottom:22px; margin-bottom:20px; }
-  #sec-scales #pitchTabs, #sec-scales .scale-tabs{ height:36px; }
-  #sec-scales .tabs-row .scale-tab{ width:36px; min-width:36px; height:36px !important; padding:0 !important; }
-  #sec-ear #earMelodies{ height:44px; }
-  .player .controls{ height:68px; margin-top:32px; padding:0 var(--s4); box-sizing:border-box; }
-  .dock{ gap:20px; max-width:none; }
-  .dock .seg{ width:130px; }
-  .dock-scales select, .dock .dock-key{ width:200px; }
-  .wrap{ padding-bottom:calc(84px + var(--dock-extra)); }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* Аккорды по Figma */
   body.chords-mode{ padding:20px 20px 0; }
-  #sec-chords{ gap:0; }
-  #sec-chords > .chord-top{ height:24px; align-items:center; margin:0 !important; }
-  #sec-chords > .chord-fit{ margin:23px 0 20px !important; height:26px !important; min-height:26px; box-sizing:content-box; padding-bottom:28px; }
-  #sec-chords .chord-fit .chip{ height:26px; min-height:26px; }
-  #sec-chords > .chord-stage{ flex:0 0 auto; height:clamp(300px, calc(100dvh - 450px - var(--dock-extra)), 394px); gap:8px; }
-  .chord-boardcard{ padding:20px 0; }
-  #sec-chords > #chordAlt{ margin-top:40px !important; }
-  #sec-chords > #chordAlt, #sec-chords > #songSet{ height:26px; display:flex; align-items:center; gap:8px; }
-  #sec-chords > #songSet{ margin-top:12px !important; }
-  .ear-slotsrow{ padding:0; }
-  .ear-slotsrow .ear-slots{ --ss:36px; height:36px; padding:0; -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 14px),transparent 100%); mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 14px),transparent 100%); }
-  .ear-slotsrow{ margin:0 0 0 0; height:60px; align-items:center; }
-  #sec-chords .fit-chip:not(.active){ background:transparent; color:#aeaeb2; }
-  #sec-chords .chord-notes{ font-size:12px; color:#8e8e93; letter-spacing:.04em; }
-  #sec-chords .chord-sub{ font-size:14px; color:#8e8e93; font-weight:500; }
-  #sec-scales .board-card .now{ padding:0; }
-  #sec-scales .board-card .now .step-desc, #sec-ear .ear-cap #earTitle{ color:#fff; font-weight:700; }
-  .ear-slotsrow .ear-next.ghost{ background:#2c2c2e; width:44px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
-  .ear-slotsrow .ear-next.ghost.on{ background:#3a3a3c; color:#fff; }
-  #sec-ear .ear-card{ position:relative; }
-  #sec-ear .ear-card > .player{ position:absolute; left:0; right:0; bottom:-30px; height:22px; margin:0 !important; display:flex; align-items:center; justify-content:center; text-align:center; }
-  #sec-ear .ear-card > .player .now{ width:100%; justify-content:center; }
-  .card-note{ font-size:14px; line-height:1.4; color:#8e8e93; text-align:center; padding:0 20px 4px; min-height:20px; }
-  #sec-chords > .chord-fit:has(.fit-text:empty){ display:flex !important; }
-  #sec-chords > #chordAlt:empty, #sec-chords > #songSet:empty{ display:flex !important; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* разделитель шапки — на всю ширину, вне прокручиваемых рядов (раньше его обрезал overflow) */
-  #sec-scales .tabs-row::after, #sec-ear .ear-top::after, #sec-chords > .chord-fit::after{ content:none !important; }
-  .wrap{ position:relative; }
-  .wrap::before{ content:''; position:absolute; left:-20px; right:-20px; top:162px; height:2px; background:#1c1c1e; pointer-events:none; }
-  body.ear-mode .wrap::before, body.chords-mode .wrap::before{ top:162px; }
+  
+  
+  
+  
   /* кольца, пульсации и тени не режутся границами */
-  svg#board, svg#earBoard, svg#chordBoard{ overflow:visible; }
-  .ear-slotsrow .ear-slots{ box-sizing:content-box; height:36px; padding:4px 0; margin:-4px 0; }
-  .ear-slot.cur{ box-shadow:0 0 0 2px #fff; }
+  
+  
+  
   /* ряды, которые листаются, уходят под край экрана, а не обрезаются полем 20 */
-  #sec-scales .tabs-row{ margin-right:-20px; padding-right:20px; }
-  #sec-ear #earMelodies{ margin-right:-20px; padding-right:20px; }
-  #sec-chords > .chord-fit .fit-text, #sec-chords > #chordAlt, #sec-chords > #songSet{ margin-right:-20px; padding-right:20px; }
-  .note-circle[data-mel]{ stroke:var(--green); stroke-width:3; }
-  .note-circle[data-dim]{ opacity:.35; }
-  .ear-tools-row{ justify-content:space-between; }
-  #sec-ear .ear-player .controls{ justify-content:space-between; }
+  
+  
+  
+  
+  
+  
+  
 
   /* ===== раздел «Песни»: список, экран песни справа ===== */
-  .dock .seg{ width:172px; }
-  .dock-scales select, .dock .dock-key{ width:100% !important; min-width:0; }
-  body.songs-mode .topbar{ margin-bottom:15px; }
-  body.songs-mode .scales-q{ display:none; }
-  body.songs-mode .dock-songs{ justify-content:flex-end; }
-  .songs-state{ margin-left:auto; font-size:14px; color:#8e8e93; }
-  .songs-search{ height:44px; margin:15px 0 0; padding:0 var(--s16); border-radius:22px; background:var(--card); display:flex; align-items:center; gap:var(--s8); color:#8e8e93; box-sizing:border-box; }
-  .songs-search input{ flex:1 1 auto; min-width:0; border:none; outline:none; background:transparent; color:#f2f2f7; font:500 16px var(--sf); -webkit-appearance:none; appearance:none; }
-  .songs-search input::-webkit-search-cancel-button{ display:none; }
-  #sec-songs .ear-hdr{ margin-bottom:0; }
-  .song-list{ margin-top:42px; height:clamp(200px, calc(100dvh - 290px - var(--dock-extra)), 560px); overflow-y:auto; scrollbar-width:none; display:flex; flex-direction:column; gap:var(--s12); padding:0 0 var(--s8); }
-  .song-list::-webkit-scrollbar{ display:none; }
-  .song-row{ flex:0 0 auto; display:flex; align-items:center; gap:var(--s12); padding:var(--s12) var(--s12) var(--s12) var(--s20,20px); border-radius:20px; background:var(--card); cursor:pointer; min-height:68px; box-sizing:border-box; }
-  .song-row:active{ background:#232326; }
-  .song-row .sr-t{ flex:1 1 auto; min-width:0; }
-  .song-row b{ display:block; font:600 16px var(--sf); color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .song-row i{ display:block; font:500 14px var(--sf); font-style:normal; color:#8e8e93; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .song-row button{ flex:0 0 44px; width:44px; height:44px; border:none; border-radius:50%; background:#2c2c2e; color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
-  .song-empty{ margin-top:62px; display:flex; flex-direction:column; gap:var(--s8); padding:var(--s20,20px); border-radius:20px; background:var(--card); }
-  .song-empty b{ font:700 20px var(--sf); color:#fff; letter-spacing:-.03em; }
-  .song-empty span{ font-size:14px; line-height:1.4; color:#8e8e93; }
-  .song-empty pre{ margin:var(--s8) 0 0; font:400 15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; color:#8e8e93; }
-  .song-empty pre::first-line{ color:var(--green); font-weight:700; }
-  .song-empty[hidden], .song-list[hidden]{ display:none !important; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* экран песни: выезжает справа поверх всего */
   .song-screen{ position:fixed; left:0; top:var(--ssy,0px); width:100%; height:var(--ssh,100dvh); z-index:70; background:#000; display:flex; flex-direction:column; padding:20px 20px max(0px, calc(var(--sab) - 12px)); box-sizing:border-box; transform:translateX(100%); visibility:hidden; transition:transform .34s var(--ease), visibility 0s linear .34s; }
@@ -1377,8 +1082,8 @@
   .ss-fab .play-btn{ background:var(--green) !important; color:#000; }
   #songCtl{ background:#2c2c2e; color:#fff; }
   #songCtl:active{ background:var(--sel); }
-  .tone-sheet .hdr-title{ min-width:104px; }
-  .tone-sheet .hdr-tempo b{ min-width:64px; }
+  
+  
   .ss-tools{ display:none; flex:0 0 auto; justify-content:flex-end; gap:var(--s8); }
   .song-screen[data-mode="edit"] .ss-card{ flex-direction:column; gap:var(--s12); }
   .song-screen[data-mode="edit"] .ss-tools{ display:flex; }
@@ -1403,7 +1108,7 @@
   .ss-del{ flex:0 0 auto; align-self:center; margin:0 0 var(--s12); height:36px; padding:0 var(--s16); border:none; border-radius:18px; background:transparent; color:#8e8e93; font:500 14px var(--sf); cursor:pointer; }
   .ss-del.armed{ background:#ff453a; color:#fff; }
   .ss-play{ flex:0 0 auto; padding:var(--s16) 0 var(--s12); display:flex; flex-direction:column; gap:var(--s12); }
-  .ss-play .controls{ display:flex; align-items:center; justify-content:space-between; height:68px; margin:0; padding:0 var(--s4); box-sizing:border-box; }
+  
   .ss-play .ctrl-btn{ background:transparent !important; }
   .ss-play .play-btn{ width:56px; height:56px; border-radius:22px; background:var(--green) !important; color:#000; }
   .ss-play .aa{ font:700 20px var(--sf); display:inline-flex; align-items:baseline; }
@@ -1416,23 +1121,23 @@
   .ss-dg:active{ background:var(--card); }
   .ss-dg b{ font:700 14px var(--sf); color:#fff; }
   .ss-dg svg{ width:74px; height:83px; display:block; }
-  #sec-ear .ear-card > .player .ear-status{ font-size:14px; font-weight:500; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  #sec-ear .ear-card > .player .now .ear-status{ position:static; width:100%; height:22px; clip:auto; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; text-align:center; line-height:22px; font-size:14px; font-weight:500; color:#8e8e93; }
-  #sec-ear .ear-card > .player .now .ear-status.ok{ color:#fff; }
-  #sec-ear .ear-card > .player .now .ear-status.bad{ color:#ff453a; }
-  .dock .dock-key{ white-space:nowrap; padding:0 var(--s8) 0 var(--s12); font-size:13px; gap:var(--s4); }
-  .dock .dock-key span, .dock .dock-key{ overflow:hidden; text-overflow:ellipsis; }
-  #sec-ear .ear-card > .player .now{ gap:var(--s8); align-items:center; }
-  #sec-ear .ear-card > .player .now .ear-status{ flex:1 1 0; width:auto; min-width:0; }
-  #sec-ear .ear-card > .player .now .step-count{ flex:0 0 auto; width:auto; }
-  #sec-ear .ear-card > .player .now .step-count:empty{ display:none; }
-  .ear-slotsrow{ gap:0; }
-  .ear-slotsrow .ear-slots{ padding:4px 12px; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%); }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   @media (hover:hover){
-    .player .controls .ctrl-btn:not(.on):not(:disabled):hover, .ss-play .ctrl-btn:not(:disabled):hover, #sec-ear .controls .ctrl-btn:not(.on):not(:disabled):hover{ background:var(--fill) !important; }
+     .ss-play .ctrl-btn:not(:disabled):hover{ background:var(--fill) !important; }
   }
-  .player .controls .ctrl-btn:not(.on):not(:disabled):active, .ss-play .ctrl-btn:not(:disabled):active, #sec-ear .controls .ctrl-btn:not(.on):not(:disabled):active{ background:var(--sel) !important; }
-  .controls .ctrl-btn{ transition:background .18s ease, transform .12s ease; }
+   .ss-play .ctrl-btn:not(:disabled):active{ background:var(--sel) !important; }
+  
   .ss-dg{ flex-direction:column-reverse; gap:0; padding:var(--s8) 0 var(--s8); background:var(--fill); border-radius:14px; }
   .ss-dg svg{ opacity:.6; transition:opacity .2s ease; height:78px; margin-bottom:2px; }
   .ss-dg b{ font:700 14px var(--sf); color:#aeaeb2; margin-top:0; transition:color .2s ease; }
@@ -1462,21 +1167,21 @@
   .song-sp b, .tone-sheet b{ min-width:52px; text-align:right; color:#8e8e93 !important; font-weight:500 !important; font-size:14px; white-space:nowrap; }
   .tone-back{ position:absolute; inset:0; z-index:5; background:rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity .25s ease; }
   .tone-sheet{ position:absolute; left:0; right:0; bottom:0; z-index:6; background:#1c1c1e; border-radius:22px 22px 0 0; padding:var(--s8) 20px calc(var(--s20,20px) + env(safe-area-inset-bottom)); transform:translateY(105%); visibility:hidden; transition:transform .34s var(--ease), visibility 0s linear .34s; display:flex; flex-direction:column; gap:var(--s16); }
-  .tone-sheet .hdr-tempo{ height:44px !important; margin:0 !important; }
+  
   .tone-reset{ align-self:center; height:36px; padding:0 var(--s16); border:none; border-radius:18px; background:#2c2c2e; color:#fff; font:500 14px var(--sf); cursor:pointer; }
   .song-screen.tone-open .tone-back{ opacity:1; pointer-events:auto; }
   .song-screen.tone-open .tone-sheet{ transform:none; visibility:visible; transition:transform .34s var(--ease), visibility 0s; }
   .song-screen[data-mode="edit"] .tone-sheet, .song-screen[data-mode="edit"] .tone-back{ display:none; }
 
   /* нижняя панель: высота 48, радиус 24; при safe-area отступы 38 = радиус экрана 62 − радиус панели 24 */
-  .dock .seg{ height:48px; padding:2px; border-radius:24px; box-sizing:border-box; align-items:stretch; }
-  .dock .seg::before{ top:2px; bottom:2px; border-radius:22px; }
-  .dock .seg button{ height:44px; border-radius:22px; }
-  .dock select#patternSelect, .dock .ear-levelbtn, .dock .dock-key{ height:48px; border-radius:24px; }
-  .dock .lib-open{ width:48px; height:48px; flex:0 0 48px; border-radius:24px; }
+  
+  
+  
+  
+  
 
   /* мягкий край у горизонтальных лент: затухание появляется только там, где есть что прокручивать */
-  .edge-fade{ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%) !important; mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%) !important; }
+  
 
   /* шторка библиотеки: единый ритм 16/8, концентричные скругления (чип 10 + поле 16 = 26), безопасная зона */
   .sheet{
@@ -1523,17 +1228,17 @@
   #earSheet .ear-dot{ flex:none; width:100%; height:auto; aspect-ratio:1; border-radius:50%; }
 
   /* окно ладов в аккордах: стрелки не нужны */
-  .col-step{ display:none !important; }
+  
 
   /* аккорды: эффектная смена текста и пальцев */
   @keyframes chordIn{ 0%{ opacity:0; transform:translateY(20px) scale(.72); filter:blur(8px); } 55%{ opacity:1; transform:translateY(-2px) scale(1.07); filter:blur(0); } 100%{ opacity:1; transform:none; filter:none; } }
   @keyframes subIn{ from{ opacity:0; transform:scale(.97); filter:blur(8px); } to{ opacity:1; transform:none; filter:blur(0); } }
   @keyframes dotPop{ 0%{ opacity:0; transform:scale(.2); } 60%{ opacity:1; transform:scale(1.25); } 100%{ transform:scale(1); } }
-  #chordName.txt-in{ animation:chordIn .55s cubic-bezier(.2,.9,.3,1) both !important; transform-origin:left center; }
-  #chordMeta.txt-in{ animation:subIn .4s cubic-bezier(.2,.8,.2,1) .06s both !important; }
-  #chordSub.txt-in{ animation:subIn .4s cubic-bezier(.2,.8,.2,1) .12s both !important; }
-  #chordBoard circle{ transform-box:fill-box; transform-origin:center; animation:dotPop .38s cubic-bezier(.2,.9,.3,1) both; }
-  @media (prefers-reduced-motion:reduce){ #chordName.txt-in, #chordMeta.txt-in, #chordSub.txt-in{ animation:txtFade .3s ease both !important; } #chordBoard circle{ animation:none; } }
+  
+  
+  
+  
+  @media (prefers-reduced-motion:reduce){   }
 
   /* без капса; больше воздуха в шторке мелодий (шаг 8/16/24/32, радиус 30 = поле 16 + номер 14) */
   .ear-grp h3, .hp-h{ text-transform:none !important; letter-spacing:0 !important; font-size:16px; color:#aeaeb2; }
@@ -1547,30 +1252,30 @@
   #earSheet .ear-lv-t b .star{ display:none; }
 
   /* единый стиль кружков с цифрами: 32px, 14/600, серый на заливке; текущий — белое кольцо, готово — зелёный */
-  .ear-lv-n, .ear-dot, .ear-slot{ width:32px; height:32px; border-radius:50%; font:600 14px/32px var(--sf); color:#aeaeb2; text-align:center; }
+  .ear-lv-n, .ear-dot{ width:32px; height:32px; border-radius:50%; font:600 14px/32px var(--sf); color:#aeaeb2; text-align:center; }
   .ear-lv-n{ background:#3a3a3c; color:#aeaeb2; }
-  .ear-slotsrow .ear-slots{ --ss:32px; height:32px; }
+  
   #earSheet .ear-lv-dots{ gap:var(--s4); }
   #earSheet .ear-dot{ width:32px; height:32px; aspect-ratio:auto; justify-self:start; padding:0; background:#3a3a3c; color:#aeaeb2; font:600 14px/32px var(--sf); }
   #earSheet .ear-lv-dots{ grid-template-columns:repeat(9,32px); }
-  .ear-dot.done, .ear-slot.ok, .ear-slot.given{ background:var(--green); color:#000; }
-  .ear-dot.cur, .ear-slot.cur{ box-shadow:0 0 0 2px #fff; }
+  .ear-dot.done{ background:var(--green); color:#000; }
+  .ear-dot.cur{ box-shadow:0 0 0 2px #fff; }
   #earSheet .ear-dot.done{ background:var(--green); color:#000; }
 
   /* смена аккорда: буквы выкатываются по очереди (как в iOS-счётчиках), подписи едут вверх, пальцы волной */
   @keyframes chRoll{ 0%{ transform:scale(.7); opacity:0; filter:blur(10px); } 100%{ transform:none; opacity:1; filter:blur(0); } }
   @keyframes chUp{ from{ transform:scale(.97); opacity:0; filter:blur(8px); } to{ transform:none; opacity:1; filter:blur(0); } }
   @keyframes chPop{ 0%{ transform:scale(0); opacity:0; } 70%{ transform:scale(1.18); opacity:1; } 100%{ transform:scale(1); } }
-  #chordName.roll{ overflow:clip; padding-block:var(--s4); margin-block:calc(var(--s4) * -1); }
-  #chordName .ch{ display:inline-block; animation:chRoll .62s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--i) * 55ms); will-change:transform; }
-  #chordName.txt-in{ animation:none !important; }
-  #chordMeta.txt-in{ animation:chUp .5s cubic-bezier(.16,1,.3,1) .12s both !important; }
-  #chordSub.txt-in{ animation:chUp .5s cubic-bezier(.16,1,.3,1) .2s both !important; }
-  #chordBoard circle{ animation:chPop .45s cubic-bezier(.2,1.1,.3,1) both; }
-  #chordBoard circle:nth-of-type(2){ animation-delay:.05s; } #chordBoard circle:nth-of-type(3){ animation-delay:.1s; }
-  #chordBoard circle:nth-of-type(4){ animation-delay:.15s; } #chordBoard circle:nth-of-type(5){ animation-delay:.2s; }
-  #chordBoard circle:nth-of-type(6){ animation-delay:.25s; } #chordBoard circle:nth-of-type(n+7){ animation-delay:.3s; }
-  @media (prefers-reduced-motion:reduce){ #chordName .ch{ animation:txtFade .3s ease both; } #chordMeta.txt-in, #chordSub.txt-in{ animation:txtFade .3s ease both !important; } }
+  
+  
+  
+  
+  
+  
+   
+   
+   
+  @media (prefers-reduced-motion:reduce){   }
 
   .ear-lv-n{ display:flex; align-items:center; justify-content:center; line-height:0; }
   .ear-lv-n svg{ display:block; }
@@ -1591,6 +1296,7 @@
   :root{ --play-size:56px; }
   .play-btn, .bar-play{ width:var(--play-size) !important; height:var(--play-size) !important; flex:0 0 var(--play-size) !important; border-radius:50% !important; background:var(--green) !important; color:#000 !important; border:none; padding:0; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
   .play-btn svg, .bar-play svg{ display:block; width:26px; height:26px; }
+
 /* ================= REDESIGN (Figma · Section 3) ================= */
 :root{ --green:#8fe100; --glass:rgba(28,28,30,.6); --bar:#141415; --grey:#8e8e93; --hair:rgba(255,255,255,.16); }
 body{ font-family:var(--sf); }
@@ -1664,153 +1370,161 @@ body{ font-family:var(--sf); }
 .tone-sheet .sl-wrap{ height:24px; }
 .tone-reset{ align-self:stretch !important; margin:0 30px 40px !important; height:44px !important; border-radius:22px !important; background:#fff !important; color:#1a1a1b !important; font:700 16px var(--sf) !important; }
 .ss-fab #songScroll{ order:3; } .ss-fab #songEditBtn{ order:1; } .ss-fab #songCtl{ order:2; }
-/* ---- общая оболочка: шапка на чёрном, нижняя плашка #141415, док по центру ---- */
-:root{ --hp:env(safe-area-inset-top, 0px); --dockH:calc(48px + 40px + var(--dock-extra, 0px)); }
-html, body{ background:#000; }
-.wrap{ margin:0 !important; width:100% !important; max-width:none !important; padding:0 30px !important; min-height:100dvh; display:flex; flex-direction:column; box-sizing:border-box; position:relative; }
-.wrap::before, .wrap::after{ display:none !important; }
-.topbar{ position:absolute !important; top:calc(var(--hp) + 16px); right:30px; width:auto !important; height:44px; margin:0 !important; padding:0 !important; z-index:6; }
-.topbar-tools{ gap:8px !important; align-items:center; }
-.topbar .ctrl-btn, .topbar .sound-toggle{ width:44px !important; height:44px !important; border-radius:30px !important; background:transparent !important; color:#fff; }
-.topbar #openSettings{ background:var(--glass) !important; -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12); }
-.topbar .ctrl-btn svg{ width:22px; height:22px; }
-.section{ flex:1 1 auto; display:flex; flex-direction:column; min-height:0; }
+
+/* ================= ГЛАВНЫЕ ЭКРАНЫ — пересобраны по Figma (402×874) ================= */
+:root{ --hp:env(safe-area-inset-top, 0px); --dock-extra:0px; }
+html, body{ margin:0; padding:0; background:#000; height:100dvh; overflow:hidden; }
+body{ font-family:var(--sf); color:#fff; -webkit-font-smoothing:antialiased; }
+.nv-hidden{ display:none !important; }
+.wrap{ position:relative; width:100%; height:100dvh; max-width:none; margin:0; padding:0; display:flex; flex-direction:column; background:#000; }
+.section{ position:relative; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
 .section.is-hidden{ display:none; }
-/* заголовок экрана */
-.hdr-tempo, .ear-hdr{ flex-wrap:wrap !important; height:auto !important; margin:0 !important; padding-top:calc(var(--hp) + 16px); row-gap:12px; align-items:center; }
-.hdr-title{ flex:0 0 100%; height:44px; font:700 35.2px/44px var(--sf) !important; letter-spacing:-.01em; color:#fff; }
-.hdr-tempo .bpm-unit{ display:none; }
-.hdr-tempo input[type=range]{ flex:1 1 0; }
-.hdr-tempo > b{ flex:0 0 auto; }
-.tabs-row{ height:auto !important; margin:18px -30px 0 !important; padding:0 30px 30px !important; border-bottom:1px solid var(--hair); gap:4px !important; overflow-x:auto; align-items:center; }
-.scale-tab, .position-tab{ height:44px !important; min-width:44px; padding:0 16px !important; border-radius:22px !important; background:transparent !important; color:#fff !important; font:700 16px var(--sf) !important; display:inline-flex; align-items:center; justify-content:center; box-shadow:none; }
-.scale-tab.active, .position-tab.active{ background:var(--glass) !important; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12) !important; }
-/* гриф без карточки */
-.board-card{ background:transparent !important; padding:20px 0 24px !important; border-radius:0 !important; min-height:0 !important; flex:1 1 auto !important; }
-.board-card .now{ padding:0; min-height:0 !important; order:-1; position:relative; }
-.board-card .step-desc{ font:700 14px var(--sf) !important; color:#fff !important; }
-.board-card .step-desc::after{ content:''; display:inline-block; width:7px; height:7px; margin:0 0 3px 8px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) scale(.8); }
-.board-card .step-count{ font:400 14px var(--sf) !important; color:var(--grey) !important; }
-.card-note{ display:none !important; }
-.pat-sel{ position:absolute; left:0; top:0; width:70%; height:30px; opacity:0; z-index:2; font-size:16px; }
-/* нижняя плашка с кнопками */
-.player{ margin:0 -30px !important; padding:20px 30px calc(var(--dockH) + 12px) !important; background:var(--bar); border:0 !important; border-top:0 !important; flex:0 0 auto; }
-.board-card ~ .player{ margin-top:auto !important; }
-.controls{ padding:0 !important; width:100%; justify-content:space-between; }
-.controls .ctrl-btn{ color:#fff; }
-.controls .ctrl-btn.skip:disabled, .controls .ctrl-btn:disabled{ opacity:.35; }
-/* док */
-.dock{ background:transparent !important; height:auto !important; padding:0 30px calc(40px + var(--dock-extra, 0px)) !important; justify-content:center !important; pointer-events:none; max-width:none !important; }
-.dock > *{ pointer-events:auto; }
-.dock-slot{ display:none !important; }
-.dock .seg{ width:172px !important; background:#1c1c1e !important; }
-.wrap{ padding-bottom:0 !important; }
-/* ---- общее: линия шапки теперь border-bottom ---- */
-body{ padding:0 !important; }
-#sec-scales .tabs-row::after, #sec-ear .ear-top::after, #sec-chords > .chord-fit::after{ display:none !important; }
-#sec-scales .tabs-row, #sec-ear .ear-top, #sec-chords > .chord-fit{ margin:18px -30px 0 !important; padding:0 30px 30px !important; height:auto !important; min-height:0 !important; box-sizing:border-box !important; border-bottom:1px solid var(--hair); }
-.player{ margin:0 -30px !important; }
-#sec-scales > .player, #sec-ear > .ear-player{ margin:auto -30px 0 !important; padding:20px 30px calc(var(--dockH) + 12px) !important; background:var(--bar) !important; }
-.board-card .player, .ear-card > .player{ margin:0 !important; padding:0 !important; background:transparent !important; }
-/* ---- Слух ---- */
-.ear-hdr{ padding-top:calc(var(--hp) + 16px); }
-.ear-hdr .hdr-track{ flex:1 1 0 !important; height:10px; }
-.ear-hdr .ear-levelbtn{ position:absolute !important; opacity:0; pointer-events:none; }
-#sec-ear .ear-top{ gap:8px !important; display:flex !important; align-items:center; overflow-x:auto; }
-#earMark{ flex:0 0 44px; width:44px !important; height:44px !important; border-radius:30px !important; background:var(--glass) !important; color:#fff; }
-#earMark[aria-pressed="true"]{ background:rgba(143,225,0,.5) !important; }
-#sec-ear #earMelodies{ display:flex !important; gap:4px !important; margin:0 !important; padding:0 !important; overflow:visible !important; -webkit-mask-image:none !important; mask-image:none !important; }
-#sec-ear .scale-tab{ height:44px !important; }
-.ear-card{ background:transparent !important; padding:20px 0 24px !important; border-radius:0 !important; position:relative; min-height:0 !important; flex:1 1 auto !important; }
-.ear-cap{ font:700 14px var(--sf); color:#fff; display:flex; align-items:center; position:relative; min-height:44px; padding-right:150px; }
-.ear-cap .ear-r{ position:absolute; right:0; top:50%; transform:translateY(-50%); font:400 14px var(--sf); color:var(--grey); }
-.ear-cap .ear-stars{ display:none; }
-.ear-tools-row{ position:absolute; top:20px; right:58px; gap:8px !important; z-index:3; }
-.ear-tools-row .ctrl-btn{ width:44px !important; height:44px !important; border-radius:30px !important; background:var(--glass) !important; }
-#earLoop{ display:none !important; }
-.ear-slotsrow .ear-next, #earReveal{ width:44px; height:44px !important; border-radius:30px !important; background:var(--glass) !important; padding:0 !important; }
-/* ---- Аккорды ---- */
-#sec-chords > .chord-top{ height:auto !important; padding-top:calc(var(--hp) + 16px); align-items:center !important; gap:16px !important; min-height:44px; margin:0 !important; }
-#sec-chords .chord-name{ font:700 35.2px/44px var(--sf) !important; color:#fff; }
-#sec-chords .chord-notes, #sec-chords .chord-sub{ font:700 14px var(--sf) !important; color:var(--grey) !important; }
-#sec-chords > .chord-fit{ display:flex !important; align-items:center; gap:4px; overflow-x:auto; }
-#sec-chords > .chord-fit:has(.fit-text:empty){ display:flex !important; }
-#sec-chords .chord-fit .fit-text{ display:none; }
-#sec-chords .chord-fit .chip, #sec-chords .chord-fit button{ height:44px !important; min-height:44px; padding:0 16px; border-radius:22px; background:transparent !important; color:#fff !important; font:700 16px var(--sf) !important; border:none; }
-#sec-chords .chord-fit .chip.active, #sec-chords .chord-fit .chip.on{ background:var(--glass) !important; }
-#sec-chords .chord-fit #openLib{ flex:0 0 44px; width:44px; height:44px; padding:0; margin-left:auto; border-radius:30px; background:transparent !important; color:#fff; display:inline-flex; align-items:center; justify-content:center; }
-#sec-chords > .chord-stage{ height:auto !important; flex:1 1 auto !important; padding:20px 0 0; gap:16px !important; }
-.chord-boardcard{ background:transparent !important; padding:0 !important; border-radius:0 !important; }
-.chord-col{ flex:0 0 47px !important; width:47px !important; justify-content:flex-start !important; gap:16px; }
-.col-modes{ background:var(--glass); border-radius:100px; padding:4px; gap:4px !important; width:47px; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12); }
-.col-modes .alt-chip{ width:100% !important; height:36px !important; min-height:0 !important; border:none !important; background:transparent !important; font:500 13.3px var(--sf) !important; border-radius:100px !important; padding:0 !important; }
-.col-modes .alt-chip.active{ background:#1e1e1f !important; font-weight:700 !important; }
+/* --- общие кнопки: круг 44, иконка 22 --- */
+.wrap .ctrl-btn, .wrap .sound-toggle{ width:44px; height:44px; flex:0 0 44px; padding:0; border:none; border-radius:30px; background:transparent; color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.wrap .ctrl-btn svg{ width:22px; height:22px; display:block; }
+.wrap .ctrl-btn:disabled{ opacity:.35; }
+.glass, .topbar #openSettings, #earMark, .ear-tools .ctrl-btn, #earReveal, #earKey, .scale-tab.active, .fit-chip.active, .alt-chip.active, .col-modes, #sec-songs .songs-search{ }
+/* --- верхние инструменты --- */
+.topbar{ position:absolute; z-index:6; top:calc(var(--hp) + 16px); right:30px; height:44px; width:auto; margin:0; padding:0; }
+.topbar-tools{ display:flex; align-items:center; gap:8px; }
+.topbar .ctrl-btn svg{ width:22px; height:22px; }
+.topbar #openSettings{ background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), rgba(28,28,30,.55); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.07), inset 0 0 0 .5px rgba(255,255,255,.16), 0 6px 18px rgba(0,0,0,.32); }
+.sound-toggle{ display:none !important; }
+.topbar .chord-tools, .topbar .ear-tools, .topbar #songAdd{ display:none; }
+.topbar .scales-q{ display:inline-flex; font:700 14px var(--sf); }
+body.chords-mode .topbar .scales-q, body.songs-mode .topbar .scales-q{ display:none; }
+body.chords-mode .topbar .chord-tools{ display:flex; }
+body.ear-mode .topbar .ear-tools{ display:flex; gap:8px; }
+body.ear-mode .topbar .ear-tabbtn{ font:700 13px var(--sf); width:auto; padding:0 12px; }
+body.songs-mode .topbar #songAdd{ display:inline-flex; background:transparent; color:#fff; }
+/* --- шапка экрана: 16 / title 44 / ряды; низ — линия 16% --- */
+.hd{ flex:0 0 auto; position:relative; box-sizing:border-box; padding:calc(var(--hp) + 16px) 30px 0; height:calc(var(--hp) + 177px); display:flex; flex-direction:column; gap:12px; border-bottom:1px solid rgba(255,255,255,.16); }
+.hd-chords{ height:calc(var(--hp) + 174px); }
+.hd-songs{ height:calc(var(--hp) + 174px); border-bottom:none; gap:18px; padding-bottom:30px; }
+.scr-title{ flex:0 0 44px; height:44px; display:flex; align-items:center; gap:16px; font:700 35.2px/44px var(--sf); letter-spacing:-.01em; color:#fff; white-space:nowrap; }
+.hdr-tempo{ flex:0 0 24px; height:24px; display:flex; align-items:center; gap:10px; padding:0; margin:0; }
+.hdr-tempo input[type=range]{ flex:1 1 auto; min-width:0; }
+.hdr-tempo > b{ flex:0 0 29px; width:29px; text-align:right; }
+.bpm-unit{ display:none; }
+.hd-tabs{ flex:0 0 44px; height:44px; margin-top:4px; display:flex; align-items:center; gap:4px; overflow-x:auto; scrollbar-width:none; margin-left:-0px; -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent); }
+.hd-tabs::-webkit-scrollbar{ display:none; }
+.scale-tabs, .position-tabs{ display:flex; flex:0 0 auto; gap:4px; }
+.scale-tab, .position-tab, .fit-chip, .alt-chip{ flex:0 0 auto; height:44px; min-width:44px; padding:0 16px; border:none; border-radius:22px; background:transparent; color:#fff; font:700 16px/1 var(--sf); display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; cursor:pointer; }
+.scale-tab.active, .position-tab.active, .fit-chip.active, .alt-chip.active{ background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), rgba(28,28,30,.55); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 .5px rgba(255,255,255,.16); }
+/* --- карточка с грифом (без фона) --- */
+.card{ flex:1 1 auto; min-height:0; box-sizing:border-box; display:flex; flex-direction:column; padding:20px 30px 0; position:relative; }
+.card-info{ flex:0 0 24px; height:24px; display:flex; align-items:center; justify-content:space-between; position:relative; }
+.step-desc{ font:700 14px var(--sf); color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card-info .step-desc::after{ content:''; display:inline-block; width:6px; height:6px; margin:0 0 3px 8px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.step-count{ font:400 14px var(--sf); color:#8e8e93; font-variant-numeric:tabular-nums; flex:0 0 auto; }
+.pat-sel{ position:absolute; left:0; top:0; width:70%; height:100%; opacity:0; z-index:2; font-size:16px; }
+.card-board{ flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; padding:20px 0 0; }
+.card-board svg{ width:100%; max-width:342px; height:auto; max-height:100%; display:block; overflow:visible; }
+.note-circle{ fill:#333; stroke:none; }
+.note-circle.active{ fill:#fff; }
+.note-circle.played{ fill:#333; opacity:.55; }
+.note-num{ fill:#919191; font-weight:400; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+.note-num.active{ fill:#000; }
+.string-label, .fret-num{ fill:rgba(255,255,255,.4); }
+.str-line{ stroke:#333; opacity:1; }
+.card-ticks{ flex:0 0 44px; height:44px; margin-bottom:11px; display:flex; align-items:center; justify-content:center; gap:20px; }
+.card-ticks i{ display:block; width:2px; height:10px; border-radius:1px; background:rgba(255,255,255,.3); }
+.card-ticks i.on{ width:4px; height:18px; background:#fff; }
+.card-note, .how-block, .pattern-note{ display:none !important; }
+/* --- нижняя плашка #141415: ряд кнопок 56, под ним док --- */
+.band{ flex:0 0 auto; margin-top:auto; background:#141415; padding:30px 30px calc(118px + var(--dock-extra)); }
+.controls{ display:flex; align-items:center; justify-content:space-between; height:56px; padding:0; margin:0; }
+.play-btn{ cursor:pointer; }
+/* --- Аккорды --- */
+.hd-chords .chord-line{ flex:0 0 44px; display:flex; align-items:center; gap:16px; min-width:0; padding-right:112px; overflow:hidden; }
+.chord-name{ font:700 35.2px/44px var(--sf); color:#fff; letter-spacing:-.01em; white-space:nowrap; }
+.chord-notes, .chord-sub{ font:700 14px var(--sf); color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.hd-chords .hd-tabs{ flex:0 0 44px; height:44px; margin-top:4px; align-items:center; }
+.hd-chords .fit-text{ display:flex; flex-wrap:nowrap; gap:4px; align-items:center; }
+.hd-chords .fit-chip{ height:44px; min-height:44px; padding:0 14px; }
+.hd-chords #openLib{ flex:0 0 44px; align-self:center; margin-left:auto; }
+.chord-stage{ flex-direction:row; gap:16px; padding-top:20px; }
+.chord-boardcard{ flex:1 1 0; min-width:0; display:flex; align-items:flex-start; justify-content:center; padding-top:4px; }
+.chord-boardcard{ height:250px; } .chord-boardcard svg{ width:100%; height:100%; display:block; overflow:visible; }
+.chord-col{ flex:0 0 47px; width:47px; display:flex; flex-direction:column; gap:16px; align-items:center; }
+.col-modes{ width:47px; padding:4px; box-sizing:border-box; border-radius:100px; display:flex; flex-direction:column; gap:4px; background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), rgba(28,28,30,.55); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 .5px rgba(255,255,255,.16); }
+.col-modes .alt-chip{ width:100%; min-width:0; height:36px; padding:0; border-radius:100px; font:500 13.3px var(--sf); letter-spacing:-.08px; background:transparent; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+.col-modes .alt-chip.active{ background:#1e1e1f; font-weight:600; box-shadow:0 2px 10px rgba(0,0,0,.06); }
 .col-step{ display:none; }
-.col-tools{ gap:16px !important; }
-.col-tools .ctrl-btn{ background:transparent !important; width:44px; height:44px; }
-#sec-chords > .chord-alt{ margin:auto -30px 0 !important; padding:20px 40px 0 30px !important; background:var(--bar); flex:0 0 auto; display:flex; flex-direction:column; gap:6px; }
-#sec-chords > .chord-alt.song-set{ margin:0 -30px !important; padding:6px 40px calc(var(--dockH) + 12px) 30px !important; flex:0 0 auto; }
-#sec-chords > .chord-alt:empty{ display:none; }
-#sec-chords .chord-alt{ font:700 14px var(--sf); color:var(--grey); }
-#sec-chords .chord-alt .alt-chip{ height:44px; min-height:44px; padding:0 16px; border-radius:22px; background:transparent !important; color:#fff !important; font:700 16px var(--sf) !important; border:none; }
-#sec-chords .chord-alt .alt-chip.active{ background:var(--glass) !important; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12); }
-body.chords-mode .chord-fab, .chord-fab{ position:fixed; right:40px; bottom:calc(40px + var(--dock-extra, 0px)); z-index:21; display:none; }
+.col-tools{ display:flex; flex-direction:column; gap:16px; }
+.band-chords{ display:flex; flex-direction:column; gap:6px; padding:20px 40px calc(118px + var(--dock-extra)) 30px; }
+.chord-alt{ display:flex; flex-wrap:nowrap; align-items:center; row-gap:6px; }
+.chord-alt:empty{ display:none; }
+.chord-alt .alt-label{ flex:0 0 92px; margin-right:8px; font:700 14px var(--sf); color:#8e8e93; white-space:nowrap; }
+.chord-alt .song-gap{ flex:0 0 100%; height:0; }
+.chord-alt .alt-chip{ padding:0 10px; font-size:15px; }
+.chord-alt.song-set{ flex-wrap:wrap; }
+#chordAlt, #songSet{ min-height:44px; }
+.chord-fab{ position:fixed; z-index:21; right:40px; bottom:calc(40px + var(--dock-extra)); display:none; }
 body.chords-mode .chord-fab{ display:inline-flex; }
-/* ---- Песни: список ---- */
-#sec-songs .ear-hdr{ padding-top:calc(var(--hp) + 16px); }
-#sec-songs .hdr-title{ flex:0 0 auto; }
-.songs-state{ margin:0 0 0 10px !important; font:700 35.2px/44px var(--sf) !important; color:rgba(255,255,255,.3) !important; }
-.songs-hdr{ flex-wrap:nowrap !important; row-gap:0; }
-.songs-search{ margin:18px 0 30px !important; background:var(--bar) !important; border-radius:22px !important; justify-content:center; }
-.song-list{ margin:0 -30px !important; padding:25px 30px !important; height:auto !important; flex:1 1 auto; background:rgba(28,28,30,.7); gap:20px !important; }
-.song-row{ background:transparent !important; border-radius:0 !important; padding:0 0 20px !important; min-height:0 !important; border-bottom:1px solid #333; }
-.song-row b{ font:700 16px var(--sf) !important; }
-.song-row i{ font:400 15px var(--sf) !important; }
+/* --- Слух --- */
+.hd-prog{ flex:0 0 24px; height:24px; display:flex; align-items:center; gap:10px; }
+.hdr-track{ flex:1 1 auto; height:10px; border-radius:5px; background:#2c2c2e; overflow:hidden; }
+.hdr-track i{ display:block; height:100%; width:0; background:#fff; border-radius:5px; transition:width .3s ease; }
+.hd-prog .prog-n{ flex:0 0 auto; font:700 14px var(--sf); color:#8e8e93; }
+#earMark{ flex:0 0 44px; background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), rgba(28,28,30,.55); box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 .5px rgba(255,255,255,.16); }
+#earMark[aria-pressed="true"]{ background:rgba(143,225,0,.5); }
+#earMelodies{ display:flex; gap:4px; }
+.ear-card .card-info{ flex:0 0 44px; height:44px; }
+.ear-cap{ position:relative; display:flex; align-items:center; gap:0; font:700 14px var(--sf); color:#fff; flex:1 1 auto; min-width:0; }
+.ear-cap #earTitle::after{ content:''; display:inline-block; width:6px; height:6px; margin:0 0 3px 8px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.ear-stars{ display:none; }
+.ear-levelbtn{ position:absolute; inset:0; width:100%; opacity:0; background:none; border:none; }
+.ear-tools{ }
+.ear-tools-row{ display:flex; gap:8px; align-items:center; margin:0 12px; }
+.ear-tools-row .ctrl-btn{ background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), rgba(28,28,30,.55); box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 .5px rgba(255,255,255,.16); }
+#earLoop{ display:none; }
+.ear-bw{ flex:1 1 auto; min-height:0; display:flex; align-items:center; }
+.ear-bw svg{ width:100%; height:auto; max-height:100%; display:block; overflow:visible; }
+.slots-row{ flex:0 0 44px; height:44px; margin-bottom:11px; display:flex; align-items:center; gap:8px; }
+.ear-slots{ --ss:32px; flex:1 1 auto; min-width:0; display:flex; gap:8px; align-items:center; overflow-x:auto; scrollbar-width:none; padding:4px 0; }
+.ear-slots::-webkit-scrollbar{ display:none; }
+.ear-slot{ position:relative; flex:0 0 auto; width:32px; height:32px; border-radius:50%; font:600 14px/32px var(--sf); text-align:center; color:#aeaeb2; cursor:pointer; background:transparent; box-shadow:inset 0 0 0 1px #3a3a3c; transition:background .2s ease,color .2s ease; }
+.ear-slot[data-g]::after{ content:attr(data-g); position:absolute; top:-8px; right:-6px; min-width:18px; height:18px; padding:0 4px; border-radius:9px; background:#ff9f0a; color:#000; font:700 14px/18px var(--sf); text-align:center; }
+.ear-slot.ok, .ear-slot.given{ background:var(--green); color:#000; box-shadow:none; }
+.ear-slot.hint{ background:#48484a; color:#ebebf5; box-shadow:none; }
+.ear-slot.cur{ box-shadow:0 0 0 2px #fff; color:#fff; }
+.ear-slot.is-now{ background:#fff; color:#000; box-shadow:none; }
+.ear-slot.bad{ animation:earBad .5s ease; }
+.ear-slot.win{ animation:earWin .5s ease both; animation-delay:min(calc(var(--i) * 40ms), 400ms); }
+#earReveal, #earKey{ flex:0 0 44px; width:44px; height:44px; border-radius:30px; padding:0; border:none; color:#fff; display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), rgba(28,28,30,.55); box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 .5px rgba(255,255,255,.16); }
+#earReveal.on{ background:#3a3a3c; }
+.ear-status{ flex:0 0 auto; font:400 14px var(--sf); color:#8e8e93; padding:0 0 6px; min-height:20px; }
+.ear-status.ok{ color:#fff; } .ear-status.bad{ color:#ff453a; }
+.ear-badge{ position:absolute; top:-4px; right:-4px; min-width:20px; height:20px; padding:0 4px; border-radius:10px; background:#fff; color:#000; font:700 14px/20px var(--sf); text-align:center; }
+.play-btn{ position:relative; }
+/* --- Песни --- */
+.songs-state{ color:rgba(255,255,255,.3); }
+.songs-search{ flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; gap:8px; padding:0 16px; border-radius:22px; background:#141415; color:#8e8e93; }
+.songs-search input{ flex:0 1 auto; width:60%; min-width:0; border:none; outline:none; background:transparent; color:#f2f2f7; font:400 16px var(--sf); -webkit-appearance:none; appearance:none; }
+.songs-search input::placeholder{ color:#8e8e93; }
+.songs-search input::-webkit-search-cancel-button{ display:none; }
+.song-list{ flex:1 1 auto; min-height:0; overflow-y:auto; scrollbar-width:none; background:rgba(28,28,30,.7); padding:25px 30px calc(118px + var(--dock-extra)); display:flex; flex-direction:column; gap:20px; }
+.song-list::-webkit-scrollbar{ display:none; }
+.song-row{ flex:0 0 auto; display:flex; flex-direction:column; gap:2px; padding:0 0 20px; border-bottom:1px solid #333; cursor:pointer; background:transparent; }
+.song-row .sr-t{ min-width:0; }
+.song-row b{ display:block; font:700 16px var(--sf); color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.song-row i{ display:block; margin-top:2px; font:400 15px var(--sf); font-style:normal; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .song-row button{ display:none; }
-.song-row:last-child{ border-bottom:none; }
-.topbar #songAdd{ display:none; }
-body.songs-mode .topbar #songAdd{ display:inline-flex; width:44px; height:44px; border-radius:30px; background:transparent !important; color:#fff !important; flex:0 0 44px !important; }
-body.songs-mode .topbar #songAdd svg{ width:22px; height:22px; }
-/* ---- правки ---- */
-#sec-chords .chord-fit .fit-text{ display:contents !important; }
-#sec-chords > .chord-top{ order:1; } #sec-chords > .chord-fit{ order:2; } #sec-chords > .chord-stage{ order:3; } #sec-chords > .chord-alt{ order:4; } #sec-chords > .chord-alt.song-set{ order:5; }
-.board-card .step-desc::after{ display:none; }
-#sec-scales .board-card .step-desc::after{ display:inline-block; }
-#earTitle::after{ content:''; display:inline-block; width:7px; height:7px; margin:0 0 3px 8px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) scale(.8); }
-.ear-card > .player .now .ear-status{ text-align:left !important; font:400 14px var(--sf) !important; color:var(--grey) !important; }
-body.songs-mode .topbar #songAdd{ border:none !important; box-shadow:none !important; }
-#sec-scales .board-card svg#board, #sec-ear .ear-bw svg{ width:100%; height:auto; }
-#sec-chords .fit-chip{ height:44px !important; min-height:44px; padding:0 16px !important; min-width:44px; border-radius:22px !important; background:transparent !important; color:#fff !important; font:700 16px var(--sf) !important; border:none !important; flex:0 0 auto; }
-#sec-chords .fit-chip.active{ background:var(--glass) !important; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12); }
-#sec-chords > .chord-fit .fit-text{ display:flex !important; gap:4px; flex:1 1 auto; min-width:0; overflow-x:auto; }
-#sec-chords > .chord-alt{ flex-direction:row !important; flex-wrap:wrap; align-items:center; height:auto !important; flex-shrink:0 !important; gap:0 !important; overflow:visible !important; -webkit-mask-image:none !important; mask-image:none !important; }
-#sec-chords .chord-alt .alt-label{ flex:0 0 92px; margin-right:8px; font:700 14px var(--sf); color:var(--grey); }
-#sec-chords .chord-alt .song-gap{ flex:0 0 100%; height:6px; }
-#sec-chords .chord-alt .alt-chip{ padding:0 14px; }
-#sec-chords{ gap:0 !important; }
-#sec-chords > #chordAlt{ flex-wrap:nowrap !important; }
-#sec-chords > .chord-alt.song-set{ margin-top:0 !important; padding-top:6px !important; }
-#sec-chords .chord-alt .alt-label{ flex-basis:84px; margin-right:6px; }
-#sec-chords .chord-alt .alt-chip{ padding:0 11px !important; font-size:15px !important; }
-.ss-mini{ margin-top:0 !important; height:60px; padding-top:6px !important; }
-/* ---- стекло (Liquid Glass-подобное) ---- */
-.topbar #openSettings, .ss-back, #songEditBtn, #songCtl, .glass-btn, #earMark, .ear-tools-row .ctrl-btn, .ear-slotsrow .ear-next, #earReveal, .scale-tab.active, .position-tab.active, #sec-chords .fit-chip.active, #sec-chords .chord-alt .alt-chip.active, .col-modes, #toneX{
-  background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), rgba(28,28,30,.55) !important;
-  -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.07), inset 0 0 0 .5px rgba(255,255,255,.16), 0 6px 18px rgba(0,0,0,.32) !important; }
-.tone-sheet{ background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 40%), rgba(28,28,30,.7) !important; -webkit-backdrop-filter:blur(36px) saturate(180%); backdrop-filter:blur(36px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 .5px rgba(255,255,255,.14), 0 12px 40px rgba(0,0,0,.5) !important; }
-#earMark[aria-pressed="true"]{ background:linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,0) 50%), rgba(143,225,0,.5) !important; }
-/* ---- гриф как в макете ---- */
-.note-circle{ fill:#333 !important; stroke:none !important; }
-.note-circle.active{ fill:#fff !important; }
-.note-circle.played{ fill:#333 !important; opacity:.55; }
-.note-num{ fill:#919191 !important; font-weight:400; }
-.note-num.active{ fill:#000 !important; }
-.str-line{ stroke:#333 !important; opacity:1 !important; }
-.step-count{ font-variant-numeric:tabular-nums; }
-body.songs-mode .topbar #songAdd{ height:44px !important; align-self:center; margin:0 !important; line-height:0; }
-.tone-sheet .hdr-tempo{ flex-wrap:nowrap !important; padding-top:0 !important; padding-left:20px !important; padding-right:20px !important; }
-.tone-sheet .hdr-title{ flex:0 0 70px !important; height:auto !important; line-height:normal !important; }
+.song-empty{ margin:0; padding:30px; display:flex; flex-direction:column; gap:8px; background:rgba(28,28,30,.7); flex:1 1 auto; }
+.song-empty b{ font:700 20px var(--sf); color:#fff; }
+.song-empty span{ font-size:14px; line-height:1.4; color:#8e8e93; }
+.song-empty pre{ margin:8px 0 0; font:400 15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; color:#8e8e93; }
+.song-empty[hidden], .song-list[hidden]{ display:none !important; }
+/* --- док: 4 вкладки 42×44 в капсуле #1c1c1e --- */
+.dock{ position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; justify-content:center; padding:0 30px calc(40px + var(--dock-extra)); pointer-events:none; }
+.dock > *{ pointer-events:auto; }
+.seg{ display:flex; width:auto; padding:2px; border-radius:24px; background:#1c1c1e; gap:0; margin:0; }
+.seg button{ flex:0 0 42px; width:42px; height:44px; padding:0; border:none; border-radius:22px; background:transparent; color:#8e8e93; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:background .25s ease,color .25s ease; }
+.seg button svg{ width:22px; height:22px; display:block; }
+.seg button.active{ background:#48484a; color:#fff; }
+button:active:not(:disabled){ opacity:.85; }
+.hd-chords #openLib{ width:44px; height:44px; padding:0; border:none; border-radius:22px; color:#fff; display:inline-flex; align-items:center; justify-content:center; background:rgba(28,28,30,.6); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1819,176 +1533,113 @@ body.songs-mode .topbar #songAdd{ height:44px !important; align-self:center; mar
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-  <div class="topbar-tools">
-    <div class="chord-tools">
-        <button class="ctrl-btn" id="openCircle" title="Круг квинт"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M16.35 13.16L20.69 14.33M15.18 15.18L18.36 18.36M13.16 16.35L14.33 20.69M10.84 16.35L9.67 20.69M8.82 15.18L5.64 18.36M7.65 13.16L3.31 14.33M7.65 10.84L3.31 9.67M8.82 8.82L5.64 5.64M10.84 7.65L9.67 3.31M13.16 7.65L14.33 3.31M15.18 8.82L18.36 5.64M16.35 10.84L20.69 9.67"/></svg></button>
-      </div>
-
-    <button class="ctrl-btn scales-q" id="scalesHelpBtn" title="Подсказки" aria-label="Подсказки">?</button><div class="ear-tools"><button class="ctrl-btn ear-tabbtn" id="earTabBtn" title="Табулатура" aria-label="Табулатура">TAB</button><button class="ctrl-btn ear-qbtn" id="earHelpBtn" title="Обозначения" aria-label="Обозначения">?</button></div>
+  <div class="topbar"><div class="topbar-tools">
+    <div class="chord-tools"><button class="ctrl-btn" id="openCircle" title="Круг квинт"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M16.35 13.16L20.69 14.33M15.18 15.18L18.36 18.36M13.16 16.35L14.33 20.69M10.84 16.35L9.67 20.69M8.82 15.18L5.64 18.36M7.65 13.16L3.31 14.33M7.65 10.84L3.31 9.67M8.82 8.82L5.64 5.64M10.84 7.65L9.67 3.31M13.16 7.65L14.33 3.31M15.18 8.82L18.36 5.64M16.35 10.84L20.69 9.67"/></svg></button></div>
+    <button class="ctrl-btn" id="songAdd" title="Новая песня" aria-label="Новая песня"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="ctrl-btn scales-q" id="scalesHelpBtn" title="Подсказки" aria-label="Подсказки">?</button>
+    <div class="ear-tools"><button class="ctrl-btn ear-tabbtn" id="earTabBtn" title="Табулатура" aria-label="Табулатура">TAB</button><button class="ctrl-btn ear-qbtn" id="earHelpBtn" title="Обозначения" aria-label="Обозначения">?</button></div>
     <button class="ctrl-btn" id="openSettings" title="Настройки звука" aria-label="Настройки звука"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <button class="sound-toggle" id="soundToggle" title="Звук вкл/выкл">
   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.2 8.3a5.2 5.2 0 0 1 0 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.8 5.7a9 9 0 0 1 0 12.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 </button>
-  </div>
-  </div>
+  </div></div>
 
-  <div class="section" id="sec-scales">
-
-  <div class="hdr-tempo"><span class="hdr-title">Гамма</span><input type="range" id="tempoSlider" min="30" max="220" value="96" step="1" aria-label="Темп"><b id="bpmLabel">96<span class="bpm-unit"> уд / мин</span></b></div>
-  <div class="tabs-row">
-    <div class="scale-tabs" id="scaleTabs"></div>
-    <div class="position-tabs" id="positionTabs"></div>
-  </div>
-
-  <div class="board-card">
-    <div class="board-label-row">
-      <span class="name" id="scaleName"></span>
-      <span class="count" id="orientationLabel"></span>
+  <section class="section" id="sec-scales">
+    <div class="hd">
+      <div class="scr-title">Гамма</div>
+      <div class="hdr-tempo"><input type="range" id="tempoSlider" min="30" max="220" value="96" step="1" aria-label="Темп"><b id="bpmLabel">96<span class="bpm-unit"> уд / мин</span></b></div>
+      <div class="hd-tabs"><div class="scale-tabs" id="scaleTabs"></div><div class="position-tabs" id="positionTabs"></div></div>
     </div>
-      <div class="now"><select class="pat-sel" id="patternSelect" aria-label="Как играть эти ноты"></select>
-        <div class="step-desc" id="stepDesc"></div>
-        <div class="step-count" id="stepCount"></div>
-      </div>
-    <svg id="board" viewBox="0 0 440 250"></svg>
-    <div class="card-note" id="cardNote"></div>
-
-  </div>
-    <div class="player">
-      <div class="controls">
-        <button class="ctrl-btn" id="flipBtn" title="Перевернуть струны">
+    <div class="card">
+      <div class="card-info"><select class="pat-sel" id="patternSelect" aria-label="Как играть эти ноты"></select><div class="step-desc" id="stepDesc"></div><div class="step-count" id="stepCount"></div></div>
+      <div class="card-board"><svg id="board" viewBox="0 0 440 250"></svg></div>
+      <div class="card-ticks" id="posTicks"></div>
+    </div>
+    <div class="band"><div class="controls"><button class="ctrl-btn" id="flipBtn" title="Перевернуть струны">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16m-4-4l4 4 4-4"/></svg>
-        </button>
-        <button class="ctrl-btn skip" id="prevBtn" title="Назад">
+        </button><button class="ctrl-btn skip" id="prevBtn" title="Назад">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
-        </button>
-        <button class="play-btn" id="playBtn" title="Play">
+        </button><button class="play-btn" id="playBtn" title="Play">
           <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <button class="ctrl-btn skip" id="nextBtn" title="Далее">
+        </button><button class="ctrl-btn skip" id="nextBtn" title="Далее">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
-        </button>
-        <button class="ctrl-btn" id="resetBtn" title="Сначала">
+        </button><button class="ctrl-btn" id="resetBtn" title="Сначала">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
-        </button>
-      </div>
+        </button></div></div>
+  </section>
+
+  <section class="section is-hidden" id="sec-chords">
+    <div class="hd hd-chords">
+      <div class="chord-line"><div class="chord-name" id="chordName">—</div><div class="chord-notes" id="chordMeta"></div><div class="chord-sub" id="chordSub"></div></div>
+      <div class="hd-tabs"><span class="fit-text" id="chordFit"></span><button class="lib-open" id="openLib">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        
+      </button></div>
     </div>
-
-  <div class="how-block">
-    <div class="t-body how-title">Как играть эти ноты</div>
-    <div class="pattern-note" id="patternNote"></div>
-  </div>
-
-  </div>
-
-  <div class="section is-hidden" id="sec-chords">
-    <div class="chord-top">
-      <div class="chord-name" id="chordName">—</div>
-      <div class="chord-notes" id="chordMeta"></div>
-      <div class="chord-sub" id="chordSub"></div>
-    </div>
-    <div class="chord-fit"><span class="fit-text" id="chordFit"></span></div>
-    <div class="chord-alt" id="chordAlt"></div>
-    <div class="chord-alt song-set" id="songSet"></div>
-    <div class="chord-stage">
-      <div class="chord-boardcard">
-    <svg id="chordBoard" viewBox="0 0 298 354"></svg>
-
-      </div>
+    <div class="card chord-stage">
+      <div class="chord-boardcard"><svg id="chordBoard" viewBox="0 0 298 354"></svg></div>
       <div class="chord-col">
-    <div class="col-modes" id="playMode">
+        <div class="col-modes" id="playMode">
       <button class="alt-chip active" data-mode="strum">Бой</button>
       <button class="alt-chip" data-mode="p4" title="Перебор «четвёрка»">IV</button>
       <button class="alt-chip" data-mode="p6" title="Перебор «шестёрка»">VI</button>
       <button class="alt-chip" data-mode="p8" title="Перебор «восьмёрка»">VIII</button>
     </div>
-
-        <div class="col-step">
-      <div class="stepper">
-        <button class="ctrl-btn" id="startMinus" title="Лады ниже">
+        <div class="col-step"><div class="stepper"><button class="ctrl-btn" id="startMinus" title="Лады ниже">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg>
-        </button>
-        <span class="stepper-label" id="startLabel">1–5</span>
-        <button class="ctrl-btn" id="startPlus" title="Лады выше">
+        </button><span class="stepper-label" id="startLabel">1–5</span><button class="ctrl-btn" id="startPlus" title="Лады выше">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
-        </button>
-      </div>
-        </div>
-        <div class="col-tools">
-        <button class="ctrl-btn" id="chordFlip" title="Перевернуть струны">
+        </button></div></div>
+        <div class="col-tools"><button class="ctrl-btn" id="chordFlip" title="Перевернуть струны">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M16 4l4 4-4 4"/><path d="M20 16H4M8 12l-4 4 4 4"/></svg>
-        </button>
-        <button class="ctrl-btn" id="chordClear" title="Сбросить">
+        </button><button class="ctrl-btn" id="chordClear" title="Сбросить">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
-        </button>
-        </div>
+        </button></div>
       </div>
     </div>
+    <div class="band band-chords"><div class="chord-alt" id="chordAlt"></div><div class="chord-alt song-set" id="songSet"></div></div>
+  </section>
 
-
-  </div>
-  <div class="section is-hidden" id="sec-ear">
-  <div class="ear-hdr"><span class="hdr-title">Мелодия</span><div class="hdr-track"><i id="earProg"></i></div><button class="ear-levelbtn" id="earLevelBtn"></button></div>
-  <div class="tabs-row ear-top"><button class="ctrl-btn" id="earMark" aria-pressed="false" title="Отметить выполненным"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="scale-tabs" id="earMelodies"></div></div>
-  <div id="earLevels" hidden></div>
-  <div class="board-card ear-card">
-    <div class="ear-cap"><span id="earTitle"></span><span class="ear-stars" id="earStars"></span><span class="ear-r" id="earR"></span></div>
-    <div class="ear-slotsrow"><button class="ear-next ghost" id="earReveal" aria-pressed="false" title="Показать все ноты" aria-label="Показать все ноты"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><div class="ear-slots" id="earSlots"></div></div>
-    <div class="ear-bw" id="earBW"><svg id="earBoard" viewBox="0 0 440 300"></svg></div>
-    <div class="ear-tools-row">
-        <button class="ctrl-btn skip" id="earNote" title="Послушать нужную ноту" aria-label="Нужная нота"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="3" cy="12" r="1.3" fill="currentColor"/><circle cx="21" cy="12" r="1.3" fill="currentColor"/><path d="M3 12c1.5-7 3-7 4.5 0s3 7 4.5 0 3-7 4.5 0 3 7 4.5 0"/></svg></button>
-        <button class="ctrl-btn skip" id="earLoop" title="Зациклить мелодию" aria-label="Зациклить" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
-        <button class="ctrl-btn skip" id="earHint" title="Подсказка" aria-label="Подсказка"></button>
+  <section class="section is-hidden" id="sec-ear">
+    <div class="hd">
+      <div class="scr-title">Мелодия</div>
+      <div class="hd-prog"><div class="hdr-track"><i id="earProg"></i></div><span class="prog-n" id="earProgN"></span></div>
+      <div class="hd-tabs"><button class="ctrl-btn" id="earMark" aria-pressed="false" title="Отметить выполненным"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="scale-tabs" id="earMelodies"></div></div>
     </div>
-    <div class="player">
-      <div class="now">
-        <div class="step-desc ear-status" id="earStatus" aria-live="polite"></div>
-        <div class="step-count" id="earCount"></div>
+    <div id="earLevels" hidden></div>
+    <div class="card ear-card">
+      <div class="card-info">
+        <div class="ear-cap"><span id="earTitle"></span><span class="ear-stars" id="earStars"></span><button class="ear-levelbtn" id="earLevelBtn"></button></div>
+        <div class="ear-tools-row"><button class="ctrl-btn skip" id="earNote" title="Послушать нужную ноту" aria-label="Нужная нота"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="3" cy="12" r="1.3" fill="currentColor"/><circle cx="21" cy="12" r="1.3" fill="currentColor"/><path d="M3 12c1.5-7 3-7 4.5 0s3 7 4.5 0 3-7 4.5 0 3 7 4.5 0"/></svg></button><button class="ctrl-btn skip" id="earHint" title="Подсказка" aria-label="Подсказка"></button></div>
+        <span class="ear-r" id="earR"></span>
       </div>
+      <div class="card-board ear-bw" id="earBW"><svg id="earBoard" viewBox="0 0 440 300"></svg></div>
+      <div class="slots-row"><button class="ctrl-btn" id="earKey" title="Другие ноты (сдвинуть мелодию)" aria-label="Другие ноты"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></button><div class="ear-slots" id="earSlots"></div><button class="ear-next ghost" id="earReveal" aria-pressed="false" title="Показать все ноты" aria-label="Показать все ноты"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="ear-status-row"><div class="step-desc ear-status" id="earStatus" aria-live="polite"></div><div class="step-count" id="earCount"></div></div>
     </div>
+    <div class="band"><div class="controls"><button class="ctrl-btn skip" id="earLoop" title="Зациклить мелодию" aria-label="Зациклить" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button><button class="ctrl-btn skip" id="earPrev" title="Предыдущая мелодия" aria-label="Предыдущая мелодия"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button><button class="play-btn" id="earListen" title="Послушать мелодию" aria-label="Мелодия"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><i class="ear-badge" id="earListenN" hidden></i></button><button class="ctrl-btn skip" id="earNext" title="Следующая мелодия" aria-label="Следующая мелодия"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button><button class="ctrl-btn" id="earAgain" title="Сначала" aria-label="Сначала"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg></button></div></div>
+  </section>
 
-  </div>
-  <div class="player ear-player"><div class="controls">
-        <button class="ctrl-btn" id="earKey" title="Другие ноты (сдвинуть мелодию)" aria-label="Другие ноты"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></button>
-        <button class="ctrl-btn skip" id="earPrev" title="Предыдущая мелодия" aria-label="Предыдущая мелодия"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
-        <button class="play-btn" id="earListen" title="Послушать мелодию" aria-label="Мелодия"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><i class="ear-badge" id="earListenN" hidden></i></button>
-        <button class="ctrl-btn skip" id="earNext" title="Следующая мелодия" aria-label="Следующая мелодия"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
-        <button class="ctrl-btn" id="earAgain" title="Сначала" aria-label="Сначала"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg></button>
-  </div></div>
-  </div>
-  <div class="section is-hidden" id="sec-songs">
-    <div class="ear-hdr songs-hdr"><span class="hdr-title">Песни</span><span class="songs-state" id="songCount"></span></div>
-    <div class="songs-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="songSearch" type="search" placeholder="Поиск по названию" autocomplete="off" aria-label="Поиск песни"></div>
+  <section class="section is-hidden" id="sec-songs">
+    <div class="hd hd-songs">
+      <div class="scr-title"><span>Песни</span><span class="songs-state" id="songCount"></span></div>
+      <div class="songs-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="songSearch" type="search" placeholder="Поиск по названию" autocomplete="off" aria-label="Поиск песни"></div>
+    </div>
     <div class="song-list" id="songList"></div>
     <div class="song-empty" id="songEmpty"><b>Здесь твои песни</b><span>Нажми «+», вставь свой текст и поставь аккорды отдельной строкой над словами. Потом песню можно играть с автопрокруткой и сдвигать по тону.</span><pre>Am      F
 Строка для примера</pre></div>
-  </div>
-  <div class="dock" id="dock">
-  <nav class="seg" id="sectionSwitch">
+  </section>
+
+  <div class="dock" id="dock"><nav class="seg" id="sectionSwitch">
     <button class="active" data-section="scales" title="Гаммы" aria-label="Гаммы"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7" cy="7" r="2.3" fill="currentColor" stroke="none"/><circle cx="12.5" cy="12" r="2.3" fill="currentColor" stroke="none"/><circle cx="18" cy="17" r="2.3" fill="currentColor" stroke="none"/></svg></button>
     <button data-section="ear" title="Слух: подбери мелодию" aria-label="Слух: подбери мелодию"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
     <button data-section="chords" title="Аккорды" aria-label="Аккорды"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 3v18M12 3v18M18 3v18M6 3h12M6 9h12M6 15h12"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="2.4" fill="currentColor" stroke="none"/><circle cx="6" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg></button>
     <button data-section="songs" title="Песни" aria-label="Песни"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></button>
-  </nav>
-    <div class="dock-slot dock-scales">
-    </div>
-    <div class="dock-slot dock-ear">
-      <button class="dock-key" id="dockKey"></button>
-      
-    </div>
-    <div class="dock-slot dock-chords">
-      <button class="lib-open" id="openLib">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
-        
-      </button>
-      <button class="bar-play" id="chordStrum" title="Сыграть аккорд">
+  </nav></div>
+  <button class="bar-play chord-fab" id="chordStrum" title="Сыграть аккорд">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       </button>
-    </div>
-    <div class="dock-slot dock-songs">
-      <button class="bar-play" id="songAdd" title="Новая песня" aria-label="Новая песня"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-    </div>
-  </div>
+  <div class="nv-hidden"><button class="dock-key" id="dockKey"></button><span class="name" id="scaleName"></span><span class="count" id="orientationLabel"></span><div class="card-note" id="cardNote"></div><div class="pattern-note" id="patternNote"></div></div>
 </div>
 
     <div class="song-screen" id="songScreen" role="dialog" aria-label="Песня" aria-hidden="true">
@@ -5105,15 +4756,6 @@ renderChords();
   }).observe(el, {childList:true, characterData:true, subtree:true});
 })();
 
-// ===== редизайн: перенос управляющих элементов на новые места =====
-(function(){
-  const g = id => document.getElementById(id);
-  const lib = g('openLib'), fit = g('chordFit') && g('chordFit').parentElement; if(lib && fit) fit.appendChild(lib);
-  const st = g('chordStrum'); if(st){ st.classList.add('chord-fab'); document.body.appendChild(st); }
-  const add = g('songAdd'), tools = document.querySelector('.topbar-tools'); if(add && tools){ tools.insertBefore(add, tools.firstChild); add.classList.remove('bar-play'); }
-  const loop = g('earLoop'), ctr = document.querySelector('.ear-player .controls'), key = g('earKey'); if(key){ key.style.display = 'none'; }
-  const lv = g('earLevelBtn'), cap = document.querySelector('.ear-cap'); if(lv && cap){ lv.style.cssText = 'position:absolute;left:0;top:0;width:70%;height:100%;opacity:0;margin:0;'; cap.appendChild(lv); }
-})();
 </script>
 </body>
 </html>
