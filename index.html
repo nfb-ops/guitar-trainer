@@ -8,7 +8,7 @@
 <style>
   :root{
     --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s24:24px;
-    --sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    --sf: ui-rounded, "SF Pro Rounded", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     --wood-dark:#121214;
     --wood:#1c1c1f;
     --wood-light:#2c2c30;
@@ -1591,6 +1591,79 @@
   :root{ --play-size:56px; }
   .play-btn, .bar-play{ width:var(--play-size) !important; height:var(--play-size) !important; flex:0 0 var(--play-size) !important; border-radius:50% !important; background:var(--green) !important; color:#000 !important; border:none; padding:0; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
   .play-btn svg, .bar-play svg{ display:block; width:26px; height:26px; }
+/* ================= REDESIGN (Figma · Section 3) ================= */
+:root{ --green:#8fe100; --glass:rgba(28,28,30,.6); --bar:#141415; --grey:#8e8e93; --hair:rgba(255,255,255,.16); }
+body{ font-family:var(--sf); }
+.glass-btn, .ss-back, #songEditBtn, #songCtl{ width:44px; height:44px; flex:0 0 44px; padding:0; border:none; border-radius:30px; background:var(--glass) !important; color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12); }
+
+/* ---- экран песни ---- */
+.song-screen{ padding:0 !important; }
+.ss-top{ flex:0 0 auto !important; height:auto !important; padding:max(14px, env(safe-area-inset-top)) 30px 0 !important; gap:0 !important; align-items:flex-start !important; min-height:60px; }
+.ss-back span{ display:none; }
+.ss-state{ display:none; }
+.ss-mid{ position:relative; flex:1 1 auto; min-width:0; min-height:44px; display:grid; align-items:center; }
+.ss-ttl{ grid-area:1/1; display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center; padding:0 8px; transition:opacity .25s ease, filter .25s ease; }
+.ss-ttl .ss-title{ font:700 20px var(--sf); letter-spacing:-.03em; color:#fff; max-width:100%; }
+.ss-sub{ font:400 15px var(--sf); color:var(--grey); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.song-screen.scrolled .ss-ttl{ opacity:0; filter:blur(6px); pointer-events:none; }
+.ss-mid .ss-mini{ grid-area:1/1; max-width:none; justify-content:flex-start; align-items:center; gap:23px; padding:0 8px; height:60px; margin-top:-8px; }
+.ss-mode{ flex:0 0 44px; width:44px; }
+.song-screen[data-mode="play"] .ss-mode{ visibility:hidden; }
+.song-screen[data-mode="edit"] .ss-mid{ visibility:hidden; }
+.song-screen[data-mode="edit"] .ss-top{ padding-bottom:12px !important; }
+.song-screen[data-mode="edit"] .ss-mode{ width:auto; flex:0 0 auto; padding:0 6px; }
+.ss-head{ display:none !important; }
+.ss-body{ background:var(--bar); padding:0 !important; margin-top:0; }
+.song-screen[data-mode="play"] .ss-card{ padding:0; }
+.song-screen[data-mode="play"] .song-view{ padding:0 30px !important; }
+.song-screen[data-mode="play"] .sv-in{ padding-top:0 !important; }
+.song-view .ss-diagrams{ background:#000; margin:0 -30px; padding:8px 30px 26px !important; gap:32px; flex-wrap:nowrap !important; overflow-x:auto !important; }
+.song-view .sl{ padding-top:0; }
+.song-view .sv-in > .sl:first-of-type{ margin-top:24px; }
+.song-view .sl.ch{ color:#fff; font-weight:400; }
+.song-view .sc{ color:var(--cc,#fff); font-weight:700; background:color-mix(in srgb, var(--cc,#fff) 14%, transparent); padding:0 5px; margin:0 -5px; border-radius:6px; }
+.song-view .sc.on{ background:color-mix(in srgb, var(--cc,#fff) 32%, transparent); color:var(--cc,#fff); }
+.song-view{ font-family:"Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+/* большие схемы */
+.song-view .ss-dg{ background:transparent !important; flex-direction:column-reverse; width:auto; padding:0 !important; border-radius:10px; gap:2px; }
+.song-view .ss-dg svg{ width:56px; height:62px; opacity:1; margin:0; }
+.song-view .ss-dg b{ color:var(--cc,#fff) !important; font:700 14px var(--sf); }
+.song-view .ss-dg svg line{ stroke:#48484a; }
+.song-view .ss-dg.on b{ text-decoration:underline; text-underline-offset:3px; }
+/* миниатюры без сетки */
+.ss-mini .ss-dg.mc{ background:transparent !important; display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:0 !important; min-width:0; width:auto; border-radius:8px; }
+.ss-mini .ss-dg.mc svg{ width:42px; height:auto; opacity:1; margin:0; }
+.mc-l{ font:700 8.75px/1 var(--sf); color:var(--cc); white-space:nowrap; }
+.mc-n{ font:700 14px/1 var(--sf); color:var(--cc); display:inline-flex; align-items:center; gap:1px; }
+.mc-n i{ font-style:normal; font-size:15px; }
+.ss-mini .ss-dg.mc.on{ background:transparent !important; filter:drop-shadow(0 0 6px color-mix(in srgb, var(--cc) 70%, transparent)); }
+/* кнопки справа внизу */
+.ss-fab{ right:40px !important; bottom:calc(40px + max(0px, var(--sab, 0px) - 12px)) !important; gap:20px !important; align-items:center; }
+.ss-fab button.glass-btn{ width:44px; height:44px; border-radius:30px; }
+.ss-fab .play-btn{ border-radius:50% !important; }
+.ss-fab #songCtl{ background:var(--glass) !important; }
+/* ---- ползунки (Figma): трек 6, зелёная заливка, белая таблетка 38×24 ---- */
+.hdr-tempo input[type=range], .sl-wrap input[type=range]{ height:24px !important; background:transparent !important; border-radius:0 !important; }
+.hdr-tempo input[type=range]::-webkit-slider-runnable-track, .sl-wrap input[type=range]::-webkit-slider-runnable-track{ height:6px; border-radius:3px; background:linear-gradient(90deg,var(--green) var(--p,40%),rgba(120,120,120,.2) var(--p,40%)); }
+.hdr-tempo input[type=range]::-webkit-slider-thumb, .sl-wrap input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:38px !important; height:24px !important; margin-top:-9px; border-radius:100px; background:#fff; box-shadow:0 .5px 4px rgba(0,0,0,.12), 0 6px 13px rgba(0,0,0,.12); }
+.hdr-tempo input[type=range]:active::-webkit-slider-thumb{ transform:none; }
+.hdr-tempo b, .song-sp b, .tone-sheet b{ font:700 15px var(--sf) !important; color:var(--grey) !important; }
+/* ---- шторка настроек песни ---- */
+.tone-back{ background:rgba(0,0,0,.5); }
+.tone-sheet{ left:6px !important; right:6px !important; bottom:8px !important; border-radius:38px !important; background:rgba(28,28,30,.78) !important; -webkit-backdrop-filter:blur(30px); backdrop-filter:blur(30px); padding:16px 0 0 !important; gap:0 !important; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1); overflow:hidden; }
+.tone-sheet .sheet-grab{ position:absolute; top:6px; left:50%; width:60px; height:4px; margin:0 0 0 -30px; border-radius:100px; background:rgba(255,255,255,.1); }
+.ts-bar{ position:relative; display:flex; align-items:center; justify-content:space-between; padding:0 16px 10px; }
+.ts-bar span{ position:absolute; left:0; right:0; text-align:center; font:600 17px/22px var(--sf); letter-spacing:-.43px; color:#fff; pointer-events:none; }
+.ts-bar button{ width:44px; height:44px; border:none; border-radius:30px; display:inline-flex; align-items:center; justify-content:center; padding:0; cursor:pointer; position:relative; z-index:1; }
+#toneX{ background:var(--glass); color:#fff; }
+#toneOk{ background:var(--green); color:#1a1a1c; width:56px !important; border-radius:100px !important; }
+.tone-sheet .hdr-tempo{ height:24px !important; gap:16px; padding:0 20px; margin:0 0 42px !important; }
+.tone-sheet .tone-rows{ padding:30px 0 0; display:flex; flex-direction:column; }
+.tone-sheet .hdr-title{ min-width:70px !important; width:70px; font:700 14px var(--sf) !important; color:#fff; }
+.tone-sheet .hdr-tempo b{ min-width:29px !important; width:29px; text-align:right; }
+.tone-sheet .sl-wrap{ height:24px; }
+.tone-reset{ align-self:stretch !important; margin:0 30px 40px !important; height:44px !important; border-radius:22px !important; background:#fff !important; color:#1a1a1b !important; font:700 16px var(--sf) !important; }
+.ss-fab #songScroll{ order:3; } .ss-fab #songEditBtn{ order:1; } .ss-fab #songCtl{ order:2; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1775,11 +1848,12 @@
     <div class="song-screen" id="songScreen" role="dialog" aria-label="Песня" aria-hidden="true">
       <div class="ss-top">
         <button class="ss-back" id="songBack" aria-label="Назад"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Назад</span></button>
+        <div class="ss-mid"><div class="ss-ttl"><div class="ss-title" id="songTitleView"></div><div class="ss-sub" id="songSub"></div></div><div class="ss-mini" id="songMini"></div></div>
         <span class="ss-state" id="songState"></span>
         <button class="ss-mode" id="songMode">Править</button>
       </div>
       <div class="ss-body">
-        <div class="ss-head"><div class="ss-title" id="songTitleView"></div><div class="ss-mini" id="songMini"></div></div>
+        <div class="ss-head"></div>
         <input class="ss-input" id="songTitle" type="text" placeholder="Название" autocomplete="off" aria-label="Название песни">
         <div class="ss-chips" id="songChips" aria-label="Твои аккорды"></div>
         <div class="ss-card">
@@ -1792,15 +1866,19 @@
       </div>
       <div class="ss-fab">
         <button class="play-btn" id="songScroll" title="Автопрокрутка" aria-label="Автопрокрутка"></button>
-        <button id="songCtl" title="Настройки" aria-label="Настройки"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="3" y="5" width="18" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="18" height="2.4" rx="1.2"/><rect x="3" y="16.6" width="18" height="2.4" rx="1.2"/><circle cx="9" cy="6.2" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="8" cy="17.8" r="3"/></svg></button>
+        <button id="songEditBtn" title="Править" aria-label="Править"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/></svg></button>
+        <button id="songCtl" title="Настройки" aria-label="Настройки"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3" fill="#2a2a2c"/></svg></button>
       </div>
       <button class="ss-del" id="songDel">Удалить песню</button>
       <div class="tone-back" id="toneBack"></div>
       <div class="tone-sheet" id="toneSheet" role="dialog" aria-label="Настройки песни">
         <div class="sheet-grab"></div>
+        <div class="ts-bar"><button id="toneX" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span>Настройки</span><button id="toneOk" aria-label="Готово"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+        <div class="tone-rows">
         <div class="hdr-tempo"><span class="hdr-title">Размер</span><div class="sl-wrap"><input type="range" id="songFs" min="10" max="34" value="15" step="1" aria-label="Размер текста"></div><b id="songFsVal">15</b></div>
         <div class="hdr-tempo"><span class="hdr-title">Скорость</span><div class="sl-wrap"><input type="range" id="songSpeed" min="1" max="20" value="8" step="1" aria-label="Скорость прокрутки"></div><b id="songSpeedVal">8</b></div>
         <div class="hdr-tempo"><span class="hdr-title">Тон</span><div class="sl-wrap"><input type="range" id="toneSlider" min="-11" max="11" value="0" step="1" aria-label="Тональность"></div><b id="toneVal">0</b></div>
+        </div>
         <button class="tone-reset" id="toneReset">Сбросить тон</button>
       </div>
     </div>
@@ -3385,14 +3463,36 @@ function miniChordSvg(c){
   const p = [];
   for(let k = 0; k < 6; k++) p.push(`<line x1="${x(k)}" y1="${y(0)}" x2="${x(k)}" y2="${y(rows)}" stroke="#aeaeb2" stroke-width="1.2"/>`);
   for(let r = 0; r <= rows; r++) p.push(`<line x1="${x(0)}" y1="${y(r)}" x2="${x(5)}" y2="${y(r)}" stroke="${r === 0 && start === 1 ? '#fff' : '#8e8e93'}" stroke-width="${r === 0 && start === 1 ? 3 : 1.2}"/>`);
-  if(start > 1) p.push(`<text x="${x(0) - 6}" y="${y(0) + 8}" font-size="14" font-weight="700" fill="#fff" text-anchor="end">${start}</text>`);
+  if(start > 1) p.push(`<text x="${x(0) - 6}" y="${y(0) + 8}" font-size="14" font-weight="700" fill="var(--cc,#fff)" text-anchor="end">${start}</text>`);
   fr.forEach((f, k) => {
-    if(f === null) p.push(`<text x="${x(k)}" y="10" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">×</text>`);
-    else if(f === 0) p.push(`<circle cx="${x(k)}" cy="7.5" r="3" fill="none" stroke="#fff" stroke-width="1.5"/>`);
-    else p.push(`<circle cx="${x(k)}" cy="${y(f - start) + 6.5}" r="4.3" fill="#fff"/>`);
+    if(f === null) p.push(`<text x="${x(k)}" y="10" font-size="14" font-weight="700" fill="var(--cc,#fff)" text-anchor="middle">×</text>`);
+    else if(f === 0) p.push(`<circle cx="${x(k)}" cy="7.5" r="3" fill="none" stroke="var(--cc,#fff)" stroke-width="1.5"/>`);
+    else p.push(`<circle cx="${x(k)}" cy="${y(f - start) + 6.5}" r="4.3" fill="var(--cc,#fff)"/>`);
   });
   return `<svg viewBox="0 0 74 84" width="92" height="104" aria-hidden="true">${p.join('')}</svg>`;
 }
+// миниатюра без сетки: точки пальцев, снизу «лад + стрелка» (↓ пара пальцев ниже, ↑ выше)
+function miniCompact(c){
+  const v = voicingsFor(c.root, c.key)[0]; if(!v) return null;
+  const fr = v.frets, fretted = fr.filter(f => f > 0);
+  const start = fretted.length ? Math.min(...fretted) : 1, end = fretted.length ? Math.max(...fretted) : 1;
+  const rows = Math.min(4, end - start + 1), W = 42, cw = W / 7, rh = 7, top = 2;
+  const x = k => cw * (k + 1) + cw / 2, y = r => top + 4 + r * rh;
+  const p = [`<line x1="0" y1="${top}" x2="${W}" y2="${top}" stroke="#5e5e60" stroke-width="1"/>`, `<line x1="0" y1="${top + 8 + (rows - 1) * rh}" x2="${W}" y2="${top + 8 + (rows - 1) * rh}" stroke="#5e5e60" stroke-width="1"/>`];
+  const lab = (r, t) => p.push(`<text x="${cw / 2}" y="${y(r) + 3}" font-size="8.75" font-weight="700" fill="rgba(255,255,255,.5)" text-anchor="middle">${t}</text>`);
+  lab(0, start); if(rows > 1) lab(rows - 1, start + rows - 1);
+  fr.forEach((f, k) => {
+    if(f === null) p.push(`<text x="${x(k)}" y="${top + 6}" font-size="8" font-weight="700" fill="rgba(255,255,255,.5)" text-anchor="middle">×</text>`);
+    else if(f > 0 && f - start < rows) p.push(`<circle cx="${x(k)}" cy="${y(f - start)}" r="2.5" fill="#fff"/>`);
+  });
+  const cnt = {}; fretted.forEach(f => { if(f > start) cnt[f] = (cnt[f] || 0) + 1; });
+  const ks = Object.keys(cnt).map(Number).sort((a, b) => a - b);
+  const down = !ks.length || cnt[ks[ks.length - 1]] >= (cnt[ks[0]] || 0);
+  const open = fr.some(f => f === 0), num = (start > 1 || !open) ? start : '';
+  const H = top + 10 + (rows - 1) * rh;
+  return { svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${p.join('')}</svg>`, num, arrow: num === '' ? '' : (down ? '↓' : '↑') };
+}
+const CH_COLORS = ['#ff3ca9', '#7bc0fe', '#ffc219', '#ff4f19', '#14ad4a', '#b388ff', '#2dd4bf', '#f472b6'];
 function playCircleChord(i, q){
   const c = circleChord(i, q);
   circPlayed = c.name;
@@ -3719,7 +3819,8 @@ function songRenderScreen(){
     let cols = 9999;
     { const cs = getComputedStyle(v), inner = v.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
       if(inner > 40){ const sp = document.createElement('span'); sp.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:0;top:0'; sp.textContent = '0'.repeat(40); v.appendChild(sp); const cw = sp.getBoundingClientRect().width / 40; sp.remove(); if(cw > 1) cols = Math.max(8, Math.floor(inner / cw) - 1); } }
-    const chHtml = t => t.replace(/\S+/g, w => CH_RE.test(w) ? `<span class="sc" data-ch="${escH(w)}">${escH(w)}</span>` : escH(w));
+    const uniq = songChords(x.text).map(w => trChord(w, d)).filter((w, i, a) => a.indexOf(w) === i), colOf = w => CH_COLORS[Math.max(0, uniq.indexOf(w)) % CH_COLORS.length]; $g('songSub').textContent = uniq.join(' · ');
+    const chHtml = t => t.replace(/\S+/g, w => CH_RE.test(w) ? `<span class="sc" data-ch="${escH(w)}" style="--cc:${colOf(w)}">${escH(w)}</span>` : escH(w));
     const src = x.text.split('\n'), rows = [];
     for(let i = 0; i < src.length; i++){
       const ln = src[i];
@@ -3732,8 +3833,9 @@ function songRenderScreen(){
     v.innerHTML = '<div class="sv-in">' + rows.map(c => (c[0] !== null && c[0].trim() ? '<div class="sl ch">' + chHtml(c[0]) + '</div>' : '') + (c[1] !== null ? '<div class="sl">' + (escH(c[1]) || ' ') + '</div>' : '')).join('') + '</div>';
     if(keepH > 0 && v.scrollHeight > 0 && keepTop > 0) v.scrollTop = Math.round(keepTop / keepH * v.scrollHeight);
     if(songAuto && v.firstElementChild) v.firstElementChild.style.transform = 'translate3d(0,' + (-songAuto.d) + 'px,0)';
-    const dgHtml = songChords(x.text).map(w => trChord(w, d)).filter((w, i, a) => a.indexOf(w) === i).map(w => { const c = songChordObj(w); let svgS = ''; try{ svgS = c ? miniChordSvg(c) : ''; }catch(e){} return svgS ? `<div class="ss-dg" data-ch="${escH(w)}"><b>${escH(w)}</b>${svgS}</div>` : ''; }).join('');
-    $g('songMini').innerHTML = dgHtml; if(dgHtml && v.firstElementChild) v.firstElementChild.insertAdjacentHTML('afterbegin', '<div class="ss-diagrams" id="songDiagrams">' + dgHtml + '</div>');
+    const dgHtml = songChords(x.text).map(w => trChord(w, d)).filter((w, i, a) => a.indexOf(w) === i).map(w => { const c = songChordObj(w); let svgS = ''; try{ svgS = c ? miniChordSvg(c) : ''; }catch(e){} return svgS ? `<div class="ss-dg" data-ch="${escH(w)}" style="--cc:${colOf(w)}"><b>${escH(w)}</b>${svgS}</div>` : ''; }).join('');
+    const miniHtml = uniq.map(w => { const c = songChordObj(w); let m = null; try{ m = c ? miniCompact(c) : null; }catch(e){} return m ? `<div class="ss-dg mc" data-ch="${escH(w)}" style="--cc:${colOf(w)}"><span class="mc-l">${escH(w)}</span>${m.svg}<span class="mc-n">${m.num}${m.arrow ? '<i>' + m.arrow + '</i>' : ''}</span></div>` : ''; }).join('');
+    $g('songMini').innerHTML = miniHtml; if(dgHtml && v.firstElementChild) v.firstElementChild.insertAdjacentHTML('afterbegin', '<div class="ss-diagrams" id="songDiagrams">' + dgHtml + '</div>');
     requestAnimationFrame(songHeadLayout);
     songToneUI(d);
     songFsUI(x.fs || 15);
@@ -3755,7 +3857,7 @@ const SONG_FS_MIN = 10, SONG_FS_MAX = 34;
 let songSwT = 0;
 let songAuto = null, songTouch = false, songToneRaf = 0;
 function songSpeedUI(sp){
-  const i = $g('songSpeed'); i.value = sp; i.style.setProperty('--p', ((sp - 1) / (SP_N - 1) * 100) + '%'); $g('songSpeedVal').textContent = sp + ' из ' + SP_N;
+  const i = $g('songSpeed'); i.value = sp; i.style.setProperty('--p', ((sp - 1) / (SP_N - 1) * 100) + '%'); $g('songSpeedVal').textContent = sp;
 }
 function songToneUI(d){
   const t = d ? (d > 0 ? '+' : '−') + Math.abs(d) : '0';
@@ -4055,6 +4157,7 @@ $g('songSpeed').addEventListener('change', songsSave);
 $g('toneSlider').addEventListener('input', e => { const x = songNow(); if(!x) return; x.tr = +e.target.value; cancelAnimationFrame(songToneRaf); songToneRaf = requestAnimationFrame(songRenderScreen); });
 $g('toneSlider').addEventListener('change', songsSave);
 $g('songCtl').addEventListener('click', () => $g('songScreen').classList.add('tone-open'));
+['toneX','toneOk'].forEach(id => $g(id).addEventListener('click', () => $g('songScreen').classList.remove('tone-open')));
 $g('toneBack').addEventListener('click', () => $g('songScreen').classList.remove('tone-open'));
 $g('toneReset').addEventListener('click', () => { const x = songNow(); if(!x) return; x.tr = 0; songsSave(); songRenderScreen(); });
 $g('songScroll').addEventListener('click', () => {
@@ -4138,6 +4241,7 @@ $g('songView').addEventListener('touchstart', () => { songTouch = true; songFold
 ['touchend','touchcancel'].forEach(n => $g('songView').addEventListener(n, () => { setTimeout(() => { songTouch = false; }, 400); }, {passive:true}));
 $g('songView').addEventListener('click', e => { const c = e.target.closest('.sc'); if(c) songPick(c.dataset.ch); });
 $g('songView').addEventListener('click', e => { const c = e.target.closest('.ss-dg'); if(!c) return; if(c.classList.contains('on')) songToChords(c.dataset.ch); else songPick(c.dataset.ch); });
+$g('songEditBtn').addEventListener('click', () => $g('songMode').click());
 $g('songMini').addEventListener('click', e => { const c = e.target.closest('[data-ch]'); if(!c) return; if(c.classList.contains('on')) songToChords(c.dataset.ch); else songPick(c.dataset.ch); });
 // клавиатура на телефоне: экран песни сжимается до видимой части
 try{ if(window.visualViewport){ const f = () => { const st = document.documentElement.style; st.setProperty('--ssh', window.visualViewport.height + 'px'); st.setProperty('--ssy', window.visualViewport.offsetTop + 'px'); }; window.visualViewport.addEventListener('resize', f); window.visualViewport.addEventListener('scroll', f); f(); } }catch(e){}
