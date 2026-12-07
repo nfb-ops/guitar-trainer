@@ -2699,7 +2699,7 @@ function renderBoard(){
     const y = yForString(s);
     const lineStartX = hasOpen ? openX + 14 : marginLeft;
     svgParts.push(`<line class="str-line" data-s="${s}" x1="${lineStartX}" y1="${y}" x2="${marginLeft+boardW}" y2="${y}" stroke="#333" stroke-width="${(s===6?3:1)*U}"/>`);
-    svgParts.push(`<text data-s="${s}" x="${hasOpen ? openX-36 : 8.6}" y="${y}" class="string-label" style="font-size:${14*U}px" text-anchor="middle" dominant-baseline="central">${s}</text>`);
+    svgParts.push(`<text data-s="${s}" x="${hasOpen ? openX-36 : 7.4}" y="${y}" class="string-label" style="font-size:${14*U}px" text-anchor="middle" dominant-baseline="central">${s}</text>`);
   }
 
   fretLines.forEach(f => {
