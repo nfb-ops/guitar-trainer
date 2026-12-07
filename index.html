@@ -1796,13 +1796,6 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
 .song-view .sc{ height:25px; line-height:25px; }
 .song-screen[data-mode="edit"] #songText, .song-screen[data-mode="edit"] #songHl{ line-height:25px !important; }
 .song-screen[data-mode="play"] .song-view #songBody, .song-view{ line-height:25px; }
-/* Ear: always 7 ticks, active in the centre; the 3 outer ticks on each side are drawn when there are no notes there */
-.ear-slots{ padding:0 !important; }
-.ear-slots::before, .ear-slots::after{ content:''; flex:0 0 calc(50% - 16px); height:44px; background-repeat:no-repeat; }
-.ear-slots::before{ background-image:linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 10px,2px 10px,2px 10px; background-position:right 15px center,right 47px center,right 79px center; }
-.ear-slots::after{ background-image:linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 10px,2px 10px,2px 10px; background-position:left 15px center,left 47px center,left 79px center; }
-.ear-slots:has(.ear-slot:first-child.cur)::before{ background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 14px,2px 10px,2px 10px; }
-.ear-slots:has(.ear-slot:last-child.cur)::after{ background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)),linear-gradient(#48484a,#48484a),linear-gradient(#48484a,#48484a); background-size:2px 14px,2px 10px,2px 10px; }
 
 /* Song custom scrollbar is not in Figma: invisible unless dragged */
 .sv-bar i{ opacity:0; }
@@ -1957,7 +1950,7 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
         <div class="ts-bar"><button id="toneX" aria-label="Закрыть"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.3223 14.0918C15.6543 14.4238 15.6543 14.9805 15.3223 15.3223C14.9902 15.6641 14.4141 15.6543 14.082 15.3223L7.83203 9.07227L1.58203 15.3223C1.25 15.6543 0.683594 15.6543 0.341797 15.3223C0 14.9902 0.00976562 14.4238 0.341797 14.0918L6.5918 7.83203L0.341797 1.58203C0.00976562 1.25 0.00976562 0.693359 0.341797 0.351562C0.673828 0 1.25 0.00976562 1.58203 0.351562L7.83203 6.60156L14.082 0.351562C14.4238 0 14.9805 0.00976562 15.3223 0.351562C15.6641 0.683594 15.6543 1.25 15.3223 1.58203L9.07227 7.83203L15.3223 14.0918Z" fill="currentColor"/></svg></button><span>Настройки</span><button id="toneOk" aria-label="Готово"><svg viewBox="0 0 19 19" width="19" height="19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.98926 18.3613C6.54655 18.3613 6.17025 18.1676 5.86035 17.7803L0.340332 10.957C0.218587 10.8132 0.130046 10.672 0.074707 10.5337C0.0249023 10.3953 0 10.257 0 10.1187C0 9.79769 0.105144 9.53483 0.31543 9.33008C0.525716 9.11979 0.794108 9.01465 1.12061 9.01465C1.50244 9.01465 1.82341 9.1862 2.0835 9.5293L6.94775 15.6553L16.4854 0.589355C16.6237 0.373535 16.7676 0.221354 16.917 0.132812C17.0664 0.0442705 17.2518 0 17.4731 0C17.8052 0 18.0708 0.0996094 18.27 0.298828C18.4748 0.498047 18.5771 0.760905 18.5771 1.0874C18.5771 1.20915 18.555 1.33643 18.5107 1.46924C18.472 1.60205 18.4028 1.74316 18.3032 1.89258L8.10156 17.772C7.97428 17.9657 7.81657 18.1123 7.62842 18.2119C7.44027 18.3115 7.22721 18.3613 6.98926 18.3613Z" fill="#1A1A1C"/></svg></button></div>
         <div class="tone-rows">
         <div class="hdr-tempo"><span class="hdr-title">Размер</span><div class="sl-wrap"><input type="range" id="songFs" min="10" max="34" value="15" step="1" aria-label="Размер текста"></div><b id="songFsVal">15</b></div>
-        <div class="hdr-tempo"><span class="hdr-title">Скорость</span><div class="sl-wrap"><input type="range" id="songSpeed" min="1" max="20" value="8" step="1" aria-label="Скорость прокрутки"></div><b id="songSpeedVal">8</b></div>
+        <div class="hdr-tempo"><span class="hdr-title">Скорость</span><div class="sl-wrap"><input type="range" id="songSpeed" min="1" max="100" value="49" step="1" aria-label="Скорость прокрутки"></div><b id="songSpeedVal">8</b></div>
         <div class="hdr-tempo"><span class="hdr-title">Тон</span><div class="sl-wrap"><input type="range" id="toneSlider" min="-11" max="11" value="0" step="1" aria-label="Тональность"></div><b id="toneVal">0</b></div>
         </div>
         <button class="tone-reset" id="toneReset">Сбросить тон</button>
@@ -3863,12 +3856,12 @@ function songsList(){
     return `<div class="song-row" data-id="${x.id}"><div class="sr-t"><b>${escH(x.title || 'Без названия')}</b><i>${escH(ch || 'Пока пусто')}</i></div><button data-edit="${x.id}" aria-label="Править"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>`;
   }).join('') || (songs.length ? '<div class="song-empty" style="margin-top:0"><span>Ничего не нашлось</span></div>' : '');
 }
-const SP_N = 20, SPEED_PX = [0].concat(Array.from({length:SP_N}, (_, i) => Math.round(3 * Math.pow(184 / 3, i / (SP_N - 1)))));   // px/сек по уровням 1–20: от 3 до 184
+const SP_N = 100, SPEED_PX = [0].concat(Array.from({length:SP_N}, (_, i) => Math.round(3 * Math.pow(184 / 3, i / (SP_N - 1)))));   // px/сек по уровням 1–20: от 3 до 184
 const SP_OLD = [0, 14, 22, 32, 44, 58, 74, 94, 118, 148, 184];
 const spFromPx = px => { let b = 1; for(let i = 2; i <= SP_N; i++) if(Math.abs(SPEED_PX[i] - px) < Math.abs(SPEED_PX[b] - px)) b = i; return b; };
 const SP_DEF = spFromPx(22);
 // старые песни хранили скорость по шкале 1–10: переводим на новую шкалу с той же реальной скоростью
-songs.forEach(x => { if(x && x.spv !== 2){ if(x.sp) x.sp = spFromPx(SP_OLD[Math.max(1, Math.min(10, x.sp))]); x.spv = 2; } });
+songs.forEach(x => { if(x && x.spv !== 3){ if(x.sp){ const px = x.spv === 2 ? Math.round(3 * Math.pow(184 / 3, (Math.max(1, Math.min(20, x.sp)) - 1) / 19)) : SP_OLD[Math.max(1, Math.min(10, x.sp))]; x.sp = spFromPx(px); } x.spv = 3; } });
 function songHl(){
   const t = $g('songText'), h = $g('songHl');
   const _u = []; t.value.split('\n').forEach(ln => { if(isChordLine(ln)) ln.split(/\s+/).forEach(w => { if(w && CH_RE.test(w) && !_u.includes(w)) _u.push(w); }); });
@@ -4169,7 +4162,7 @@ $g('songList').addEventListener('click', e => {
   const r = e.target.closest('.song-row'); if(r) songOpenScreen(r.dataset.id, 'play');
 });
 $g('songAdd').addEventListener('click', () => {
-  const x = {id:'s' + Date.now().toString(36), title:'', text:'', tr:0, fs:15, sp:3};
+  const x = {id:'s' + Date.now().toString(36), title:'', text:'', tr:0, fs:15, sp:SP_DEF, spv:3};
   songs.push(x); songsSave(); songOpenScreen(x.id, 'edit');
 });
 $g('songBack').addEventListener('click', () => { if($g('songScreen').dataset.mode === 'edit'){ $g('songMode').click(); return; } songResume = null; songCloseScreen(); });
@@ -4255,7 +4248,7 @@ $g('songFs').addEventListener('input', e => {
   songFold(); x.fs = nf; v.style.setProperty('--song-fs', nf + 'px'); songFsUI(nf); v.scrollTop = v.scrollTop * nf / of; songBarUpdate();
 });
 $g('songFs').addEventListener('change', () => { songsSave(); songRenderScreen(); });
-$g('songSpeed').addEventListener('input', e => { const x = songNow(); if(!x) return; x.sp = +e.target.value; x.spv = 2; songSpeedUI(x.sp); });
+$g('songSpeed').addEventListener('input', e => { const x = songNow(); if(!x) return; x.sp = +e.target.value; x.spv = 3; songSpeedUI(x.sp); });
 $g('songSpeed').addEventListener('change', songsSave);
 $g('toneSlider').addEventListener('input', e => { const x = songNow(); if(!x) return; x.tr = +e.target.value; cancelAnimationFrame(songToneRaf); songToneRaf = requestAnimationFrame(songRenderScreen); });
 $g('toneSlider').addEventListener('change', songsSave);
@@ -4636,8 +4629,10 @@ function earRender(){
   earAgainBtn.classList.toggle('attn', earFailed); earNavState();
   earPop = -1;
 }
+let earProgT = 0;
 function earScrollSlot(i){
   const d = earSlotsEl.children[i]; if(!d) return;
+  earSlotsEl._ctr = i; earProgT = Date.now() + 800;
   const c = earSlotsEl.getBoundingClientRect(), r = d.getBoundingClientRect();
   const pos = earSlotsEl.scrollLeft + (r.left - c.left);
   const x = pos - (earSlotsEl.clientWidth - r.width) / 2;
@@ -4856,6 +4851,18 @@ earSlotsEl.addEventListener('click', e => {
     return;
   }
   { const ps = earPlan[k]; if(!ps) return; earStop(); pluck(freqFor(ps.s, ps.f), 0.9, ps.s); earFlashSlot(k, 'is-now', 900); }
+});
+let earScrT = 0;
+earSlotsEl.addEventListener('scroll', () => {
+  if(Date.now() < earProgT) return;
+  clearTimeout(earScrT);
+  earScrT = setTimeout(() => {
+    if(Date.now() < earProgT || earFailed) return;
+    const c = earSlotsEl.getBoundingClientRect(), mid = c.left + c.width / 2; let best = -1, bd = 1e9;
+    [...earSlotsEl.children].forEach((d, i) => { const r = d.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - mid); if(dd < bd){ bd = dd; best = i; } });
+    if(best < 0 || best === earSlotsEl._ctr) return;
+    earSlotsEl._ctr = best; earSlotsEl.children[best].click();
+  }, 140);
 });
 earStarsEl.addEventListener('click', e => { if(e.target.closest('.ear-key')) earShowScale(); });
 function earShowScale(){
