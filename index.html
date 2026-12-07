@@ -1657,6 +1657,8 @@ body.ear-mode .topbar .scales-q{ display:none; }
 #earMark{ position:sticky; left:0; z-index:2; background:linear-gradient(135deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09)), linear-gradient(rgba(28,28,30,.55), rgba(28,28,30,.55)), #000; margin-right:8px; }
 #earMark[aria-pressed="true"]{ background:linear-gradient(rgba(143,225,0,.5), rgba(143,225,0,.5)), #000; }
 #earMelodies{ flex:0 0 auto; }
+
+#earTabBtn,#earKey{display:none !important}
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1745,7 +1747,7 @@ body.ear-mode .topbar .scales-q{ display:none; }
     <div class="card ear-card">
       <div class="card-info">
         <div class="ear-cap"><span id="earTitle"></span><span class="ear-stars" id="earStars"></span><button class="ear-levelbtn" id="earLevelBtn"></button></div>
-        <div class="ear-tools-row"><button class="ctrl-btn skip" id="earNote" title="Послушать нужную ноту" aria-label="Нужная нота"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="3" cy="12" r="1.3" fill="currentColor"/><circle cx="21" cy="12" r="1.3" fill="currentColor"/><path d="M3 12c1.5-7 3-7 4.5 0s3 7 4.5 0 3-7 4.5 0 3 7 4.5 0"/></svg></button><button class="ctrl-btn skip" id="earHint" title="Подсказка" aria-label="Подсказка"></button></div>
+        <div class="ear-tools-row"><button class="ctrl-btn skip" id="earNote" title="Послушать нужную ноту" aria-label="Нужная нота"><svg viewBox="0 0 24 24" width="20" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="3.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M8 8.5a5 5 0 0 1 0 7"/><path d="M12 5.5a9 9 0 0 1 0 13"/><path d="M16 2.5a13 13 0 0 1 0 19"/></svg></button><button class="ctrl-btn skip" id="earHint" title="Подсказка" aria-label="Подсказка"></button></div>
         <span class="ear-r" id="earR"></span>
       </div>
       <div class="card-board ear-bw" id="earBW"><svg id="earBoard" viewBox="0 0 440 300"></svg></div>
@@ -4421,9 +4423,9 @@ function earRender(){
     p.push(`<text x="${5*U}" y="${yS(s)}" class="string-label" text-anchor="middle" dominant-baseline="central" style="${hot ? 'fill:#fff;font-weight:800;' : ''}font-size:${14*U}px">${s}</text>`);
   });
   const yA = nS === 1 ? yS(earStrings[0]) - half : yS(earStrings[0]), yB = nS === 1 ? yS(earStrings[nS - 1]) + half : yS(earStrings[nS - 1]);
-  p.push(`<line x1="${nut}" y1="${yA - (nS === 1 ? 0 : 6)}" x2="${nut}" y2="${yB + (nS === 1 ? 0 : 6)}" stroke="var(--string)" stroke-width="${4*U}" opacity=".85"/>`);
-  for(let k = 1; k <= earFretMax; k++) p.push(`<line x1="${nut + k * fw}" y1="${yA}" x2="${nut + k * fw}" y2="${yB}" stroke="var(--fret-metal)" stroke-width="${1.5*U}" opacity=".4"/>`);
-  for(let f = 0; f <= earFretMax; f++) p.push(`<text x="${f === 0 ? 5 * U : xF(f)}" y="${H - 6}" class="fret-num" style="font-size:${14*U}px;font-weight:700" text-anchor="middle">${f}</text>`);
+  p.push(`<line x1="${nut}" y1="${yA - (nS === 1 ? 0 : 6)}" x2="${nut}" y2="${yB + (nS === 1 ? 0 : 6)}" stroke="#5e5e60" stroke-width="${4*U}"/>`);
+  for(let k = 1; k <= earFretMax; k++) p.push(`<line x1="${nut + k * fw}" y1="${yA}" x2="${nut + k * fw}" y2="${yB}" stroke="${k===1?'#48484a':'#333'}" stroke-width="${1*U}"/>`);
+  for(let f = 0; f <= earFretMax; f++) p.push(`<text x="${f === 0 ? 5 * U : xF(f)}" y="${H - 6}" class="fret-num" style="font-size:${14*U}px;font-weight:400" text-anchor="middle">${f}</text>`);
   const r = Math.max(9, Math.min(13 * U, fw / 2));
   const spots = {};
   const shownAns = (earPeek && !earDone) ? earMidi.map((_, i) => earAns[i] || {s:earPlan[i].s, f:earPlan[i].f, how:'peek'}) : earAns;
