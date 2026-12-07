@@ -2589,13 +2589,13 @@ function renderBoard(){
   for(let s = 1; s <= 6; s++){
     const y = yForString(s);
     const lineStartX = hasOpen ? openX + 14 : marginLeft;
-    svgParts.push(`<line class="str-line" data-s="${s}" x1="${lineStartX}" y1="${y}" x2="${marginLeft+boardW}" y2="${y}" stroke="var(--string)" stroke-width="${(s>=5?3:(s>=3?2:1.5))*U}" opacity="0.6"/>`);
+    svgParts.push(`<line class="str-line" data-s="${s}" x1="${lineStartX}" y1="${y}" x2="${marginLeft+boardW}" y2="${y}" stroke="#333" stroke-width="${(s===6?3:1)*U}"/>`);
     svgParts.push(`<text data-s="${s}" x="${hasOpen ? openX-36 : 6}" y="${y}" class="string-label" style="font-size:${14*U}px" text-anchor="middle" dominant-baseline="central">${s}</text>`);
   }
 
   fretLines.forEach(f => {
     const x = xForFretLine(f);
-    svgParts.push(`<line x1="${x}" y1="${marginTop}" x2="${x}" y2="${marginTop+boardH}" stroke="var(--fret-metal)" stroke-width="${1.5*U}" opacity="0.4"/>`);
+    svgParts.push(`<line x1="${x}" y1="${marginTop}" x2="${x}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${1*U}"/>`);
   });
   const usedFrets = [...new Set([...frets, ...fretLines.filter(f => f > 0 && f !== fretLines[0])])];
   usedFrets.forEach(f => {
@@ -4419,7 +4419,7 @@ function earRender(){
   if(target) p.push(`<rect x="4" y="${yS(target.s) - rowH / 2}" width="${W - 8}" height="${rowH}" rx="10" fill="#fff" opacity=".13"/>`);
   earStrings.forEach(s => {
     const hot = target && target.s === s;
-    p.push(`<line x1="${nut}" y1="${yS(s)}" x2="${W - 4}" y2="${yS(s)}" stroke="${hot ? '#fff' : 'var(--string)'}" stroke-width="${(s>=5?3:(s>=3?2:1.5))*U}" opacity="${hot ? 1 : .6}"/>`);
+    p.push(`<line x1="${nut}" y1="${yS(s)}" x2="${W - 4}" y2="${yS(s)}" stroke="${hot ? '#fff' : '#333'}" stroke-width="${hot ? 2*U : (s===6?3:1)*U}"/>`);
     p.push(`<text x="${5*U}" y="${yS(s)}" class="string-label" text-anchor="middle" dominant-baseline="central" style="${hot ? 'fill:#fff;font-weight:800;' : ''}font-size:${14*U}px">${s}</text>`);
   });
   const yA = nS === 1 ? yS(earStrings[0]) - half : yS(earStrings[0]), yB = nS === 1 ? yS(earStrings[nS - 1]) + half : yS(earStrings[nS - 1]);
