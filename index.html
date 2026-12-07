@@ -1736,6 +1736,18 @@ body.ear-mode .topbar .scales-q{ display:none; }
 .song-row i{ line-height:18px; }
 body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:calc(var(--hp) + 786px); height:1px; background:#333; pointer-events:none; z-index:1; }
 .tone-sheet .ts-bar > span{ position:relative; top:2px; }
+
+/* --- вторая проверка --- */
+.ear-slots{ justify-content:flex-start !important; padding:0 calc(50% - 16px) !important; }
+.ear-card .slots-row{ margin-top:36.5px; }
+.ear-card .card-info{ top:-8.5px; }
+.wrap .scales-q, .wrap .ear-qbtn, .topbar .scales-q{ font-size:16px !important; }
+.song-row:last-child{ border-bottom:none; }
+.song-screen .ss-ttl .ss-title{ letter-spacing:-.6px !important; }
+.song-screen #songEditBtn svg{ width:21px; height:24px; }
+.song-screen #songCtl svg{ width:24px; height:24px; }
+#toneX svg{ width:28px; height:28px; }
+#songHl .hc{ padding:2px 5px 4px !important; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -1745,7 +1757,7 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
 <body>
 <div class="wrap">
   <div class="topbar"><div class="topbar-tools">
-    <div class="chord-tools"><button class="ctrl-btn" id="openCircle" title="Круг квинт"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8.2"/><circle cx="10" cy="10" r="2.6" fill="currentColor" stroke="none"/></svg></button></div>
+    <div class="chord-tools"><button class="ctrl-btn" id="openCircle" title="Круг квинт"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="9"/><circle cx="10" cy="10" r="2.8" fill="currentColor" stroke="none"/></svg></button></div>
     <button class="ctrl-btn" id="songAdd" title="Новая песня" aria-label="Новая песня"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="ctrl-btn scales-q" id="scalesHelpBtn" title="Подсказки" aria-label="Подсказки">?</button>
     <div class="ear-tools"><button class="ctrl-btn ear-tabbtn" id="earTabBtn" title="Табулатура" aria-label="Табулатура">TAB</button><button class="ctrl-btn ear-qbtn" id="earHelpBtn" title="Обозначения" aria-label="Обозначения">?</button></div>
@@ -1775,7 +1787,7 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
         </button><button class="ctrl-btn skip" id="nextBtn" title="Далее">
           <svg viewBox="0 0 30 31" width="30" height="31" fill="currentColor"><g transform="translate(30 0) scale(-1 1)"><rect x="4" y="5" width="3.6" height="21" rx="1.8"/><path d="M26.5 6.6c0-1.3-1.4-2-2.5-1.3L10.4 14c-.9.6-.9 1.9 0 2.5L24 25.2c1.1.7 2.5 0 2.5-1.3z"/></g></svg>
         </button><button class="ctrl-btn" id="resetBtn" title="Сначала">
-          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4.2 12a7.8 7.8 0 1 0 2.5-5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M2.6 2.8v6.6h6.6z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M1.2 1.6v8.4h8.4z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
         </button></div></div>
   </section>
 
@@ -1783,7 +1795,7 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
     <div class="hd hd-chords">
       <div class="chord-line"><div class="chord-name" id="chordName">—</div><div class="chord-notes" id="chordMeta"></div><div class="chord-sub" id="chordSub"></div></div>
       <div class="hd-tabs"><span class="fit-text" id="chordFit"></span><button class="lib-open" id="openLib">
-        <svg viewBox="0 0 22 24" width="22" height="24"><path fill="currentColor" d="M5 1h12.5A3.5 3.5 0 0 1 21 4.5v15a3.5 3.5 0 0 1-3.5 3.5H5a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z"/><path d="M6.4 1v22" stroke="#000" stroke-opacity=".55" stroke-width="1.6"/><path d="M9.5 6.5h7M9.5 10h5" stroke="#000" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 22 24" width="22" height="24"><path fill="#fff" d="M5 1h12.5A3.5 3.5 0 0 1 21 4.5v15a3.5 3.5 0 0 1-3.5 3.5H5a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z"/></svg>
         
       </button></div>
     </div>
@@ -1824,14 +1836,14 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
     <div class="card ear-card">
       <div class="card-info">
         <div class="ear-cap"><span id="earTitle"></span><span class="ear-stars" id="earStars"></span><button class="ear-levelbtn" id="earLevelBtn"></button></div>
-        <div class="ear-tools-row"><button class="ctrl-btn skip" id="earNote" title="Послушать нужную ноту" aria-label="Нужная нота"><svg viewBox="0 0 18 24" width="18" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8.5a5 5 0 0 1 0 7"/><path d="M8 5.5a9 9 0 0 1 0 13"/><path d="M13 2.5a13 13 0 0 1 0 19"/></svg></button><button class="ctrl-btn skip" id="earHint" title="Подсказка" aria-label="Подсказка"></button></div>
+        <div class="ear-tools-row"><button class="ctrl-btn skip" id="earNote" title="Послушать нужную ноту" aria-label="Нужная нота"><svg viewBox="0 0 18 24" width="18" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 7.5a6 6 0 0 1 0 9"/><path d="M7 4.5a10.5 10.5 0 0 1 0 15"/><path d="M12 1.5a15 15 0 0 1 0 21"/></svg></button><button class="ctrl-btn skip" id="earHint" title="Подсказка" aria-label="Подсказка"></button></div>
         <span class="ear-r" id="earR"></span>
       </div>
       <div class="card-board ear-bw" id="earBW"><svg id="earBoard" viewBox="0 0 440 300"></svg></div>
       <div class="slots-row"><button class="ctrl-btn" id="earKey" title="Другие ноты (сдвинуть мелодию)" aria-label="Другие ноты"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></button><div class="ear-slots" id="earSlots"></div><button class="ear-next ghost" id="earReveal" aria-pressed="false" title="Показать все ноты" aria-label="Показать все ноты"><svg viewBox="0 0 31 24" width="31" height="24"><path fill="currentColor" d="M15.5 1.5C8.6 1.5 3.4 6.2 1 12c2.4 5.8 7.6 10.5 14.5 10.5S27.6 17.8 30 12C27.6 6.2 22.4 1.5 15.5 1.5z"/><circle cx="15.5" cy="12" r="5.6" fill="#000"/><circle cx="15.5" cy="12" r="2.4" fill="currentColor"/></svg></button></div>
       <div class="ear-status-row"><div class="step-desc ear-status" id="earStatus" aria-live="polite"></div><div class="step-count" id="earCount"></div></div>
     </div>
-    <div class="band"><div class="controls"><button class="ctrl-btn skip" id="earLoop" title="Зациклить мелодию" aria-label="Зациклить" aria-pressed="false"><svg viewBox="0 0 26 24" width="26" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 2.5l4 4-4 4"/><path d="M3.5 12v-1.5a4 4 0 0 1 4-4h14"/><path d="M8.5 21.5l-4-4 4-4"/><path d="M22.5 12v1.5a4 4 0 0 1-4 4h-14"/></svg></button><button class="ctrl-btn skip" id="earPrev" title="Предыдущая мелодия" aria-label="Предыдущая мелодия"><svg viewBox="0 0 30 31" width="30" height="31" fill="currentColor"><rect x="4" y="5" width="3.6" height="21" rx="1.8"/><path d="M26.5 6.6c0-1.3-1.4-2-2.5-1.3L10.4 14c-.9.6-.9 1.9 0 2.5L24 25.2c1.1.7 2.5 0 2.5-1.3z"/></svg></button><button class="play-btn" id="earListen" title="Послушать мелодию" aria-label="Мелодия"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><i class="ear-badge" id="earListenN" hidden></i></button><button class="ctrl-btn skip" id="earNext" title="Следующая мелодия" aria-label="Следующая мелодия"><svg viewBox="0 0 30 31" width="30" height="31" fill="currentColor"><g transform="translate(30 0) scale(-1 1)"><rect x="4" y="5" width="3.6" height="21" rx="1.8"/><path d="M26.5 6.6c0-1.3-1.4-2-2.5-1.3L10.4 14c-.9.6-.9 1.9 0 2.5L24 25.2c1.1.7 2.5 0 2.5-1.3z"/></g></svg></button><button class="ctrl-btn" id="earAgain" title="Сначала" aria-label="Сначала"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4.2 12a7.8 7.8 0 1 0 2.5-5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M2.6 2.8v6.6h6.6z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div></div>
+    <div class="band"><div class="controls"><button class="ctrl-btn skip" id="earLoop" title="Зациклить мелодию" aria-label="Зациклить" aria-pressed="false"><svg viewBox="0 0 26 24" width="26" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 2.5l4 4-4 4"/><path d="M3.5 12v-1.5a4 4 0 0 1 4-4h14"/><path d="M8.5 21.5l-4-4 4-4"/><path d="M22.5 12v1.5a4 4 0 0 1-4 4h-14"/></svg></button><button class="ctrl-btn skip" id="earPrev" title="Предыдущая мелодия" aria-label="Предыдущая мелодия"><svg viewBox="0 0 30 31" width="30" height="31" fill="currentColor"><rect x="4" y="5" width="3.6" height="21" rx="1.8"/><path d="M26.5 6.6c0-1.3-1.4-2-2.5-1.3L10.4 14c-.9.6-.9 1.9 0 2.5L24 25.2c1.1.7 2.5 0 2.5-1.3z"/></svg></button><button class="play-btn" id="earListen" title="Послушать мелодию" aria-label="Мелодия"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><i class="ear-badge" id="earListenN" hidden></i></button><button class="ctrl-btn skip" id="earNext" title="Следующая мелодия" aria-label="Следующая мелодия"><svg viewBox="0 0 30 31" width="30" height="31" fill="currentColor"><g transform="translate(30 0) scale(-1 1)"><rect x="4" y="5" width="3.6" height="21" rx="1.8"/><path d="M26.5 6.6c0-1.3-1.4-2-2.5-1.3L10.4 14c-.9.6-.9 1.9 0 2.5L24 25.2c1.1.7 2.5 0 2.5-1.3z"/></g></svg></button><button class="ctrl-btn" id="earAgain" title="Сначала" aria-label="Сначала"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M1.2 1.6v8.4h8.4z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div></div>
   </section>
 
   <section class="section is-hidden" id="sec-songs">
@@ -1865,7 +1877,7 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
         <input class="ss-input" id="songTitle" type="text" placeholder="Название" autocomplete="off" aria-label="Название песни">
         <div class="ss-chips" id="songChips" aria-label="Твои аккорды"></div>
         <div class="ss-card">
-          <div class="ss-tools"><button id="songAuto" title="Расставить аккорды по строкам" aria-label="Расставить аккорды"><svg viewBox="0 0 25 24" width="25" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 21.5L13.5 11"/><path d="M18 1.5v8.5M13.8 5.8h8.4"/><path d="M8.5 3.5v3.2M6.9 5.1h3.2"/><path d="M21.5 14v3.2M19.9 15.6h3.2"/></svg></button><button id="songCopy" aria-label="Скопировать текст"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="3" width="12.5" height="14.5" rx="3"/><path d="M5.5 7A2.5 2.5 0 0 0 3 9.5V18a3 3 0 0 0 3 3h8.5"/></svg></button></div>
+          <div class="ss-tools"><button id="songAuto" title="Расставить аккорды по строкам" aria-label="Расставить аккорды"><svg viewBox="0 0 25 24" width="25" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 21.5L13.5 11"/><path d="M18 1.5v8.5M13.8 5.8h8.4"/><path d="M8.5 3.5v3.2M6.9 5.1h3.2"/><path d="M21.5 14v3.2M19.9 15.6h3.2"/></svg></button><button id="songCopy" aria-label="Скопировать текст"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7h6.5L21 11.5V19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path d="M16.5 7v4.5H21"/><path d="M4 15.5V5a2 2 0 0 1 2-2h8"/></svg></button></div>
           <div class="song-view" id="songView"></div>
           <div class="sv-bar" id="songBar" aria-hidden="true"><i></i></div>
           <div class="sv-bar" id="edBar" aria-hidden="true"><i></i></div>
@@ -1874,8 +1886,8 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
       </div>
       <div class="ss-fab">
         <button class="play-btn" id="songScroll" title="Автопрокрутка" aria-label="Автопрокрутка"></button>
-        <button id="songEditBtn" title="Править" aria-label="Править"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/></svg></button>
-        <button id="songCtl" title="Настройки" aria-label="Настройки"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3" fill="#2a2a2c"/></svg></button>
+        <button id="songEditBtn" title="Править" aria-label="Править"><svg viewBox="0 0 21 24" width="21" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 21.4l1.2-5L15.6 4.6a2.4 2.4 0 0 1 3.4 3.4L7.2 19.8z"/><path d="M13.1 7.1l3.4 3.4"/></svg></button>
+        <button id="songCtl" title="Настройки" aria-label="Настройки"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"><path d="M10.33 3.77 L10.71 1.28 L13.29 1.28 L13.67 3.77 L16.64 5.00 L18.67 3.50 L20.50 5.33 L19.00 7.36 L20.23 10.33 L22.72 10.71 L22.72 13.29 L20.23 13.67 L19.00 16.64 L20.50 18.67 L18.67 20.50 L16.64 19.00 L13.67 20.23 L13.29 22.72 L10.71 22.72 L10.33 20.23 L7.36 19.00 L5.33 20.50 L3.50 18.67 L5.00 16.64 L3.77 13.67 L1.28 13.29 L1.28 10.71 L3.77 10.33 L5.00 7.36 L3.50 5.33 L5.33 3.50 L7.36 5.00Z M12 8.3a3.7 3.7 0 1 0 0 7.4a3.7 3.7 0 1 0 0-7.4Z"/></svg></button>
       </div>
       <button class="ss-del" id="songDel">Удалить песню</button>
       <div class="tone-back" id="toneBack"></div>
@@ -2667,7 +2679,7 @@ function renderBoard(){
     const y = yForString(s);
     const lineStartX = hasOpen ? openX + 14 : marginLeft;
     svgParts.push(`<line class="str-line" data-s="${s}" x1="${lineStartX}" y1="${y}" x2="${marginLeft+boardW}" y2="${y}" stroke="#333" stroke-width="${(s===6?3:1)*U}"/>`);
-    svgParts.push(`<text data-s="${s}" x="${hasOpen ? openX-36 : 7.3}" y="${y}" class="string-label" style="font-size:${14*U}px" text-anchor="middle" dominant-baseline="central">${s}</text>`);
+    svgParts.push(`<text data-s="${s}" x="${hasOpen ? openX-36 : 8.6}" y="${y}" class="string-label" style="font-size:${14*U}px" text-anchor="middle" dominant-baseline="central">${s}</text>`);
   }
 
   fretLines.forEach(f => {
@@ -3087,7 +3099,7 @@ function renderChordBoard(){
 
   // струны
   for(let s = 1; s <= 6; s++){
-    const sj = (!g.horiz && idxOf(s) === 0) ? 1.5 : 0, a = XY(sA(s) + sj, fA(0)), b = XY(sA(s) + sj, fA(cols));
+    const sj = !g.horiz ? (idxOf(s) === 0 ? 1.5 : 0.7) : 0, a = XY(sA(s) + sj, fA(0)), b = XY(sA(s) + sj, fA(cols));
     parts.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#333" stroke-width="${idxOf(s) === 0 ? 3 : 1}"/>`);
     const lp = g.horiz ? {x:14, y:sA(s)} : {x:sA(s), y:g.H-7};
     parts.push(`<text x="${lp.x}" y="${lp.y}" class="string-label" text-anchor="middle" dominant-baseline="central">${STRING_LETTER[s]}</text>`);
@@ -4502,7 +4514,7 @@ function earRender(){
   const yA = nS === 1 ? yS(earStrings[0]) - half - 2.8 : yS(earStrings[0]), yB = nS === 1 ? yS(earStrings[nS - 1]) + half - 2.8 : yS(earStrings[nS - 1]);
   p.push(`<line x1="${nut + 2.1}" y1="${yA - (nS === 1 ? 0 : 6)}" x2="${nut + 2.1}" y2="${yB + (nS === 1 ? 0 : 6)}" stroke="#5e5e60" stroke-width="${4*U}"/>`);
   for(let k = 1; k <= earFretMax; k++) p.push(`<line x1="${nut + k * fw}" y1="${yA}" x2="${nut + k * fw}" y2="${yB}" stroke="${k===1?'#48484a':'#333'}" stroke-width="${1*U}"/>`);
-  for(let f = 0; f <= earFretMax; f++) p.push(`<text x="${f === 0 ? 5 * U : xF(f)}" y="${H}" class="fret-num" style="font-size:${14*U}px;font-weight:400" text-anchor="middle">${f}</text>`);
+  for(let f = 0; f <= earFretMax; f++) p.push(`<text x="${f === 0 ? 5 * U : xF(f)}" y="${H - 1.2}" class="fret-num" style="font-size:${14*U}px;font-weight:400" text-anchor="middle">${f}</text>`);
   const r = Math.max(9, Math.min(13 * U, fw / 2));
   const spots = {};
   const shownAns = (earPeek && !earDone) ? earMidi.map((_, i) => earAns[i] || {s:earPlan[i].s, f:earPlan[i].f, how:'peek'}) : earAns;
@@ -4565,7 +4577,7 @@ function earScrollSlot(i){
   const d = earSlotsEl.children[i]; if(!d) return;
   const c = earSlotsEl.getBoundingClientRect(), r = d.getBoundingClientRect();
   const pos = earSlotsEl.scrollLeft + (r.left - c.left);
-  const x = (pos + r.width <= earSlotsEl.clientWidth - 18) ? 0 : pos - (earSlotsEl.clientWidth - r.width) / 2;
+  const x = pos - (earSlotsEl.clientWidth - r.width) / 2;
   try{ earSlotsEl.scrollTo({left:Math.max(0, x), behavior:'smooth'}); }catch(e){ earSlotsEl.scrollLeft = x; }
 }
 function earFlashSlot(i, cls, ms){
