@@ -4569,13 +4569,13 @@ function earRender(){
   if(target) p.push(`<rect x="4" y="${yS(target.s) - rowH / 2}" width="${W - 8}" height="${rowH}" rx="10" fill="#fff" opacity=".13"/>`);
   earStrings.forEach(s => {
     const hot = target && target.s === s;
-    p.push(`<line x1="${nut}" y1="${yS(s) + (hot ? 0 : 0.5*U)}" x2="${W}" y2="${yS(s) + (hot ? 0 : 0.5*U)}" stroke="${hot ? '#fff' : '#333'}" stroke-width="${hot ? 2*U : (s===6?3:1)*U}"/>`);
+    p.push(`<line x1="${nut}" y1="${yS(s) + (hot ? 0 : -0.2*U)}" x2="${W}" y2="${yS(s) + (hot ? 0 : -0.2*U)}" stroke="${hot ? '#fff' : '#333'}" stroke-width="${hot ? 2*U : (s===6?3:1)*U}"/>`);
     p.push(`<text x="${5*U}" y="${yS(s)}" class="string-label" text-anchor="middle" dominant-baseline="central" style="${hot ? 'fill:#fff;font-weight:800;' : ''}font-size:${14*U}px">${s}</text>`);
   });
   const yA = nS === 1 ? yS(earStrings[0]) - half - 2.8 : yS(earStrings[0]), yB = nS === 1 ? yS(earStrings[nS - 1]) + half - 2.8 : yS(earStrings[nS - 1]);
   p.push(`<line x1="${nut + 2.1}" y1="${yA - (nS === 1 ? 0 : 6)}" x2="${nut + 2.1}" y2="${yB + (nS === 1 ? 0 : 6)}" stroke="#5e5e60" stroke-width="${4*U}"/>`);
-  for(let k = 1; k <= earFretMax; k++) p.push(`<line x1="${nut + k * fw}" y1="${yA}" x2="${nut + k * fw}" y2="${yB}" stroke="${k===1?'#48484a':'#333'}" stroke-width="${1*U}"/>`);
-  for(let k = 1; k < earFretMax; k++) p.push(`<line x1="${nut + k * fw + 1*U}" y1="${yA}" x2="${nut + k * fw + 1*U}" y2="${yB}" stroke="#333" stroke-width="${1*U}"/>`);
+  for(let k = 1; k <= earFretMax; k++) p.push(`<line x1="${Math.floor(nut + k * fw) + (k === earFretMax ? 0.5 : -0.5)*U}" y1="${yA}" x2="${Math.floor(nut + k * fw) + (k === earFretMax ? 0.5 : -0.5)*U}" y2="${yB}" stroke="${k===1?'#48484a':'#333'}" stroke-width="${1*U}"/>`);
+  for(let k = 1; k < earFretMax; k++) p.push(`<line x1="${Math.floor(nut + k * fw) + 0.5*U}" y1="${yA}" x2="${Math.floor(nut + k * fw) + 0.5*U}" y2="${yB}" stroke="#333" stroke-width="${1*U}"/>`);
   for(let f = 0; f <= earFretMax; f++) p.push(`<text x="${f === 0 ? 5 * U : xF(f)}" y="${H - 1.2}" class="fret-num" style="font-size:${14*U}px;font-weight:400" text-anchor="middle">${f}</text>`);
   const r = Math.max(9, Math.min(13 * U, fw / 2));
   const spots = {};
