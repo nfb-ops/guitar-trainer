@@ -4574,8 +4574,8 @@ function earRender(){
   });
   const yA = nS === 1 ? yS(earStrings[0]) - half - 2.8 : yS(earStrings[0]), yB = nS === 1 ? yS(earStrings[nS - 1]) + half - 2.8 : yS(earStrings[nS - 1]);
   p.push(`<line x1="${nut + 2.1}" y1="${yA - (nS === 1 ? 0 : 6)}" x2="${nut + 2.1}" y2="${yB + (nS === 1 ? 0 : 6)}" stroke="#5e5e60" stroke-width="${4*U}"/>`);
-  for(let k = 1; k <= earFretMax; k++) p.push(`<line x1="${Math.floor(nut + k * fw) + (k === earFretMax ? 0.5 : -0.5)*U}" y1="${yA}" x2="${Math.floor(nut + k * fw) + (k === earFretMax ? 0.5 : -0.5)*U}" y2="${yB}" stroke="${k===1?'#48484a':'#333'}" stroke-width="${1*U}"/>`);
-  for(let k = 1; k < earFretMax; k++) p.push(`<line x1="${Math.floor(nut + k * fw) + 0.5*U}" y1="${yA}" x2="${Math.floor(nut + k * fw) + 0.5*U}" y2="${yB}" stroke="#333" stroke-width="${1*U}"/>`);
+  for(let k = 1; k <= earFretMax; k++) p.push(`<line x1="${Math.floor(nut + k * fw) + (k === earFretMax ? 0.5 : (k >= 4 ? 0.5 : -0.5))*U}" y1="${yA}" x2="${Math.floor(nut + k * fw) + (k === earFretMax ? 0.5 : (k >= 4 ? 0.5 : -0.5))*U}" y2="${yB}" stroke="${k===1?'#48484a':'#333'}" stroke-width="${1*U}"/>`);
+  for(let k = 1; k < earFretMax; k++) p.push(`<line x1="${Math.floor(nut + k * fw) + (k >= 4 ? 1.5 : 0.5)*U}" y1="${yA}" x2="${Math.floor(nut + k * fw) + (k >= 4 ? 1.5 : 0.5)*U}" y2="${yB}" stroke="#333" stroke-width="${1*U}"/>`);
   for(let f = 0; f <= earFretMax; f++) p.push(`<text x="${f === 0 ? 5 * U : xF(f)}" y="${H - 1.2}" class="fret-num" style="font-size:${14*U}px;font-weight:400" text-anchor="middle">${f}</text>`);
   const r = Math.max(9, Math.min(13 * U, fw / 2));
   const spots = {};
