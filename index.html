@@ -1811,6 +1811,14 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
 .songs-search input{ margin-left:-3px !important; }
 /* v188 */
 .wrap #resetBtn svg{ position:relative; left:-1px; }
+/* v190 */
+#chordAlt .alt-label{ position:relative; top:-1px; }
+#songSet .alt-label{ position:relative; top:-2px; }
+.chord-col #chordClear svg{ position:relative; left:-2px; top:-1px; }
+.hd-chords .chord-notes, .hd-chords .chord-sub{ position:relative; top:-1px; }
+.song-screen[data-mode="edit"] #songBack{ margin-top:-0.5px !important; }
+#songBack svg{ position:relative; left:-1px; }
+.song-screen[data-mode="edit"] .ss-chips button{ padding:0 15.5px; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -3562,17 +3570,17 @@ function miniFull(c, name){
   const open = fr.some(f => f === 0);
   const start = fretted.length ? Math.min(...fretted) : 1;
   const base = (start > 1 || !open) ? start : 1, num = base > 1 ? String(base) : '';
-  const gx = 14, sp = 8.4, gy = 11, rh = 10.4, GW = 42, GH = 52;
+  const gx = 14.8, sp = 8.4, gy = 11, rh = 10.4, GW = 42, GH = 52;
   const sx = k => gx + k * sp;
   const g = [];
-  for(let k = 0; k < 6; k++) g.push(`<line x1="${sx(k)}" y1="${gy}" x2="${sx(k)}" y2="${gy + GH}" stroke="#5e5e60" stroke-width="1"/>`);
-  for(let r = 0; r <= 5; r++) g.push(`<line x1="${gx}" y1="${gy + r * rh}" x2="${gx + GW}" y2="${gy + r * rh}" stroke="#5e5e60" stroke-width="${r === 0 && base === 1 ? 2 : 1}"/>`);
+  for(let k = 0; k < 6; k++) g.push(`<line x1="${sx(k)}" y1="${gy}" x2="${sx(k)}" y2="${gy + GH}" stroke="${k === 0 || k === 5 ? '#1a1a1a' : '#323234'}" stroke-width="1"/>`);
+  for(let r = 0; r <= 5; r++) g.push(`<line x1="${gx}" y1="${gy + r * rh}" x2="${gx + GW}" y2="${gy + r * rh}" stroke="#494949" stroke-width="${r === 0 && base === 1 ? 2 : 1}"/>`);
   fr.forEach((f, k) => {
-    if(f === null) g.push(`<path d="M${sx(k) - 3} 1l6 6M${sx(k) + 3} 1l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`);
+    if(f === null) g.push(`<path d="M${sx(k) + 0.2} 1l6 6M${sx(k) + 6.2} 1l-6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`);
     else if(f === 0) g.push(`<circle cx="${sx(k)}" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>`);
-    else if(f - base >= 0 && f - base < 5) g.push(`<circle cx="${sx(k)}" cy="${gy + (f - base + 0.5) * rh}" r="4" fill="currentColor"/>`);
+    else if(f - base >= 0 && f - base < 5) g.push(`<circle cx="${sx(k) - 0.5}" cy="${gy + (f - base + 0.5) * rh}" r="4" fill="currentColor"/>`);
   });
-  const svg = `<svg viewBox="0 0 57 85" width="57" height="85" aria-hidden="true" fill="currentColor"><text x="0" y="21" font-size="14" font-weight="700">${num}</text>${g.join('')}<text x="${gx + GW / 2}" y="80" font-size="14" font-weight="700" text-anchor="middle">${name}</text></svg>`;
+  const svg = `<svg viewBox="0 0 57 85" width="57" height="85" aria-hidden="true" fill="currentColor"><text x="0" y="21" font-size="14" font-weight="700">${num}</text>${g.join('')}<text x="${gx + GW / 2 - 5.5}" y="81" font-size="14" font-weight="700" text-anchor="middle">${name}</text></svg>`;
   return { svg, num, arrow: '' };
 }
 function miniSmall(c){
