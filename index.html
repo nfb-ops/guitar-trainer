@@ -2747,7 +2747,7 @@ function renderBoard(){
 
   fretLines.forEach(f => {
     const x = xForFretLine(f);
-    { const first = f === fretLines[0], last = f === fretLines[fretLines.length-1], cx = first ? x + 0.5*U : (last ? x : (70.12 + (fretLines.indexOf(f) - 1) * 45.15 + 1) * U); svgParts.push(`<line x1="${cx}" y1="${marginTop}" x2="${cx}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${((first || last) ? 1 : 2)*U}"/>`); }
+    { const first = f === fretLines[0], last = f === fretLines[fretLines.length-1], cx = first ? 26.5 * U : (last ? 341.5 * U : (70.12 + (fretLines.indexOf(f) - 1) * 45.15 + 1) * U); svgParts.push(`<line x1="${cx}" y1="${marginTop}" x2="${cx}" y2="${marginTop+boardH}" stroke="#333" stroke-width="${((first || last) ? 1 : 2)*U}"/>`); }
   });
   const usedFrets = [...new Set([...frets, ...fretLines.filter(f => f > 0 && f !== fretLines[0])])];
   usedFrets.forEach(f => {
@@ -4380,6 +4380,10 @@ const EAR_MELODIES = [
   {name:'Таб 3 · такты 5–8', set:'c', key:0, keyText:'До мажор (Ля минор)', bpm:145, fix:[[6,5,1],[5,5,1],[5,5,.5],[5,7,.5],[5,5,1],[6,3,1],[5,5,1],[5,5,.5],[5,3,.5],[5,2,1],[5,3,1],[4,0,1],[4,0,.5],[4,2,.5],[4,0,1],[6,0,1],[5,2,1],[5,2,.5],[5,3,.5],[4,0,1]]},
   {name:'Таб 3 · такты 9–12', set:'c', key:0, keyText:'До мажор (Ля минор)', bpm:145, fix:[[5,3,1],[4,0,1],[4,0,.5],[4,2,.5],[4,0,1],[6,3,1],[4,0,1],[4,0,.5],[4,2,.5],[4,0,1],[5,3,1],[4,0,1],[4,0,.5],[5,3,.5],[5,2,1],[6,0,1],[5,2,1],[5,2,.5],[5,3,.5],[4,0,1]]},
   {name:'Таб 3 · такты 13–15', set:'c', key:0, keyText:'До мажор (Ля минор)', bpm:145, fix:[[4,5,2],[4,3,2],[4,2,2],[4,3,2],[4,2,2]]},
+  {name:'Таб 4 · такты 1–4', set:'d', key:0, keyText:'До мажор (Ля минор)', bpm:105, fix:[[4,7,1.5],[3,5,.5],[2,5,1],[3,5,1],[2,5,1.5],[3,7,.5],[2,5,1],[2,8,1],[3,7,1.5],[3,5,.5],[3,4,4],[3,5,.5],[3,4,.5],[4,7,.5],[4,5,.5]]},
+  {name:'Таб 4 · такты 5–8', set:'d', key:0, keyText:'До мажор (Ля минор)', bpm:105, fix:[[4,7,1.5],[3,5,.5],[2,5,1],[3,5,1],[2,5,1.5],[3,7,.5],[2,5,1],[2,8,1],[3,7,1.5],[3,5,.5],[3,4,4],[3,5,.5],[3,4,.5],[3,5,.5],[3,7,.5]]},
+  {name:'Таб 4 · такты 9–12', set:'d', key:0, keyText:'До мажор (Ля минор)', bpm:105, fix:[[4,7,1.5],[3,5,.5],[2,5,1],[3,5,1],[2,5,1.5],[3,7,.5],[2,5,1],[2,8,1],[3,7,1.5],[3,5,.5],[3,4,4],[3,5,.5],[3,4,.5],[4,7,.5],[4,5,.5]]},
+  {name:'Таб 4 · такты 13–16', set:'d', key:0, keyText:'До мажор (Ля минор)', bpm:105, fix:[[4,7,1.5],[3,5,.5],[2,5,1],[3,5,1],[2,5,1.5],[3,7,.5],[2,5,1],[2,8,1],[3,7,1.5],[3,5,.5],[3,4,3.5],[3,5,.5],[2,5,1],[1,5,1]]},
 ];
 // mode: one — 1-я струна, two — 1–2 струны, neck — весь гриф; count 0 — вся мелодия;
 // hint — подсвечивать строку нужной ноты; first — первая нота уже стоит
@@ -4405,6 +4409,7 @@ const EAR_LEVELS = [
   {name:'Мастер',           d:'3 ошибки · 3 прослушивания · быстрее',         mode:'neck',  count:0, maxFret:12, first:false, hint:false, spread:true, lives:3, listens:3, bpm:108},
   {name:'Таб 2 · риф',       d:'3 варианта · темп 120',              mode:'neck', count:0, maxFret:12, first:false, hint:true, grp:'tabs', tabs:'b'},
   {name:'Таб 3 · быстрый',   d:'4 части · темп 145 · 15 тактов',     mode:'neck', count:0, maxFret:12, first:false, hint:true, grp:'tabs', tabs:'c'},
+  {name:'Таб 4 · интро',       d:'4 части · темп 105 · 16 тактов',     mode:'neck', count:0, maxFret:12, first:false, hint:true, grp:'tabs', tabs:'d'},
 ];
 let earSave = {done:{}, level:0, mel:2};
 try{ Object.assign(earSave, JSON.parse(localStorage.getItem('gt-ear') || '{}')); }catch(e){}
@@ -4576,7 +4581,7 @@ function earRender(){
   });
   const yA = nS === 1 ? yS(earStrings[0]) - half - 2.8 : yS(earStrings[0]), yB = nS === 1 ? yS(earStrings[nS - 1]) + half - 2.8 : yS(earStrings[nS - 1]);
   p.push(`<line x1="${nut + 2.1}" y1="${yA - (nS === 1 ? 0 : 6)}" x2="${nut + 2.1}" y2="${yB + (nS === 1 ? 0 : 6)}" stroke="#5e5e60" stroke-width="${4*U}"/>`);
-  for(let k = 1; k <= earFretMax; k++){ const last = k === earFretMax, cx = last ? Math.floor(nut + k * fw) + 0.5*U : (70.12 + (k - 1) * 45.15 + (k === 1 ? 0.5 : 1)) * U; p.push(`<line x1="${cx}" y1="${yA}" x2="${cx}" y2="${yB}" stroke="${k===1?'#48484a':'#333'}" stroke-width="${(last || k === 1 ? 1 : 2)*U}"/>`); }
+  for(let k = 1; k <= earFretMax; k++){ const last = k === earFretMax, cx = last ? 341.5 * U : (70.12 + (k - 1) * 45.15 + (k === 1 ? 0.5 : 1)) * U; p.push(`<line x1="${cx}" y1="${yA}" x2="${cx}" y2="${yB}" stroke="${k===1?'#48484a':'#333'}" stroke-width="${(last || k === 1 ? 1 : 2)*U}"/>`); }
   p.push(`<line x1="${(70.12 + 1.5) * U}" y1="${yA}" x2="${(70.12 + 1.5) * U}" y2="${yB}" stroke="#333" stroke-width="${1*U}"/>`);
   for(let f = 0; f <= earFretMax; f++) p.push(`<text x="${f === 0 ? 5 * U : xF(f)}" y="${H - 1.2}" class="fret-num" style="font-size:${14*U}px;font-weight:400" text-anchor="middle">${f}</text>`);
   const r = Math.max(9, Math.min(13 * U, fw / 2));
