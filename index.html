@@ -1822,7 +1822,10 @@ body.songs-mode::after{ content:''; position:fixed; left:30px; right:30px; top:c
 /* v191 */
 .song-screen.scrolled .ss-mini .ss-dg.mc .mc-sm svg{ transform:none !important; }
 /* v191: правка — плашки текста -1px по Олегу не трогаем; крест миниатюры тоньше */
-#songHl .hc{ padding:1px 5px 5px !important; }
+#songHl .hc{ padding:3px 5px 3px !important; }
+/* v192 */
+.song-screen.scrolled .mc-sm .mc-n{ font-size:15.4px; }
+.song-screen.scrolled .mc-sm .mc-n i{ font-size:16px; }
 </style>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -3578,11 +3581,11 @@ function miniFull(c, name){
   const sx = k => gx + k * sp;
   const g = [];
   for(let k = 0; k < 6; k++) g.push(`<line x1="${sx(k)}" y1="${gy}" x2="${sx(k)}" y2="${gy + GH}" stroke="${k === 0 || k === 5 ? '#1a1a1a' : '#323234'}" stroke-width="1"/>`);
-  for(let r = 0; r <= 5; r++) g.push(`<line x1="${gx}" y1="${gy + r * rh}" x2="${gx + GW}" y2="${gy + r * rh}" stroke="#494949" stroke-width="${r === 0 && base === 1 ? 2 : 1}"/>`);
+  for(let r = 0; r <= 5; r++) g.push(`<line x1="${gx}" y1="${gy + r * rh}" x2="${gx + GW}" y2="${gy + r * rh}" stroke="${r === 5 ? '#1a1a1a' : '#494949'}" stroke-width="${r === 0 && base === 1 ? 2 : 1}"/>`);
   fr.forEach((f, k) => {
-    if(f === null) g.push(`<path d="M${sx(k) + 0.45} 1.3l5.5 5.5M${sx(k) + 5.95} 1.3l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`);
+    if(f === null) g.push(`<path d="M${sx(k) + 0.45} 1.3l5.5 5.5M${sx(k) + 5.95} 1.3l-5.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>`);
     else if(f === 0) g.push(`<circle cx="${sx(k)}" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>`);
-    else if(f - base >= 0 && f - base < 5) g.push(`<circle cx="${sx(k) - 0.5}" cy="${gy + (f - base + 0.5) * rh}" r="4" fill="currentColor"/>`);
+    else if(f - base >= 0 && f - base < 5) g.push(`<circle cx="${sx(k) + 0.2}" cy="${gy + (f - base + 0.5) * rh}" r="4" fill="currentColor"/>`);
   });
   const svg = `<svg viewBox="0 0 57 85" width="57" height="85" aria-hidden="true" fill="currentColor"><text x="0" y="21" font-size="14" font-weight="700">${num}</text>${g.join('')}<text x="${gx + GW / 2 - 5.5}" y="81" font-size="14" font-weight="700" text-anchor="middle">${name}</text></svg>`;
   return { svg, num, arrow: '' };
